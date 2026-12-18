@@ -1,9 +1,9 @@
 // Blue Team Arcade service worker (from Comp Kit). Bump VERSION on every deploy.
 // Navigations: network first, cache fallback. Other same-origin GETs: cache first, refreshed in background.
-const VERSION = 'bta-v0.1.0';
+const VERSION = 'bta-v0.2.0';
 const ASSETS = [
   './', './index.html', './echo/', './echo/index.html', './manifest.webmanifest',
-  './kit/kit.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js',
+  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js',
   './app/app.css', './app/main.js', './app/engine.js', './app/avalanche.js', './app/review.js',
   './packs/acronyms.json', './packs/objectives.json', './packs/ports.schema.json', './packs/ports.sample.json',
   './demo/seed.json',
