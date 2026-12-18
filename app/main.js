@@ -2,6 +2,7 @@
 import * as E from './engine.js';
 import { mountAvalanche } from './avalanche.js';
 import { runReview } from './review.js';
+import { mountPortDefense } from './portdefense.js';
 import { fmt } from '../kit/fmt.js';
 import { mountBackup, demoBanner } from '../kit/backup.js';
 import { registerSW, wireInstall, wireOnline } from '../kit/pwa.js';
@@ -146,8 +147,7 @@ function viewData(root) {
 }
 
 function viewPortDefense(root) {
-  root.innerHTML = '<div class="stack"><h1>Port Defense</h1><p class="muted">Not built yet. Next build: set allow/deny rules before each packet wave.</p>' +
-    '<p class="small">Data format: <a href="packs/ports.schema.json">ports.schema.json</a> · stub data: <a href="packs/ports.sample.json">ports.sample.json</a></p></div>';
+  return mountPortDefense(root, {});
 }
 
 demoBanner(E.store);

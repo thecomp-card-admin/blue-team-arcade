@@ -16,7 +16,8 @@ export const store = createStore({
     best: 0,
     flags: {},            // itemId -> ISO date flagged as wrong/unclear
     days: {},             // YYYY-MM-DD -> { n, ok }
-    settings: { examDate: '2026-12-31', set: 'all', domain: 'all' }
+    settings: { examDate: '2026-12-31', set: 'all', domain: 'all' },
+    pd: { waves: {}, ports: {}, drafts: {} }   // Port Defense (added v0.2; top-level default, no migration needed)
   },
   migrate: {},
   demoSeedUrl: BASE + 'demo/seed.json'

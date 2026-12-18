@@ -17,6 +17,7 @@
   import * as E from '../app/engine.js';
   import { mountAvalanche } from '../app/avalanche.js';
   import { runReview } from '../app/review.js';
+  import { mountPortDefense } from '../app/portdefense.js';
   import { fmt } from '../kit/fmt.js';
   import { demoBanner } from '../kit/backup.js';
   import { registerSW } from '../kit/pwa.js';
@@ -33,7 +34,8 @@
     const left = fmt.daysBetween(E.today(), d.settings.examDate);
     view.innerHTML =
       '<div class="echo-home">' +
-        '<div class="col"><button class="btn" data-act="play">Play Avalanche</button>' +
+        '<div class="col col3"><button class="btn" data-act="play">Play Avalanche</button>' +
+        '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
         '<div class="col"><div class="card"><div class="muted">Best score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
         '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
@@ -41,6 +43,10 @@
     view.querySelector('[data-act=play]').addEventListener('click', function () {
       view.innerHTML = '';
       game = mountAvalanche(view, { echo: true, autostart: true, onMenu: home });
+    });
+    view.querySelector('[data-act=pd]').addEventListener('click', function () {
+      view.innerHTML = '';
+      game = mountPortDefense(view, { echo: true, onMenu: home });
     });
     view.querySelector('[data-act=due]').addEventListener('click', function () { runReview(view, due, 'Due today', home); });
   }

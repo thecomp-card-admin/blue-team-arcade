@@ -1,4 +1,4 @@
-# HANDOVER: Blue Team Arcade v0 (2026-12-18)
+# HANDOVER: Blue Team Arcade v0.3 (2026-12-18)
 
 Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no trackers, no external calls).
 
@@ -9,7 +9,7 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
 - Tabs: Play, Due today, Weak spots (heatmap), Deadlines (exam countdown, readiness per domain, new-per-day pace), Data (set/domain filter, backup export/import/reset, flags, links).
 - `/echo/`: home (Play, Review due, best, readiness) + game in landscape with 2x2 big tiles and a quit button.
 - Demo data: `?demo=1` (140 cards in mixed boxes, 4 runs). Never touches real progress.
-- Port Defense: stub route `#/port-defense`, `packs/ports.schema.json`, `packs/ports.sample.json` (30 ports, stub).
+- Port Defense (v0.3, see below).
 
 ## Content
 - `packs/objectives.json`: 27 SY0-801 objectives (IDs + titles), 5 domains + weights, from CompTIA's SY0-801 exam objectives doc v2.0.
@@ -21,9 +21,17 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
   - No items yet for 2.2 (threat actors) or 4.2 (asset management): acronyms don't cover them.
 - All text is original. No brain dumps, no third-party prep material.
 
-## Next (in order)
-1. Port Defense (12/20-12/22): read `ports.sample.json`, add `waves`, build rule editor (ordered allow/deny, implicit deny) + packet march. Re-check every port against the IANA registry first.
-2. Controls Deck (only if time): control category x type matching; would also cover 1.1, 2.2 and 4.2.
+## Port Defense (v0.3, 2026-12-18)
+- `app/portdefense.js`, tab "Port Defense", `#/port-defense`, and a big button on `/echo/`.
+- 10 waves in `packs/ports.json` (31 services). Each wave: an original brief that names services, never port numbers; you pick port numbers, transport (TCP/UDP/any) and source (Internet/LAN/any) for up to 8 ordered allow/deny rules. Implicit deny is always last.
+- Packets march at the firewall; the matching rule lights up. Allowed bad = breach, blocked good = outage. Stars: 0 misses = 3, 1 = 2, 2 = 1. Points: 100 per right call + 100 per star - 10 per rule.
+- Wave 8 is the rule-order wave (a broad LAN allow above the Telnet/TFTP denies breaches twice).
+- Saved in `pd` (new top-level key with a default; schema stays 1, so older saves load unchanged): best/stars/tries per wave, right/wrong per port, rule drafts per wave.
+- Ports: IANA assignments, spot-checked on the IANA registry 2026-12-18 (465 submissions, 993 imaps, 1812/1813 radius, 3389 ms-wbt-server). 514/udp = syslog (514/tcp is a different service).
+
+## Next
+- Freeze until the exam (VP 2026-12-18). Only fixes and the identity pass (theme.css).
+- After the exam, if kept: Controls Deck (control category x type matching; would cover 1.1, 2.2 and 4.2).
 
 ## Known gaps
 - Not yet tested on a real phone install, iOS Safari, or the Echo Show's Silk browser (tested in headless Chrome at 390x844 and 1280x800, plus offline reload).
@@ -36,3 +44,6 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
 2. Bump `version` and `counts` in the pack, and bump `VERSION` in `sw.js`.
 3. Commit + push. Pages redeploys in about a minute; the phone picks it up on the next online open.
 4. Items flagged in-app are listed under `flags` in the backup file: export, then fix those ids in the pack.
+
+## Tests
+`npm test` (tests/offline.js, Playwright): precache count = ASSETS, offline `/` and `/echo/`, demo isolation, saved progress from v0.1 survives, Avalanche deals tiles, heatmap, unofficial footer, no CompTIA logo, Port Defense logic (all 10 waves solvable, rule order matters), wave 1 clear saves without touching old progress, Echo fit, no console errors.

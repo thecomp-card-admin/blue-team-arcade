@@ -3,26 +3,91 @@
   "$id": "ports.schema.json",
   "title": "Blue Team Arcade: ports/protocols pack (for Port Defense)",
   "type": "object",
-  "required": ["id", "version", "exam", "items"],
+  "required": [
+    "id",
+    "version",
+    "exam",
+    "items"
+  ],
   "properties": {
-    "id": { "const": "ports" },
-    "version": { "type": "string" },
-    "exam": { "type": "string", "examples": ["SY0-801"] },
-    "status": { "type": "string" },
+    "id": {
+      "const": "ports"
+    },
+    "version": {
+      "type": "string"
+    },
+    "exam": {
+      "type": "string",
+      "examples": [
+        "SY0-801"
+      ]
+    },
+    "status": {
+      "type": "string"
+    },
     "items": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "service", "port", "transport", "obj"],
+        "required": [
+          "id",
+          "service",
+          "port",
+          "transport",
+          "obj"
+        ],
         "properties": {
-          "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-          "service": { "type": "string", "description": "Protocol/service name, e.g. SSH" },
-          "port": { "oneOf": [ { "type": "integer", "minimum": 0, "maximum": 65535 }, { "type": "array", "items": { "type": "integer" }, "minItems": 2 } ], "description": "IANA well-known/registered port, or list when a service uses several" },
-          "transport": { "enum": ["TCP", "UDP", "TCP/UDP"] },
-          "secure": { "type": "boolean", "description": "Encrypts traffic by default" },
-          "secureAlt": { "type": "string", "description": "id of the secure replacement (e.g. telnet -> ssh)" },
-          "obj": { "type": "array", "items": { "type": "string", "pattern": "^[1-5]\\.[1-8]$" }, "minItems": 1 },
-          "note": { "type": "string" }
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "service": {
+            "type": "string",
+            "description": "Protocol/service name, e.g. SSH"
+          },
+          "port": {
+            "oneOf": [
+              {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 65535
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                },
+                "minItems": 2
+              }
+            ],
+            "description": "IANA well-known/registered port, or list when a service uses several"
+          },
+          "transport": {
+            "enum": [
+              "TCP",
+              "UDP",
+              "TCP/UDP"
+            ]
+          },
+          "secure": {
+            "type": "boolean",
+            "description": "Encrypts traffic by default"
+          },
+          "secureAlt": {
+            "type": "string",
+            "description": "id of the secure replacement (e.g. telnet -> ssh)"
+          },
+          "obj": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[1-5]\\.[1-8]$"
+            },
+            "minItems": 1
+          },
+          "note": {
+            "type": "string"
+          }
         },
         "additionalProperties": false
       }
@@ -32,11 +97,51 @@
       "description": "Port Defense levels: packets that arrive, and which should be allowed",
       "items": {
         "type": "object",
-        "required": ["id", "packets"],
+        "required": [
+          "id",
+          "packets"
+        ],
         "properties": {
-          "id": { "type": "string" },
-          "brief": { "type": "string", "description": "Original scenario text, e.g. 'Web server: allow HTTPS only'" },
-          "packets": { "type": "array", "items": { "type": "object", "required": ["port", "transport", "src", "allow"], "properties": { "port": { "type": "integer" }, "transport": { "enum": ["TCP", "UDP"] }, "src": { "type": "string", "description": "zone or CIDR, e.g. internet, 10.0.0.0/8" }, "allow": { "type": "boolean" } } } }
+          "id": {
+            "type": "string"
+          },
+          "brief": {
+            "type": "string",
+            "description": "Original scenario text, e.g. 'Web server: allow HTTPS only'"
+          },
+          "packets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "port",
+                "transport",
+                "src",
+                "allow"
+              ],
+              "properties": {
+                "port": {
+                  "type": "integer"
+                },
+                "transport": {
+                  "enum": [
+                    "TCP",
+                    "UDP"
+                  ]
+                },
+                "src": {
+                  "type": "string",
+                  "description": "zone or CIDR, e.g. internet, 10.0.0.0/8"
+                },
+                "allow": {
+                  "type": "boolean"
+                }
+              }
+            }
+          },
+          "title": {
+            "type": "string"
+          }
         }
       }
     }

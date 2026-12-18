@@ -1,0 +1,750 @@
+{
+ "id": "ports",
+ "version": "1.0.0",
+ "exam": "SY0-801",
+ "status": "Port numbers are IANA assignments; spot-checked against the IANA Service Name and Transport Protocol Port Number Registry on 2026-12-18 (465 submissions, 993 imaps, 1812/1813 radius, 3389 ms-wbt-server). Note: 514/udp is syslog, 514/tcp is 'shell'. obj tags are Claude's mapping. Wave text is original.",
+ "items": [
+  {
+   "id": "ftp-data",
+   "service": "FTP (data)",
+   "port": 20,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "sftp",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "ftp",
+   "service": "FTP (control)",
+   "port": 21,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "sftp",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "ssh",
+   "service": "SSH",
+   "port": 22,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ],
+   "note": "SFTP and SCP also run over SSH on 22"
+  },
+  {
+   "id": "telnet",
+   "service": "Telnet",
+   "port": 23,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "ssh",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "smtp",
+   "service": "SMTP",
+   "port": 25,
+   "transport": "TCP",
+   "secure": false,
+   "obj": [
+    "4.1"
+   ],
+   "note": "server-to-server mail relay"
+  },
+  {
+   "id": "tacacs",
+   "service": "TACACS+",
+   "port": 49,
+   "transport": "TCP",
+   "obj": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "dns",
+   "service": "DNS",
+   "port": 53,
+   "transport": "TCP/UDP",
+   "secure": false,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "dhcp",
+   "service": "DHCP",
+   "port": [
+    67,
+    68
+   ],
+   "transport": "UDP",
+   "obj": [
+    "3.2"
+   ],
+   "note": "67 server, 68 client"
+  },
+  {
+   "id": "tftp",
+   "service": "TFTP",
+   "port": 69,
+   "transport": "UDP",
+   "secure": false,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "http",
+   "service": "HTTP",
+   "port": 80,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "https",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "kerberos",
+   "service": "Kerberos",
+   "port": 88,
+   "transport": "TCP/UDP",
+   "obj": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "pop3",
+   "service": "POP3",
+   "port": 110,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "pop3s",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "ntp",
+   "service": "NTP",
+   "port": 123,
+   "transport": "UDP",
+   "obj": [
+    "4.8"
+   ]
+  },
+  {
+   "id": "imap",
+   "service": "IMAP",
+   "port": 143,
+   "transport": "TCP",
+   "secure": false,
+   "secureAlt": "imaps",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "snmp",
+   "service": "SNMP",
+   "port": 161,
+   "transport": "UDP",
+   "obj": [
+    "4.4"
+   ]
+  },
+  {
+   "id": "snmp-trap",
+   "service": "SNMP trap",
+   "port": 162,
+   "transport": "UDP",
+   "obj": [
+    "4.4"
+   ]
+  },
+  {
+   "id": "ldap",
+   "service": "LDAP",
+   "port": 389,
+   "transport": "TCP/UDP",
+   "secure": false,
+   "secureAlt": "ldaps",
+   "obj": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "https",
+   "service": "HTTPS",
+   "port": 443,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "smb",
+   "service": "SMB",
+   "port": 445,
+   "transport": "TCP",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "smtps",
+   "service": "SMTPS (submission, implicit TLS)",
+   "port": 465,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "syslog",
+   "service": "Syslog",
+   "port": 514,
+   "transport": "UDP",
+   "secure": false,
+   "obj": [
+    "4.4"
+   ],
+   "note": "514/udp; 514/tcp is a different service (shell). Syslog over TLS uses 6514/tcp."
+  },
+  {
+   "id": "submission",
+   "service": "SMTP submission (STARTTLS)",
+   "port": 587,
+   "transport": "TCP",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "ldaps",
+   "service": "LDAPS",
+   "port": 636,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "imaps",
+   "service": "IMAPS",
+   "port": 993,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "pop3s",
+   "service": "POP3S",
+   "port": 995,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "mssql",
+   "service": "Microsoft SQL Server",
+   "port": 1433,
+   "transport": "TCP",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "radius",
+   "service": "RADIUS (auth / accounting)",
+   "port": [
+    1812,
+    1813
+   ],
+   "transport": "UDP",
+   "obj": [
+    "4.5"
+   ]
+  },
+  {
+   "id": "rdp",
+   "service": "RDP",
+   "port": 3389,
+   "transport": "TCP",
+   "obj": [
+    "2.3"
+   ]
+  },
+  {
+   "id": "sip",
+   "service": "SIP",
+   "port": 5060,
+   "transport": "TCP/UDP",
+   "secure": false,
+   "secureAlt": "sips",
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "sips",
+   "service": "SIP over TLS",
+   "port": 5061,
+   "transport": "TCP",
+   "secure": true,
+   "obj": [
+    "4.1"
+   ]
+  },
+  {
+   "id": "mysql",
+   "service": "MySQL",
+   "port": 3306,
+   "transport": "TCP",
+   "obj": [
+    "4.1"
+   ]
+  }
+ ],
+ "waves": [
+  {
+   "id": "w1",
+   "title": "Storefront",
+   "brief": "Public web server. Customers reach it from the internet, encrypted web only. Nothing else gets in.",
+   "packets": [
+    {
+     "port": 443,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": true
+    },
+    {
+     "port": 80,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 22,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 443,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 3389,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 23,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "title": "Admin door",
+   "brief": "Same web server. Admins manage it with encrypted remote shell, from the LAN only. The old cleartext remote terminal is banned everywhere.",
+   "packets": [
+    {
+     "port": 22,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 22,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 23,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 443,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": true
+    },
+    {
+     "port": 23,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 443,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "title": "Name game",
+   "brief": "Internal name server. Answer lookups from the LAN (both transports: small queries and big responses). Never answer the internet: no open resolver.",
+   "packets": [
+    {
+     "port": 53,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 53,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 53,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 53,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 123,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w4",
+   "title": "Mail room",
+   "brief": "Mail server. Other mail servers deliver from the internet. Staff send through the submission port and read over encrypted IMAP, LAN only. No cleartext mailbox access.",
+   "packets": [
+    {
+     "port": 25,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": true
+    },
+    {
+     "port": 587,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 993,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 143,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 110,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 993,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 25,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    }
+   ]
+  },
+  {
+   "id": "w5",
+   "title": "Directory",
+   "brief": "Domain controller. LAN clients get directory lookups over TLS only, and ticket-based auth (both transports). Nothing from the internet.",
+   "packets": [
+    {
+     "port": 636,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 88,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 88,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 389,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 636,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 88,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "title": "File share",
+   "brief": "File server. Windows file sharing and remote desktop for the LAN only. The legacy cleartext file transfer service was retired.",
+   "packets": [
+    {
+     "port": 445,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 445,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 3389,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 3389,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 21,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 20,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "title": "NOC",
+   "brief": "Monitoring box. From the LAN it takes device polls, device traps, log messages and time sync. The internet gets nothing.",
+   "packets": [
+    {
+     "port": 161,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 162,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 514,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 123,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 161,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 514,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w8",
+   "title": "Order matters",
+   "brief": "Edge firewall. The LAN may use anything EXCEPT the cleartext remote terminal and trivial file transfer. From the internet, only encrypted web. Think about rule order.",
+   "packets": [
+    {
+     "port": 23,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 69,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": false
+    },
+    {
+     "port": 22,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 445,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 443,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": true
+    },
+    {
+     "port": 445,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 3306,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    }
+   ]
+  },
+  {
+   "id": "w9",
+   "title": "AAA",
+   "brief": "Auth server. Wi-Fi controllers on the LAN send authentication and accounting over RADIUS; switches use TACACS+. Nothing from the internet.",
+   "packets": [
+    {
+     "port": 1812,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 1813,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 49,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 1812,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 49,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    }
+   ]
+  },
+  {
+   "id": "w10",
+   "title": "Phone system",
+   "brief": "VoIP gateway. The phone carrier connects from the internet with SIP over TLS only; cleartext SIP is denied. LAN phones get addresses from this box (DHCP server side).",
+   "packets": [
+    {
+     "port": 5061,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": true
+    },
+    {
+     "port": 5060,
+     "transport": "UDP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 5060,
+     "transport": "TCP",
+     "src": "internet",
+     "allow": false
+    },
+    {
+     "port": 67,
+     "transport": "UDP",
+     "src": "lan",
+     "allow": true
+    },
+    {
+     "port": 5061,
+     "transport": "TCP",
+     "src": "lan",
+     "allow": false
+    }
+   ]
+  }
+ ]
+}

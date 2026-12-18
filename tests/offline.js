@@ -51,7 +51,7 @@ function check(name, ok, detail) {
     best: 777, flags: {}, days: {}, settings: { examDate: '2026-12-31', set: 'all', domain: 'all' } } });
   await page.goto(url + 'tests-blank'); // 404 page on the same origin, to seed storage before the app loads
   await page.evaluate(function (v) { localStorage.setItem('blue-team-arcade:data', v); }, SAVED);
-  errors.length = 0; // the seeding page is a deliberate 404
+  await page.waitForTimeout(500); errors.length = 0; // the seeding page is a deliberate 404 (and its /favicon.ico)
 
   // 1. Install + precache.
   await page.goto(url);
@@ -105,6 +105,39 @@ function check(name, ok, detail) {
   const efit = await echo2.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1; });
   check('/echo/ game fits 1280x800', efit);
   await echo2.close();
+  // Port Defense.
+  const pdLogic = await page.evaluate(async function () {
+    const m = await import('./app/portdefense.js'); const P = await m.loadPorts();
+    const out = { waves: P.waves.length, solvable: 0, order: false };
+    P.waves.forEach(function (w) {
+      const rules = w.packets.filter(function (k) { return k.allow; }).map(function (k) { return { a: 'allow', t: k.transport, p: k.port, s: k.src }; });
+      if (m.score(w, rules).stars === 3) out.solvable++;
+    });
+    const w8 = P.waves.find(function (w) { return w.id === 'w8'; });
+    const good = [{ a: 'deny', t: 'TCP', p: 23, s: 'any' }, { a: 'deny', t: 'UDP', p: 69, s: 'any' }, { a: 'allow', t: 'any', p: 'any', s: 'lan' }, { a: 'allow', t: 'TCP', p: 443, s: 'internet' }];
+    const bad = [good[2], good[0], good[1], good[3]];
+    out.order = m.score(w8, good).stars === 3 && m.score(w8, bad).breaches === 2;
+    return out;
+  });
+  check('Port Defense: every wave has a 3-star answer', pdLogic.solvable === pdLogic.waves && pdLogic.waves === 10, pdLogic.solvable + '/' + pdLogic.waves);
+  check('Port Defense: rule order changes the result (wave 8)', pdLogic.order);
+  await page.goto(url + '#/port-defense'); await page.waitForSelector('.pd-go');
+  await page.click('.pd-wave[data-wave=w1]'); await page.waitForSelector('[data-act=add]'); await page.click('[data-act=add]'); await page.waitForSelector('.pd-rule select[data-f=p]');
+  await page.selectOption('.pd-rule select[data-f=a]', 'allow');
+  await page.selectOption('.pd-rule select[data-f=p]', '443');
+  await page.click('[data-act=run]'); await page.waitForSelector('[data-act=skip]'); await page.click('[data-act=skip]');
+  await page.waitForSelector('.pd-report');
+  const pdSaved = await page.evaluate(function () { const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data; return { s: d.pd.waves.w1.stars, keep: d.cards['keep-me'].box, best: d.best }; });
+  check('Port Defense: wave 1 cleared with 3 stars and saved', pdSaved.s === 3, JSON.stringify(pdSaved));
+  check('Port Defense save keeps old progress', pdSaved.keep === 4 && pdSaved.best === 777);
+  const echo3 = await ctx.newPage(); await echo3.setViewportSize({ width: 1280, height: 800 });
+  await echo3.goto(url + 'echo/'); await echo3.waitForSelector('[data-act=pd]'); await echo3.click('[data-act=pd]');
+  await echo3.waitForSelector('.pd-go'); await echo3.click('.pd-go'); await echo3.waitForSelector('[data-act=add]');
+  for (let i = 0; i < 8; i++) await echo3.click('[data-act=add]').catch(function () {});
+  await echo3.waitForSelector('.pd-rule');
+  const pdFit = await echo3.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1 && document.documentElement.scrollWidth <= innerWidth + 1; });
+  check('/echo/ Port Defense rule editor fits 1280x800', pdFit);
+  await echo3.close();
 
   check('no console errors', errors.length === 0, errors.join(' | '));
   await browser.close(); srv.close();

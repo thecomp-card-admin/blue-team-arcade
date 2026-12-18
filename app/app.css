@@ -62,3 +62,48 @@
 .echo .echo-home .btn { font-size: 2.2rem; height: 100%; border-radius: 24px; }
 .echo .echo-home .col { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
 .echo .echo-home .card { display: flex; flex-direction: column; justify-content: center; }
+
+/* Port Defense (structure only; look comes from theme.css hooks) */
+.pd-go { min-height: 60px; font-size: 1.1rem; width: 100%; }
+.pd-waves { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: .5rem; }
+.pd-wave { appearance: none; font: inherit; color: var(--text); text-align: left; display: flex; flex-direction: column; gap: .15rem; cursor: pointer; min-height: 88px; }
+.pd-stars { color: var(--warn); letter-spacing: .1em; } .pd-stars i { font-style: normal; color: var(--line); }
+.pd-brief p { margin: 0; font-size: 1.02rem; }
+.pd-list { list-style: none; counter-reset: r; margin: .25rem 0 .75rem; padding: 0; display: flex; flex-direction: column; gap: .4rem; }
+.pd-rule { counter-increment: r; display: grid; grid-template-columns: 1.6rem 1.25fr .95fr .95fr; grid-template-areas: "n a t p" "n s s o"; gap: .35rem; align-items: center; padding: .4rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
+.pd-rule::before { content: counter(r); grid-area: n; color: var(--muted); font-family: var(--mono); text-align: center; }
+.pd-rule select { width: 100%; min-height: 44px; padding: .3rem .4rem; }
+.pd-rule select[data-f=a] { grid-area: a; font-weight: 700; } .pd-rule select[data-f=t] { grid-area: t; } .pd-rule select[data-f=p] { grid-area: p; } .pd-rule select[data-f=s] { grid-area: s; }
+.pd-rule select[data-v=allow] { color: var(--good); } .pd-rule select[data-v=deny] { color: var(--bad); }
+.pd-ops { grid-area: o; display: flex; gap: .35rem; justify-content: flex-end; } .pd-op { min-height: 44px; min-width: 44px; padding: .2rem .5rem; }
+.pd-implicit { opacity: .7; font-family: var(--mono); font-size: .85rem; } .pd-implicit::before { content: "∞"; }
+.pd-implicit span:first-of-type { color: var(--bad); font-weight: 700; grid-area: a; } .pd-implicit .muted { grid-area: o; text-align: right; }
+.pd-hud { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; font-variant-numeric: tabular-nums; } .pd-hud span:first-child { font-weight: 700; flex: 1; }
+.pd-skip { min-height: 40px; padding: .3rem .8rem; }
+.pd-lane { position: relative; height: 150px; margin: .6rem 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; }
+.pd-zone, .pd-server { position: absolute; top: 8px; font-size: .75rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; } .pd-zone { left: 10px; } .pd-server { right: 10px; }
+.pd-wall { position: absolute; left: 62%; top: 0; bottom: 0; width: 10px; background: repeating-linear-gradient(0deg, var(--bad) 0 10px, var(--warn) 10px 20px); opacity: .85; }
+.pd-pkt { position: absolute; top: 58px; left: 8px; padding: .45rem .7rem; border-radius: 8px; font-family: var(--mono); font-weight: 700; background: var(--accent); color: var(--accent-ink); white-space: nowrap; transition: left .65s ease-in, opacity .4s, transform .4s; opacity: 0; }
+.pd-pkt.go { opacity: 1; left: calc(62% - 9.5rem); }
+.pd-pkt.pass { left: calc(100% - 9.5rem); background: var(--good); }
+.pd-pkt.drop { background: var(--bad); color: #fff; transform: translateX(-30px) rotate(-8deg); opacity: .6; }
+.pd-mini { margin: 0; padding-left: 1.4rem; font-family: var(--mono); font-size: .85rem; } .pd-mini li { padding: .15rem .3rem; border-radius: 4px; }
+.pd-mini li.hit { background: var(--surface-2); outline: 2px solid var(--warn); }
+.pd-log { margin-top: .5rem; max-height: 9rem; overflow: auto; font-family: var(--mono); }
+.pd-report { margin: 0; padding-left: 1.1rem; } .pd-report li { margin: .3rem 0; } .pd-report li.miss { color: var(--bad); } .pd-report li.miss .muted { color: var(--bad); opacity: .85; }
+
+/* Port Defense on the Echo (1280x800): brief + rules side by side, big controls */
+.echo .pd-echo.pd-build { display: grid; grid-template-columns: 34% 1fr; gap: 16px; height: 100%; min-height: 0; }
+.echo .pd-echo .pd-brief p { font-size: 1.25rem; }
+.echo .pd-echo .pd-rules { overflow: auto; min-height: 0; }
+.echo .pd-echo .pd-list { gap: 8px; }
+.echo .pd-echo .pd-rule { grid-template-columns: 2rem 1.1fr .8fr .8fr 1.3fr auto; grid-template-areas: "n a t p s o"; }
+.echo .pd-echo .pd-rule select { min-height: 64px; font-size: 1.15rem; }
+.echo .pd-echo .pd-op { min-height: 64px; min-width: 64px; font-size: 1.3rem; }
+.echo .pd-echo .btn { min-height: 72px; font-size: 1.3rem; }
+.echo .pd-echo.pd-menu .pd-waves { grid-template-columns: repeat(5, 1fr); }
+.echo .pd-echo .pd-lane { height: 230px; } .echo .pd-echo .pd-pkt { top: 90px; font-size: 1.5rem; }
+.echo .pd-echo .pd-pkt.go { left: calc(62% - 15rem); } .echo .pd-echo .pd-pkt.pass { left: calc(100% - 15rem); }
+.echo .pd-echo.pd-run, .echo .pd-echo.pd-done { overflow: auto; height: 100%; }
+.echo .pd-echo .pd-mini { font-size: 1.1rem; }
+.echo .echo-home .col.col3 { grid-template-rows: 1fr 1fr 1fr; }
