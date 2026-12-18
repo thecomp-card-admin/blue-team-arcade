@@ -1,0 +1,2166 @@
+{
+ "id": "acronyms",
+ "version": "0.1.0",
+ "exam": "SY0-801",
+ "status": "v0 — 801 set verified vs CompTIA acronym list v2.0; extended set and objective tags marked map=claude need VP spot-check",
+ "source": "801 set: CompTIA SY0-801 Acronym List (doc v2.0), wording as published. Extended set: standard expansions, not on the 801 list.",
+ "counts": {
+  "total": 214,
+  "801": 106,
+  "ext": 108
+ },
+ "items": [
+  {
+   "id": "aaa",
+   "a": "AAA",
+   "x": "Authentication, Authorization, and Accounting",
+   "obj": [
+    "1.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ai",
+   "a": "AI",
+   "x": "Artificial Intelligence",
+   "obj": [
+    "2.6",
+    "4.6"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ale",
+   "a": "ALE",
+   "x": "Annualized Loss Expectancy",
+   "obj": [
+    "5.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "aml-ctf",
+   "a": "AML/CTF",
+   "x": "Anti-money Laundering/Counter-terrorism Financing",
+   "obj": [
+    "5.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "apt",
+   "a": "APT",
+   "x": "Advanced Persistent Threat",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "aro",
+   "a": "ARO",
+   "x": "Annualized Rate of Occurrence",
+   "obj": [
+    "5.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "aup",
+   "a": "AUP",
+   "x": "Acceptable Use Policy",
+   "obj": [
+    "5.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "bec",
+   "a": "BEC",
+   "x": "Business Email Compromise",
+   "obj": [
+    "5.6"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "bimi",
+   "a": "BIMI",
+   "x": "Brand Indicators for Message Identification",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "bios",
+   "a": "BIOS",
+   "x": "Basic Input/Output System",
+   "obj": [
+    "2.4"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "byod",
+   "a": "BYOD",
+   "x": "Bring Your Own Device",
+   "obj": [
+    "5.1",
+    "5.6"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cab",
+   "a": "CAB",
+   "x": "Change Advisory Board",
+   "obj": [
+    "1.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "captcha",
+   "a": "CAPTCHA",
+   "x": "Completely Automated Public Turing test to tell Computers and Humans Apart",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ci-cd",
+   "a": "CI/CD",
+   "x": "Continuous Integration and Continuous Deployment",
+   "obj": [
+    "4.6"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cia",
+   "a": "CIA",
+   "x": "Confidentiality, Integrity, and Availability",
+   "obj": [
+    "1.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "crl",
+   "a": "CRL",
+   "x": "Certificate Revocation List",
+   "obj": [
+    "1.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cspm",
+   "a": "CSPM",
+   "x": "Cloud Security Posture Management",
+   "obj": [
+    "4.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "csr",
+   "a": "CSR",
+   "x": "Certificate Signing Request",
+   "obj": [
+    "1.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cve",
+   "a": "CVE",
+   "x": "Common Vulnerabilities and Exposures",
+   "obj": [
+    "2.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cvss",
+   "a": "CVSS",
+   "x": "Common Vulnerability Scoring System",
+   "obj": [
+    "2.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "cwe",
+   "a": "CWE",
+   "x": "Common Weakness Enumeration",
+   "obj": [
+    "2.1"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "ddos",
+   "a": "DDoS",
+   "x": "Distributed Denial of Service",
+   "obj": [
+    "2.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "dhcp",
+   "a": "DHCP",
+   "x": "Dynamic Host Configuration Protocol",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "dkim",
+   "a": "DKIM",
+   "x": "DomainKeys Identified Mail",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "dlp",
+   "a": "DLP",
+   "x": "Data Loss Prevention",
+   "obj": [
+    "4.1",
+    "4.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "dmarc",
+   "a": "DMARC",
+   "x": "Domain-based Message Authentication, Reporting, and Conformance",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "dns",
+   "a": "DNS",
+   "x": "Domain Name System",
+   "obj": [
+    "2.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "dos",
+   "a": "DoS",
+   "x": "Denial of Service",
+   "obj": [
+    "2.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "edr",
+   "a": "EDR",
+   "x": "Endpoint Detection and Response",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "eoi",
+   "a": "EOI",
+   "x": "Expression of Interest",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "gbic",
+   "a": "GBIC",
+   "x": "Gigabit Interface Converter",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "gmsa",
+   "a": "gMSA",
+   "x": "Group Managed Service Account",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "hids",
+   "a": "HIDS",
+   "x": "Host-based Intrusion Detection System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "hips",
+   "a": "HIPS",
+   "x": "Host-based Intrusion Prevention System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "hr",
+   "a": "HR",
+   "x": "Human Resources",
+   "obj": [
+    "4.8"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "iac",
+   "a": "IaC",
+   "x": "Infrastructure as Code",
+   "obj": [
+    "3.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ids",
+   "a": "IDS",
+   "x": "Intrusion Detection System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ip",
+   "a": "IP",
+   "x": "Internet Protocol",
+   "obj": [
+    "2.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ipfix",
+   "a": "IPFIX",
+   "x": "Internet Protocol Flow Information Export",
+   "obj": [
+    "4.8"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ips",
+   "a": "IPS",
+   "x": "Intrusion Prevention System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ipsec",
+   "a": "IPSec",
+   "x": "Internet Protocol Security",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "lan",
+   "a": "LAN",
+   "x": "Local Area Network",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "ldap",
+   "a": "LDAP",
+   "x": "Lightweight Directory Access Protocol",
+   "obj": [
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "llm",
+   "a": "LLM",
+   "x": "Large Language Model",
+   "obj": [
+    "2.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "lms",
+   "a": "LMS",
+   "x": "Learning Management System",
+   "obj": [
+    "5.6"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "mdm",
+   "a": "MDM",
+   "x": "Mobile Device Management",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "mfa",
+   "a": "MFA",
+   "x": "Multifactor Authentication",
+   "obj": [
+    "2.5",
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "moa",
+   "a": "MOA",
+   "x": "Memorandum of Agreement",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "mou",
+   "a": "MOU",
+   "x": "Memorandum of Understanding",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "msa",
+   "a": "MSA",
+   "x": "Master Service Agreement",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "mtbf",
+   "a": "MTBF",
+   "x": "Mean Time Between Failures",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "mttr",
+   "a": "MTTR",
+   "x": "Mean Time to Repair",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "nda",
+   "a": "NDA",
+   "x": "Non-disclosure Agreement",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "nfc",
+   "a": "NFC",
+   "x": "Near-field Communication",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "nic",
+   "a": "NIC",
+   "x": "Network Interface Card",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "nids",
+   "a": "NIDS",
+   "x": "Network-based Intrusion Detection System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "nips",
+   "a": "NIPS",
+   "x": "Network-based Intrusion Prevention System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "nvd",
+   "a": "NVD",
+   "x": "National Vulnerability Database",
+   "obj": [
+    "2.1"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "oauth",
+   "a": "OAuth",
+   "x": "Open Authorization",
+   "obj": [
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ocsp",
+   "a": "OCSP",
+   "x": "Online Certificate Status Protocol",
+   "obj": [
+    "1.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "os",
+   "a": "OS",
+   "x": "Operating System",
+   "obj": [
+    "2.4",
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ot",
+   "a": "OT",
+   "x": "Operational Technology",
+   "obj": [
+    "2.3",
+    "3.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "otp",
+   "a": "OTP",
+   "x": "One-time Password",
+   "obj": [
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "pdf",
+   "a": "PDF",
+   "x": "Portable Document Formats",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "pir",
+   "a": "PIR",
+   "x": "Post-incident Reporting",
+   "obj": [
+    "4.7"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "pki",
+   "a": "PKI",
+   "x": "Public Key Infrastructure",
+   "obj": [
+    "1.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "qr",
+   "a": "QR",
+   "x": "Quick Response",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rcs",
+   "a": "RCS",
+   "x": "Rich Communication Services",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rf",
+   "a": "RF",
+   "x": "Radio Frequency",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rfc",
+   "a": "RFC",
+   "x": "Request for Comments",
+   "obj": [
+    "5.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rfi",
+   "a": "RFI",
+   "x": "Request for Information",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rfp",
+   "a": "RFP",
+   "x": "Request for Proposal",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rfq",
+   "a": "RFQ",
+   "x": "Request for Quote",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "roi",
+   "a": "ROI",
+   "x": "Return on Investment",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rpo",
+   "a": "RPO",
+   "x": "Recovery Point Objective",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rps",
+   "a": "RPS",
+   "x": "Redundant Power Supply",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rtf",
+   "a": "RTF",
+   "x": "Rich Text Format",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "rto",
+   "a": "RTO",
+   "x": "Recovery Time Objective",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "saas",
+   "a": "SaaS",
+   "x": "Software as a Service",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "saml",
+   "a": "SAML",
+   "x": "Security Assertions Markup Language",
+   "obj": [
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "scap",
+   "a": "SCAP",
+   "x": "Security Content Automation Protocol",
+   "obj": [
+    "4.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "selinux",
+   "a": "SELinux",
+   "x": "Security-enhanced Linux",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sfp",
+   "a": "SFP",
+   "x": "Small Form-factor Pluggable",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "siem",
+   "a": "SIEM",
+   "x": "Security Information and Event Management",
+   "obj": [
+    "4.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sle",
+   "a": "SLE",
+   "x": "Single Loss Expectancy",
+   "obj": [
+    "5.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sms",
+   "a": "SMS",
+   "x": "Short Message Service",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "snmp",
+   "a": "SNMP",
+   "x": "Simple Network Management Protocol",
+   "obj": [
+    "4.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "soar",
+   "a": "SOAR",
+   "x": "Security Orchestration, Automation, and Response",
+   "obj": [
+    "4.6"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "soc",
+   "a": "SOC",
+   "x": "Security Operations Center",
+   "obj": [
+    "4.4"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "sop",
+   "a": "SOP",
+   "x": "Standard Operating Procedure",
+   "obj": [
+    "1.2",
+    "5.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sow",
+   "a": "SOW",
+   "x": "Statement of Work",
+   "obj": [
+    "5.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "spf",
+   "a": "SPF",
+   "x": "Sender Policy Framework",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sql",
+   "a": "SQL",
+   "x": "Structured Query Language",
+   "obj": [
+    "2.4"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "sse",
+   "a": "SSE",
+   "x": "Security Service Edge",
+   "obj": [
+    "3.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "sso",
+   "a": "SSO",
+   "x": "Single Sign-on",
+   "obj": [
+    "4.5"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "tls",
+   "a": "TLS",
+   "x": "Transport Layer Security",
+   "obj": [
+    "1.3"
+   ],
+   "set": "801",
+   "map": "claude"
+  },
+  {
+   "id": "toc",
+   "a": "TOC",
+   "x": "Time-of-check",
+   "obj": [
+    "2.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "tou",
+   "a": "TOU",
+   "x": "Time-of-use",
+   "obj": [
+    "2.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "ups",
+   "a": "UPS",
+   "x": "Uninterruptible Power Supply",
+   "obj": [
+    "3.4"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "usb",
+   "a": "USB",
+   "x": "Universal Serial Bus",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "utm",
+   "a": "UTM",
+   "x": "Unified Threat Management",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "vnc",
+   "a": "VNC",
+   "x": "Virtual Network Computing",
+   "obj": [
+    "2.3"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "vpn",
+   "a": "VPN",
+   "x": "Virtual Private Network",
+   "obj": [
+    "2.3",
+    "3.2"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "waf",
+   "a": "WAF",
+   "x": "Web Application Firewall",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "wips",
+   "a": "WIPS",
+   "x": "Wireless Intrusion Prevention System",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "xdr",
+   "a": "XDR",
+   "x": "Extended Detection and Response",
+   "obj": [
+    "4.1"
+   ],
+   "set": "801",
+   "map": "pdf"
+  },
+  {
+   "id": "acl",
+   "a": "ACL",
+   "x": "Access Control List",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "api",
+   "a": "API",
+   "x": "Application Programming Interface",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "arp",
+   "a": "ARP",
+   "x": "Address Resolution Protocol",
+   "obj": [
+    "2.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "bia",
+   "a": "BIA",
+   "x": "Business Impact Analysis",
+   "obj": [
+    "5.2"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "bcp",
+   "a": "BCP",
+   "x": "Business Continuity Plan",
+   "obj": [
+    "3.4",
+    "5.1"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "ca",
+   "a": "CA",
+   "x": "Certificate Authority",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "casb",
+   "a": "CASB",
+   "x": "Cloud Access Security Broker",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "csrf",
+   "a": "CSRF",
+   "x": "Cross-Site Request Forgery",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "dac",
+   "a": "DAC",
+   "x": "Discretionary Access Control",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "dnssec",
+   "a": "DNSSEC",
+   "x": "Domain Name System Security Extensions",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "drp",
+   "a": "DRP",
+   "x": "Disaster Recovery Plan",
+   "obj": [
+    "3.4",
+    "5.1"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "eap",
+   "a": "EAP",
+   "x": "Extensible Authentication Protocol",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ecc",
+   "a": "ECC",
+   "x": "Elliptic Curve Cryptography",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "fde",
+   "a": "FDE",
+   "x": "Full-Disk Encryption",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "fim",
+   "a": "FIM",
+   "x": "File Integrity Monitoring",
+   "obj": [
+    "4.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ftp",
+   "a": "FTP",
+   "x": "File Transfer Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "gdpr",
+   "a": "GDPR",
+   "x": "General Data Protection Regulation",
+   "obj": [
+    "5.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ha",
+   "a": "HA",
+   "x": "High Availability",
+   "obj": [
+    "3.4"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "hmac",
+   "a": "HMAC",
+   "x": "Hash-based Message Authentication Code",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "hsm",
+   "a": "HSM",
+   "x": "Hardware Security Module",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "http",
+   "a": "HTTP",
+   "x": "Hypertext Transfer Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "https",
+   "a": "HTTPS",
+   "x": "Hypertext Transfer Protocol Secure",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "iam",
+   "a": "IAM",
+   "x": "Identity and Access Management",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ics",
+   "a": "ICS",
+   "x": "Industrial Control System",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "idp",
+   "a": "IdP",
+   "x": "Identity Provider",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "ioc",
+   "a": "IoC",
+   "x": "Indicator of Compromise",
+   "obj": [
+    "2.5"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "iot",
+   "a": "IoT",
+   "x": "Internet of Things",
+   "obj": [
+    "2.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "ir",
+   "a": "IR",
+   "x": "Incident Response",
+   "obj": [
+    "5.1"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "msp",
+   "a": "MSP",
+   "x": "Managed Service Provider",
+   "obj": [
+    "2.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "mssp",
+   "a": "MSSP",
+   "x": "Managed Security Service Provider",
+   "obj": [
+    "5.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "nac",
+   "a": "NAC",
+   "x": "Network Access Control",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "nat",
+   "a": "NAT",
+   "x": "Network Address Translation",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ngfw",
+   "a": "NGFW",
+   "x": "Next-Generation Firewall",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "nist",
+   "a": "NIST",
+   "x": "National Institute of Standards and Technology",
+   "obj": [
+    "5.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ntp",
+   "a": "NTP",
+   "x": "Network Time Protocol",
+   "obj": [
+    "4.8"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "osint",
+   "a": "OSINT",
+   "x": "Open-Source Intelligence",
+   "obj": [
+    "2.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "pam",
+   "a": "PAM",
+   "x": "Privileged Access Management",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude",
+   "alt": "Also: Pluggable Authentication Modules (Linux)"
+  },
+  {
+   "id": "pci-dss",
+   "a": "PCI DSS",
+   "x": "Payment Card Industry Data Security Standard",
+   "obj": [
+    "5.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "phi",
+   "a": "PHI",
+   "x": "Protected Health Information",
+   "obj": [
+    "3.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "pii",
+   "a": "PII",
+   "x": "Personally Identifiable Information",
+   "obj": [
+    "3.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "radius",
+   "a": "RADIUS",
+   "x": "Remote Authentication Dial-In User Service",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "rbac",
+   "a": "RBAC",
+   "x": "Role-Based Access Control",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "pdf",
+   "alt": "Also used for Rule-Based Access Control"
+  },
+  {
+   "id": "rdp",
+   "a": "RDP",
+   "x": "Remote Desktop Protocol",
+   "obj": [
+    "2.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "aes",
+   "a": "AES",
+   "x": "Advanced Encryption Standard",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "rsa",
+   "a": "RSA",
+   "x": "Rivest-Shamir-Adleman",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sha",
+   "a": "SHA",
+   "x": "Secure Hash Algorithm",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sase",
+   "a": "SASE",
+   "x": "Secure Access Service Edge",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "scada",
+   "a": "SCADA",
+   "x": "Supervisory Control and Data Acquisition",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sd-wan",
+   "a": "SD-WAN",
+   "x": "Software-Defined Wide Area Network",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sdlc",
+   "a": "SDLC",
+   "x": "Software Development Life Cycle",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sdn",
+   "a": "SDN",
+   "x": "Software-Defined Networking",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sftp",
+   "a": "SFTP",
+   "x": "SSH File Transfer Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sla",
+   "a": "SLA",
+   "x": "Service-Level Agreement",
+   "obj": [
+    "5.3"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "smtp",
+   "a": "SMTP",
+   "x": "Simple Mail Transfer Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ssh",
+   "a": "SSH",
+   "x": "Secure Shell",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "stix",
+   "a": "STIX",
+   "x": "Structured Threat Information Expression",
+   "obj": [
+    "2.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "taxii",
+   "a": "TAXII",
+   "x": "Trusted Automated Exchange of Intelligence Information",
+   "obj": [
+    "2.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "tacacs",
+   "a": "TACACS+",
+   "x": "Terminal Access Controller Access-Control System Plus",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "totp",
+   "a": "TOTP",
+   "x": "Time-based One-Time Password",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "hotp",
+   "a": "HOTP",
+   "x": "HMAC-based One-Time Password",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "tpm",
+   "a": "TPM",
+   "x": "Trusted Platform Module",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ttp",
+   "a": "TTP",
+   "x": "Tactics, Techniques, and Procedures",
+   "obj": [
+    "2.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ueba",
+   "a": "UEBA",
+   "x": "User and Entity Behavior Analytics",
+   "obj": [
+    "4.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "uefi",
+   "a": "UEFI",
+   "x": "Unified Extensible Firmware Interface",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "vdi",
+   "a": "VDI",
+   "x": "Virtual Desktop Infrastructure",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "vlan",
+   "a": "VLAN",
+   "x": "Virtual Local Area Network",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "vm",
+   "a": "VM",
+   "x": "Virtual Machine",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "vpc",
+   "a": "VPC",
+   "x": "Virtual Private Cloud",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "wpa3",
+   "a": "WPA3",
+   "x": "Wi-Fi Protected Access 3",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "xss",
+   "a": "XSS",
+   "x": "Cross-Site Scripting",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ztna",
+   "a": "ZTNA",
+   "x": "Zero Trust Network Access",
+   "obj": [
+    "3.2"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sed",
+   "a": "SED",
+   "x": "Self-Encrypting Drive",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sbom",
+   "a": "SBOM",
+   "x": "Software Bill of Materials",
+   "obj": [
+    "2.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sast",
+   "a": "SAST",
+   "x": "Static Application Security Testing",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "dast",
+   "a": "DAST",
+   "x": "Dynamic Application Security Testing",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "eol",
+   "a": "EOL",
+   "x": "End of Life",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "rat",
+   "a": "RAT",
+   "x": "Remote Access Trojan",
+   "obj": [
+    "2.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "jit",
+   "a": "JIT",
+   "x": "Just-in-Time",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "fido",
+   "a": "FIDO",
+   "x": "Fast Identity Online",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "iaas",
+   "a": "IaaS",
+   "x": "Infrastructure as a Service",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "paas",
+   "a": "PaaS",
+   "x": "Platform as a Service",
+   "obj": [
+    "3.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "mdr",
+   "a": "MDR",
+   "x": "Managed Detection and Response",
+   "obj": [
+    "4.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ndr",
+   "a": "NDR",
+   "x": "Network Detection and Response",
+   "obj": [
+    "4.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "oidc",
+   "a": "OIDC",
+   "x": "OpenID Connect",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "scim",
+   "a": "SCIM",
+   "x": "System for Cross-domain Identity Management",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "pfs",
+   "a": "PFS",
+   "x": "Perfect Forward Secrecy",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sim",
+   "a": "SIM",
+   "x": "Subscriber Identity Module",
+   "obj": [
+    "2.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "hipaa",
+   "a": "HIPAA",
+   "x": "Health Insurance Portability and Accountability Act",
+   "obj": [
+    "5.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sox",
+   "a": "SOX",
+   "x": "Sarbanes-Oxley Act",
+   "obj": [
+    "5.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "isac",
+   "a": "ISAC",
+   "x": "Information Sharing and Analysis Center",
+   "obj": [
+    "2.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "kdc",
+   "a": "KDC",
+   "x": "Key Distribution Center",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "tgt",
+   "a": "TGT",
+   "x": "Ticket-Granting Ticket",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "dpo",
+   "a": "DPO",
+   "x": "Data Protection Officer",
+   "obj": [
+    "3.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "peap",
+   "a": "PEAP",
+   "x": "Protected Extensible Authentication Protocol",
+   "obj": [
+    "4.5"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "smb",
+   "a": "SMB",
+   "x": "Server Message Block",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "pop3",
+   "a": "POP3",
+   "x": "Post Office Protocol version 3",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "imap",
+   "a": "IMAP",
+   "x": "Internet Message Access Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "icmp",
+   "a": "ICMP",
+   "x": "Internet Control Message Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "tcp",
+   "a": "TCP",
+   "x": "Transmission Control Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "udp",
+   "a": "UDP",
+   "x": "User Datagram Protocol",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "cis",
+   "a": "CIS",
+   "x": "Center for Internet Security",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "owasp",
+   "a": "OWASP",
+   "x": "Open Worldwide Application Security Project",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "att-ck",
+   "a": "ATT&CK",
+   "x": "Adversarial Tactics, Techniques, and Common Knowledge",
+   "obj": [
+    "5.5"
+   ],
+   "set": "ext",
+   "map": "pdf"
+  },
+  {
+   "id": "rce",
+   "a": "RCE",
+   "x": "Remote Code Execution",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ssrf",
+   "a": "SSRF",
+   "x": "Server-Side Request Forgery",
+   "obj": [
+    "2.4"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "psk",
+   "a": "PSK",
+   "x": "Pre-Shared Key",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "sae",
+   "a": "SAE",
+   "x": "Simultaneous Authentication of Equals",
+   "obj": [
+    "4.1"
+   ],
+   "set": "ext",
+   "map": "claude"
+  },
+  {
+   "id": "ssl",
+   "a": "SSL",
+   "x": "Secure Sockets Layer",
+   "obj": [
+    "1.3"
+   ],
+   "set": "ext",
+   "map": "claude"
+  }
+ ]
+}

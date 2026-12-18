@@ -1,0 +1,38 @@
+# HANDOVER: Blue Team Arcade v0 (2026-12-18)
+
+Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no trackers, no external calls).
+
+## Built
+- Engine (`app/engine.js`): JSON packs, Leitner boxes 1-5 (due after a correct answer: same day, 1, 3, 7, 14 days; wrong = box 1, due today; first-time correct starts in box 2), Due today queue, per-objective mastery heatmap, per-domain readiness weighted by exam share, run history, item flags.
+- Game 1, Acronym Avalanche (`app/avalanche.js`): one acronym falls, 4 tiles (right expansion + 3 real expansions of other acronyms, biased to the same objective/domain/first letter). Fall time 10 s at level 1, -0.9 s per level, floor 3.5 s; level up every 6 right. Wrong tap = -1 life; wrong tap or landing = block joins the stack + card to box 1. Game over at 0 of 3 lives or 5 stacked blocks. Keys 1-4 and Space/P work on desktop.
+- Review (`app/review.js`): untimed 4-tile review for Due today, Learn 10 new, Drill weakest objective, Drill any heatmap cell, Flagged, and "Review misses" after a run. Wrong items come back once at the end of the session.
+- Tabs: Play, Due today, Weak spots (heatmap), Deadlines (exam countdown, readiness per domain, new-per-day pace), Data (set/domain filter, backup export/import/reset, flags, links).
+- `/echo/`: home (Play, Review due, best, readiness) + game in landscape with 2x2 big tiles and a quit button.
+- Demo data: `?demo=1` (140 cards in mixed boxes, 4 runs). Never touches real progress.
+- Port Defense: stub route `#/port-defense`, `packs/ports.schema.json`, `packs/ports.sample.json` (30 ports, stub).
+
+## Content
+- `packs/objectives.json`: 27 SY0-801 objectives (IDs + titles), 5 domains + weights, from CompTIA's SY0-801 exam objectives doc v2.0.
+- `packs/acronyms.json`: 214 items.
+  - `set: "801"` (106): the full SY0-801 acronym list, expansions as CompTIA publishes them, checked against doc v2.0.
+  - `set: "ext"` (108): not on the 801 list; standard expansions of terms used in 801 topics (crypto, protocols, IAM, frameworks). Toggle "801 list only" on the Data tab.
+  - `map: "pdf"`: objective tag = objective(s) whose bullets contain the term (lookup against doc v2.0). `map: "claude"`: term is not in any objective's bullets, or is an extended item; tag is a topic mapping. Spot-check these.
+  - Wording quirks kept from the official list: "Security Assertions Markup Language" (standard name: Security Assertion Markup Language), "Portable Document Formats".
+  - No items yet for 2.2 (threat actors) or 4.2 (asset management): acronyms don't cover them.
+- All text is original. No brain dumps, no third-party prep material.
+
+## Next (in order)
+1. Port Defense (12/20-12/22): read `ports.sample.json`, add `waves`, build rule editor (ordered allow/deny, implicit deny) + packet march. Re-check every port against the IANA registry first.
+2. Controls Deck (only if time): control category x type matching; would also cover 1.1, 2.2 and 4.2.
+
+## Known gaps
+- Not yet tested on a real phone install, iOS Safari, or the Echo Show's Silk browser (tested in headless Chrome at 390x844 and 1280x800, plus offline reload).
+- Readiness = acronym recall only; it is not a pass predictor.
+- Leitner days are calendar days on the device clock.
+- No sound.
+
+## Update the pack
+1. Edit the lists in `tools/build_pack.py` (OFF / EXT) and run `python tools/build_pack.py packs`, or edit `packs/acronyms.json` directly. Each item: `{ "id", "a", "x", "obj": ["4.1"], "set": "801"|"ext", "map": "pdf"|"claude", "alt"? }`. `id` must stay stable (progress is keyed by it). `a` and `x` must be unique.
+2. Bump `version` and `counts` in the pack, and bump `VERSION` in `sw.js`.
+3. Commit + push. Pages redeploys in about a minute; the phone picks it up on the next online open.
+4. Items flagged in-app are listed under `flags` in the backup file: export, then fix those ids in the pack.

@@ -1,0 +1,64 @@
+/* Blue Team Arcade styles (on top of kit/kit.css) */
+:root { --block-h: 48px; }
+.runs { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.runs th, .runs td { text-align: left; padding: .3rem .25rem; border-bottom: 1px solid var(--line); }
+.runs th { color: var(--muted); font-weight: 500; }
+.missed { margin: 0; padding-left: 1.1rem; } .missed li { margin: .25rem 0; }
+.av-start { font-size: 1.2rem; min-height: 64px; }
+
+/* Game (phone portrait default) */
+.av { display: flex; flex-direction: column; gap: .6rem; height: calc(100vh - 150px); height: calc(100dvh - 150px); min-height: 460px; }
+.av-hud { display: flex; align-items: center; gap: 1rem; font-variant-numeric: tabular-nums; }
+.av-hud b { font-size: 1.15rem; }
+.av-hud .lives { color: var(--bad); font-size: 1.2rem; letter-spacing: .1em; margin-left: auto; }
+.av-pause { min-height: 40px; padding: .3rem .8rem; }
+.av-field { position: relative; flex: 1; min-height: 200px; background: linear-gradient(180deg, #10151b, #0b0e12); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.av-block { position: absolute; top: 0; left: 50%; transform: translate(-50%, 0); height: var(--block-h); min-width: 120px; padding: 0 1.2rem; display: flex; align-items: center; justify-content: center; background: var(--warn); color: #1d1400; font-weight: 800; font-size: 1.5rem; border-radius: 10px; letter-spacing: .03em; will-change: transform; box-shadow: 0 4px 14px rgba(0,0,0,.4); }
+.av-block.pop { background: var(--good); color: var(--accent-ink); }
+.av-stack { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; }
+.av-row { height: var(--block-h); display: flex; align-items: center; justify-content: center; background: #4a2422; color: #f5c9c6; border-top: 1px solid #6b3330; font-weight: 700; letter-spacing: .05em; }
+.av-msg { position: absolute; left: .75rem; right: .75rem; top: calc(var(--block-h) + .75rem); text-align: center; font-size: .95rem; text-shadow: 0 1px 2px #000; pointer-events: none; }
+.av-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.tile { appearance: none; position: relative; text-align: left; font: inherit; font-size: .92rem; line-height: 1.25; color: var(--text); background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: .7rem .7rem .7rem 1.9rem; min-height: 76px; cursor: pointer; touch-action: manipulation; }
+.tile .k { position: absolute; left: .6rem; top: .65rem; font-size: .7rem; color: var(--muted); }
+.tile:active { transform: scale(.98); }
+.tile.right { background: #17463a; border-color: var(--good); }
+.tile.wrong { background: #4a2422; border-color: var(--bad); }
+
+/* Review */
+.rv-acr { font-size: 2.6rem; font-weight: 800; text-align: center; padding: 1rem 0; letter-spacing: .04em; color: var(--warn); }
+.rv-verdict { font-size: 1.05rem; }
+.rv-end { min-height: 36px; padding: .2rem .8rem; font-size: .85rem; }
+.echo .rv-end { min-height: 56px; font-size: 1.1rem; }
+
+/* Heatmap */
+.heat { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: .4rem; }
+.cell { appearance: none; border: 1px solid rgba(255,255,255,.08); border-radius: 10px; color: #f1f4f7; font: inherit; padding: .5rem; min-height: 72px; display: flex; flex-direction: column; align-items: flex-start; gap: .1rem; cursor: pointer; text-align: left; }
+.cell b { font-size: 1rem; } .cell span { font-size: 1.1rem; font-variant-numeric: tabular-nums; } .cell small { font-size: .7rem; opacity: .85; }
+.cell:disabled { cursor: default; }
+
+/* Wide screens: tiles in one row of four */
+@media (min-width: 900px) and (orientation: landscape) {
+  .av-tiles { grid-template-columns: repeat(4, 1fr); }
+}
+
+/* /echo: 1280x800 landscape, field left, 2x2 big tiles right */
+.echo main { max-width: none; padding: 16px; flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.echo main > * { flex: 1; min-height: 0; }
+.echo .av.av-echo { display: grid; grid-template-columns: 40% 1fr; grid-template-rows: auto 1fr; gap: 16px; height: auto; min-height: 0; }
+.echo .av-echo .av-hud { grid-column: 1 / -1; font-size: 1.4rem; }
+.echo .av-echo .av-hud b { font-size: 1.8rem; }
+.echo .av-echo .av-pause { min-height: 64px; min-width: 96px; font-size: 1.4rem; }
+.echo .av-echo .av-field { --block-h: 84px; }
+.echo .av-echo .av-block { font-size: 2.6rem; }
+.echo .av-echo .av-tiles { grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 16px; }
+.echo .av-echo .tile { font-size: 1.55rem; line-height: 1.2; padding: 1rem 1rem 1rem 2.6rem; border-width: 2px; min-height: 0; }
+.echo .av-echo .tile .k { font-size: 1rem; top: 1rem; left: 1rem; }
+.echo .av-msg { font-size: 1.3rem; }
+.echo .rv-acr { font-size: 3.4rem; padding: .25rem 0; }
+.echo .rv .tile { font-size: 1.4rem; min-height: 130px; }
+.echo .echo-home { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.echo .rv { overflow: auto; }
+.echo .echo-home .btn { font-size: 2.2rem; height: 100%; border-radius: 24px; }
+.echo .echo-home .col { display: grid; grid-template-rows: 1fr 1fr; gap: 20px; }
+.echo .echo-home .card { display: flex; flex-direction: column; justify-content: center; }

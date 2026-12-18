@@ -1,0 +1,149 @@
+{
+ "exam": "SY0-801",
+ "source": "CompTIA SY0-801 V8 Exam Objectives, document version 2.0 (IDs and titles)",
+ "domains": [
+  {
+   "id": "1",
+   "name": "General Security Concepts",
+   "weight": 16,
+   "objectives": [
+    {
+     "id": "1.1",
+     "title": "Explain security concepts and controls."
+    },
+    {
+     "id": "1.2",
+     "title": "Given a scenario, demonstrate the impact of change management processes on security."
+    },
+    {
+     "id": "1.3",
+     "title": "Explain the importance of using appropriate cryptographic solutions."
+    }
+   ]
+  },
+  {
+   "id": "2",
+   "name": "Threats, Vulnerabilities, and Attacks",
+   "weight": 24,
+   "objectives": [
+    {
+     "id": "2.1",
+     "title": "Explain characteristics of threats and vulnerabilities."
+    },
+    {
+     "id": "2.2",
+     "title": "Describe common threat actors and motivations."
+    },
+    {
+     "id": "2.3",
+     "title": "Describe threat vectors and sources."
+    },
+    {
+     "id": "2.4",
+     "title": "Explain types of vulnerabilities and attack surfaces."
+    },
+    {
+     "id": "2.5",
+     "title": "Given a scenario, analyze indicators of malicious activity."
+    },
+    {
+     "id": "2.6",
+     "title": "Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage."
+    }
+   ]
+  },
+  {
+   "id": "3",
+   "name": "Security Architecture",
+   "weight": 19,
+   "objectives": [
+    {
+     "id": "3.1",
+     "title": "Compare and contrast security implications of different architecture models."
+    },
+    {
+     "id": "3.2",
+     "title": "Given a scenario, manage the security architecture to best protect the infrastructure."
+    },
+    {
+     "id": "3.3",
+     "title": "Summarize concepts and strategies used to protect data."
+    },
+    {
+     "id": "3.4",
+     "title": "Explain the importance of resilience and recovery in security architecture."
+    }
+   ]
+  },
+  {
+   "id": "4",
+   "name": "Security Operations",
+   "weight": 27,
+   "objectives": [
+    {
+     "id": "4.1",
+     "title": "Given a scenario, apply mitigating controls, techniques, and solutions to secure the environment."
+    },
+    {
+     "id": "4.2",
+     "title": "Explain the security implications of proper hardware, software, and data asset management."
+    },
+    {
+     "id": "4.3",
+     "title": "Given a scenario, perform tasks associated with vulnerability management."
+    },
+    {
+     "id": "4.4",
+     "title": "Explain security alerting and monitoring concepts and tools."
+    },
+    {
+     "id": "4.5",
+     "title": "Given a scenario, apply concepts related to identity and access management."
+    },
+    {
+     "id": "4.6",
+     "title": "Given a scenario, apply automation and orchestration solutions to secure operations."
+    },
+    {
+     "id": "4.7",
+     "title": "Summarize concepts associated with incident response activities."
+    },
+    {
+     "id": "4.8",
+     "title": "Given a scenario, use data, artifacts and sources to support a security investigation."
+    }
+   ]
+  },
+  {
+   "id": "5",
+   "name": "Security Program Management and Oversight",
+   "weight": 14,
+   "objectives": [
+    {
+     "id": "5.1",
+     "title": "Explain the importance of governance, risk, and compliance artifacts."
+    },
+    {
+     "id": "5.2",
+     "title": "Explain the impact of risk management processes on the security of the organization."
+    },
+    {
+     "id": "5.3",
+     "title": "Explain the assessment and management processes associated with third-party risk."
+    },
+    {
+     "id": "5.4",
+     "title": "Summarize elements of effective security compliance."
+    },
+    {
+     "id": "5.5",
+     "title": "Explain concepts associated with audit and assessment activities."
+    },
+    {
+     "id": "5.6",
+     "title": "Given a scenario, apply security awareness concepts to improve organizational security."
+    }
+   ]
+  }
+ ]
+}

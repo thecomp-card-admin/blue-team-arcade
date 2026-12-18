@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0e1115">
+<meta name="description" content="Offline study games for the SY0-801 security exam. Unofficial.">
+<title>Blue Team Arcade</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="kit/kit.css">
+<link rel="stylesheet" href="app/app.css">
+</head>
+<body>
+<header class="topbar">
+  <span class="brand">Blue Team Arcade</span>
+  <span class="grow"></span>
+  <span class="pill" id="net">online</span>
+  <button class="btn ghost" id="install" hidden>Install</button>
+</header>
+<nav class="tabs" aria-label="Sections">
+  <a href="#/play">Play</a>
+  <a href="#/review">Due today</a>
+  <a href="#/map">Weak spots</a>
+  <a href="#/deadlines">Deadlines</a>
+  <a href="#/data">Data</a>
+</nav>
+<main id="view"><p class="muted">Loading…</p></main>
+<footer class="footer">Unofficial study tool, not affiliated with CompTIA. Progress stays on this device.</footer>
+<script type="module" src="app/main.js"></script>
+</body>
+</html>

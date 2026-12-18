@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" class="echo">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Blue Team Arcade · Echo</title>
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../app/app.css">
+</head>
+<body>
+<main id="view"><p class="muted">Loading…</p></main>
+<script type="module">
+  import * as E from '../app/engine.js';
+  import { mountAvalanche } from '../app/avalanche.js';
+  import { runReview } from '../app/review.js';
+  import { fmt } from '../kit/fmt.js';
+  import { demoBanner } from '../kit/backup.js';
+  import { registerSW } from '../kit/pwa.js';
+
+  const view = document.getElementById('view');
+  let game = null;
+  demoBanner(E.store);
+  registerSW('../sw.js', '../');
+
+  function home() {
+    if (game) { game.destroy(); game = null; }
+    const d = E.store.get();
+    const due = E.dueItems(E.pool());
+    const left = fmt.daysBetween(E.today(), d.settings.examDate);
+    view.innerHTML =
+      '<div class="echo-home">' +
+        '<div class="col"><button class="btn" data-act="play">Play Avalanche</button>' +
+        '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
+        '<div class="col"><div class="card"><div class="muted">Best score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+        '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
+      '</div>';
+    view.querySelector('[data-act=play]').addEventListener('click', function () {
+      view.innerHTML = '';
+      game = mountAvalanche(view, { echo: true, autostart: true, onMenu: home });
+    });
+    view.querySelector('[data-act=due]').addEventListener('click', function () { runReview(view, due, 'Due today', home); });
+  }
+
+  Promise.all([E.loadPacks(), E.store.ready]).then(home).catch(function (e) {
+    view.innerHTML = '<p class="bad">Could not load packs: ' + e.message + '</p>';
+  });
+</script>
+</body>
+</html>
