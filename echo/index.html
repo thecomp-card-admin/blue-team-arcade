@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#12061f">
 <title>Blue Team Arcade · Echo</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
@@ -18,6 +18,7 @@
   import { mountAvalanche } from '../app/avalanche.js';
   import { runReview } from '../app/review.js';
   import { mountPortDefense } from '../app/portdefense.js';
+  import { mountRecall } from '../app/recall.js';
   import { fmt } from '../kit/fmt.js';
   import { demoBanner } from '../kit/backup.js';
   import { registerSW } from '../kit/pwa.js';
@@ -34,15 +35,20 @@
     const left = fmt.daysBetween(E.today(), d.settings.examDate);
     view.innerHTML =
       '<div class="echo-home">' +
-        '<div class="col col3"><button class="btn" data-act="play">Play Avalanche</button>' +
+        '<div class="col col4"><button class="btn rc-go" data-act="recall">Lean-back recall</button>' +
+        '<button class="btn" data-act="play">Play Avalanche</button>' +
         '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
-        '<div class="col"><div class="card"><div class="muted">Best score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+        '<div class="col"><div class="card"><div class="muted">Hi-score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
         '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
       '</div>';
     view.querySelector('[data-act=play]').addEventListener('click', function () {
       view.innerHTML = '';
       game = mountAvalanche(view, { echo: true, autostart: true, onMenu: home });
+    });
+    view.querySelector('[data-act=recall]').addEventListener('click', function () {
+      view.innerHTML = '';
+      game = mountRecall(view, { echo: true, onMenu: home });
     });
     view.querySelector('[data-act=pd]').addEventListener('click', function () {
       view.innerHTML = '';

@@ -1,23 +1,39 @@
-/* theme.css: this app's identity. Linked after kit/kit.css on every page (index + /echo/).
-   Copy this file into a new app and change it; never edit kit/kit.css for one app.
-   The identity rule (VP 2026-12-18): every app gets its own look, feel and name voice.
-   Stock Comp Kit styling is not a finished app.
-
-   Hooks (all optional, defaults live in kit/kit.css):
-     color   --bg --surface --surface-2 --line --text --muted --accent --accent-ink
-             --warn --bad --good --focus --topbar-bg --demo-bg --demo-ink
-     type    --font --font-display --mono --display-weight --display-case --display-spacing
-     shape   --radius --btn-radius --tab-radius --border-w --card-shadow --btn-shadow
-             --btn-case --btn-spacing
-     art     --page-art --card-art  (CSS gradients only; no image downloads, no webfonts)
-     size    --tap (phone >= 44px, echo >= 88px)
-   Rules: keep text contrast >= 4.5:1 and the demo banner readable; system fonts only.
-   Also set theme_color/background_color in manifest.webmanifest and <meta name="theme-color">. */
-
+/* Blue Team Arcade identity: NEON CABINET. 1987 arcade, insert coin, beat the high score.
+   System fonts only. Contrast: body text #f5ecff on #1d0b33 ~ 15:1; pink buttons use dark ink. */
 :root {
-  /* Example: leave empty to keep the kit default. */
+  --bg: #12061f; --surface: #1d0b33; --surface-2: #2a1147; --line: #5a2b8c;
+  --text: #f5ecff; --muted: #b9a3d8; --accent: #ff3fa4; --accent-ink: #1a0010;
+  --warn: #ffe14d; --bad: #ff5a5a; --good: #3dffd8; --focus: #3dffd8;
+  --topbar-bg: #0b0314; --demo-bg: #ffe14d; --demo-ink: #1a1200;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-display: "Arial Black", "Helvetica Neue", Impact, system-ui, sans-serif; --display-case: uppercase; --display-spacing: .06em; --display-weight: 900;
+  --radius: 6px; --btn-radius: 6px; --tab-radius: 4px; --border-w: 2px; --btn-case: uppercase; --btn-spacing: .06em;
+  --btn-shadow: 0 4px 0 #8a0f52, 0 0 16px rgba(255,63,164,.45);
+  --card-shadow: 0 0 0 1px rgba(61,255,216,.15), 0 0 24px rgba(255,63,164,.12);
+  --page-art: linear-gradient(180deg, transparent 60%, rgba(255,63,164,.12)), repeating-linear-gradient(90deg, rgba(61,255,216,.06) 0 2px, transparent 2px 48px), linear-gradient(#12061f, #1a0830);
 }
+.topbar { border-bottom-color: var(--accent); }
+.topbar .brand { color: var(--warn); text-shadow: 3px 3px 0 #8a0f52, 0 0 14px rgba(255,225,77,.6); font-size: 1.15rem; }
+.topbar .brand::after { content: " · insert coin"; font-family: var(--font); font-weight: 600; font-size: .7rem; color: var(--good); letter-spacing: .15em; text-shadow: none; animation: blink 1.2s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+h1 { color: var(--good); text-shadow: 0 0 12px rgba(61,255,216,.5); }
+.tabs a[aria-current=page] { background: var(--accent); color: var(--accent-ink); font-weight: 800; }
+.stat { color: var(--warn); font-family: var(--font-display); }
+.av-field { background: linear-gradient(180deg, #1a0830, #0b0314) !important; border-color: var(--good) !important; box-shadow: inset 0 0 30px rgba(61,255,216,.15); }
+.av-block { background: var(--accent) !important; color: #fff !important; font-family: var(--font-display); border-radius: 4px !important; box-shadow: 0 0 22px rgba(255,63,164,.8), 0 4px 0 #8a0f52 !important; }
+.av-row { background: #3a0d2a !important; color: #ffb3d9 !important; border-top: 2px solid var(--accent) !important; }
+.tile { border-color: var(--line) !important; background: var(--surface-2) !important; box-shadow: 0 3px 0 #0b0314; }
+.tile .k { color: var(--warn) !important; font-weight: 800; }
+.av-hud .lives { color: var(--accent); text-shadow: 0 0 8px var(--accent); }
+.footer { color: var(--muted); border-top-color: var(--line); }
+.echo { --bg: #0b0314; --surface: #1a0830; --surface-2: #2a1147; --line: #6d36a8; --text: #fff; --muted: #cdb8ea; }
 
-.echo {
-  /* Echo Show 8 overrides (1280x800, Silk). */
-}
+.av-start, .pd-go, .rc-go { font-family: var(--font-display); letter-spacing: .1em; }
+.rc-acr { color: var(--warn); text-shadow: 3px 3px 0 #8a0f52, 0 0 22px rgba(255,225,77,.5); }
+.rc-stage { background: linear-gradient(180deg, #1a0830, #0b0314); border-color: var(--good); box-shadow: inset 0 0 30px rgba(61,255,216,.15); }
+.pd-lane { background: linear-gradient(180deg, #1a0830, #0b0314); border-color: var(--good); }
+.pd-pkt { box-shadow: 0 0 16px rgba(255,63,164,.6); }
+.pd-stars { color: var(--warn); text-shadow: 0 0 8px rgba(255,225,77,.6); }
+.cell { border-color: rgba(61,255,216,.25); }
+.runs th { color: var(--good); }
+input, select { background: #2a1147; color: var(--text); border-color: var(--line); }

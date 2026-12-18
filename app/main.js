@@ -3,6 +3,7 @@ import * as E from './engine.js';
 import { mountAvalanche } from './avalanche.js';
 import { runReview } from './review.js';
 import { mountPortDefense } from './portdefense.js';
+import { mountRecall } from './recall.js';
 import { fmt } from '../kit/fmt.js';
 import { mountBackup, demoBanner } from '../kit/backup.js';
 import { registerSW, wireInstall, wireOnline } from '../kit/pwa.js';
@@ -49,12 +50,14 @@ function viewReview(root) {
       '<h1>Due today</h1>' +
       '<div class="card"><div class="stat">' + fmt.int(due.length) + '</div><div class="muted small">cards due (Leitner boxes 1-5: due same day, 1, 3, 7, 14 days)</div></div>' +
       '<button class="btn" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button>' +
+      '<button class="btn ghost" data-act="recall">Lean-back recall (hands-free, reads aloud)</button>' +
       '<button class="btn ghost" data-act="new"' + (unseen.length ? '' : ' disabled') + '>Learn 10 new (' + unseen.length + ' unseen)</button>' +
       (weakest ? '<button class="btn ghost" data-act="weak">Drill weakest: ' + weakest.id + ' (' + fmt.pct(weakest.mastery) + ')</button>' : '') +
       '<button class="btn ghost" data-act="flags"' + (flags.length ? '' : ' disabled') + '>Review flagged (' + flags.length + ')</button>' +
       (due.length ? '<div class="card"><h3>Due</h3><p class="small mono">' + due.slice(0, 40).map(function (it) { return esc(it.a); }).join(' · ') + (due.length > 40 ? ' …' : '') + '</p></div>' : '') +
     '</div>';
   root.querySelector('[data-act=due]').addEventListener('click', function () { review(due, 'Due today'); });
+  root.querySelector('[data-act=recall]').addEventListener('click', function () { view.innerHTML = ''; current = mountRecall(view, { onMenu: route }); });
   root.querySelector('[data-act=new]').addEventListener('click', function () { review(E.shuffle(unseen.slice()).slice(0, 10), 'New cards'); });
   const w = root.querySelector('[data-act=weak]');
   if (w) w.addEventListener('click', function () { review(E.pool({ obj: weakest.id }), 'Drill ' + weakest.id); });

@@ -23,14 +23,15 @@ export const store = createStore({
   demoSeedUrl: BASE + 'demo/seed.json'
 });
 
-let PACK = null, OBJ = null;
+let PACK = null, OBJ = null, DECOYS = [];
 export function loadPacks() {
   if (PACK) return Promise.resolve({ pack: PACK, obj: OBJ });
   return Promise.all([
     fetch(BASE + 'packs/acronyms.json').then(function (r) { return r.json(); }),
-    fetch(BASE + 'packs/objectives.json').then(function (r) { return r.json(); })
+    fetch(BASE + 'packs/objectives.json').then(function (r) { return r.json(); }),
+    fetch(BASE + 'packs/decoys.json').then(function (r) { return r.json(); }).catch(function () { return { items: [] }; })
   ]).then(function (res) {
-    PACK = res[0]; OBJ = res[1];
+    PACK = res[0]; OBJ = res[1]; DECOYS = res[2].items || [];
     OBJ.byId = {};
     OBJ.domains.forEach(function (d) { d.objectives.forEach(function (o) { o.domain = d.id; OBJ.byId[o.id] = o; }); });
     PACK.byId = {};
@@ -94,22 +95,44 @@ function shuffle(a) {
 }
 export { shuffle };
 
-// Four tiles: the right expansion + 3 real expansions of other acronyms.
-// Prefers look-alikes: same objective, same domain, same first letter.
+// Four tiles: the right expansion + 3 real expansions of OTHER acronyms (pack items or decoys.json,
+// all real IT/security terms). Hard by design (VP 2026-12-18): wrong tiles are picked for look-alike
+// acronyms (anagram, one letter off, same opening letters) and shared words in the expansion,
+// so the answer can't be found by spotting the only expansion whose initials fit.
+const STOP = { and: 1, the: 1, for: 1, of: 1, over: 1, with: 1, as: 1, a: 1, to: 1, on: 1, in: 1 };
+function letters(a) { return String(a).toUpperCase().replace(/[^A-Z0-9]/g, ''); }
+function words(x) { return String(x).toLowerCase().split(/[^a-z0-9]+/).filter(function (w) { return w.length > 2 && !STOP[w]; }); }
+function edit(a, b) {
+  const m = a.length, n = b.length, d = [];
+  for (let i = 0; i <= m; i++) { d[i] = [i]; }
+  for (let j = 0; j <= n; j++) d[0][j] = j;
+  for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[m][n];
+}
+export function lookAlike(item, o) {
+  const A = letters(item.a), B = letters(o.a);
+  let s = 0;
+  if (A.split('').sort().join('') === B.split('').sort().join('')) s += 6;
+  const ed = edit(A, B);
+  if (ed === 1) s += 5; else if (ed === 2) s += 2;
+  if (A.slice(0, 2) === B.slice(0, 2)) s += 2.5; else if (A[0] === B[0]) s += 1.5;
+  if (A.length === B.length) s += 1;
+  const shared = A.split('').filter(function (c, i) { return B.indexOf(c) >= 0 && A.indexOf(c) === i; }).length;
+  s += shared / Math.max(A.length, 1) * 2;
+  const wi = words(item.x), wo = words(o.x);
+  s += Math.min(5, wo.filter(function (w) { return wi.indexOf(w) >= 0; }).length * 2.5);
+  if (o.obj && item.obj && o.obj.some(function (x) { return item.obj.indexOf(x) >= 0; })) s += 1.5;
+  return s;
+}
 export function choices(item) {
-  const scored = PACK.items.filter(function (o) { return o.id !== item.id && o.x.toLowerCase() !== item.x.toLowerCase(); })
-    .map(function (o) {
-      let s = Math.random() * 2.5;
-      if (o.obj.some(function (x) { return item.obj.indexOf(x) >= 0; })) s += 3;
-      else if (o.domain === item.domain) s += 1;
-      if (o.a[0].toUpperCase() === item.a[0].toUpperCase()) s += 1.5;
-      if (Math.abs(o.x.length - item.x.length) < 12) s += 0.5;
-      return { o: o, s: s };
-    })
-    .sort(function (a, b) { return b.s - a.s });
+  const right = item.x.toLowerCase();
+  const cands = PACK.items.concat(DECOYS).filter(function (o) {
+    return o.id !== item.id && letters(o.a) !== letters(item.a) && o.x.toLowerCase() !== right;
+  }).map(function (o) { return { o: o, s: lookAlike(item, o) + Math.random() * 1.2 }; })
+    .sort(function (a, b) { return b.s - a.s; });
   const picks = [], used = {};
-  for (let i = 0; i < scored.length && picks.length < 3; i++) {
-    const o = scored[i].o; if (used[o.x]) continue; used[o.x] = 1; picks.push(o);
+  for (let i = 0; i < cands.length && picks.length < 3; i++) {
+    const o = cands[i].o, k = o.x.toLowerCase(); if (used[k]) continue; used[k] = 1; picks.push(o);
   }
   return shuffle([{ text: item.x, right: true }].concat(picks.map(function (o) { return { text: o.x, right: false, from: o.a }; })));
 }

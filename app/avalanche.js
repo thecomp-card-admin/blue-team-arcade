@@ -6,8 +6,9 @@ import * as E from './engine.js';
 import { fmt } from '../kit/fmt.js';
 
 const MAX_ROWS = 5;
-const PER_LEVEL = 6;
-function fallMs(level) { return Math.max(3500, 10000 - (level - 1) * 900); }
+const PER_LEVEL = 5;
+// Harder ramp (VP 2026-12-18): 8 s at level 1, -0.8 s per level, floor 3 s.
+function fallMs(level) { return Math.max(3000, 8000 - (level - 1) * 800); }
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
 export function mountAvalanche(root, opts) {
@@ -25,12 +26,12 @@ export function mountAvalanche(root, opts) {
         '<h1>Acronym Avalanche</h1>' +
         '<p class="muted">Tap the right expansion before the block lands. 3 lives. Misses go to review box 1.</p>' +
         '<div class="row gap wrap">' +
-          '<div class="card grow"><div class="muted small">Best</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+          '<div class="card grow"><div class="muted small">Hi-score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
           '<div class="card grow"><div class="muted small">In play</div><div class="stat">' + fmt.int(items.length) + '</div></div>' +
           '<div class="card grow"><div class="muted small">Due now</div><div class="stat">' + fmt.int(due) + '</div></div>' +
         '</div>' +
-        '<button class="btn av-start" data-act="start">Start</button>' +
-        (runs.length ? '<div class="card"><h3>Recent runs</h3><table class="runs"><tr><th>When</th><th>Score</th><th>Lvl</th><th>Right</th><th>Miss</th></tr>' +
+        '<button class="btn av-start" data-act="start">Press start</button>' +
+        (runs.length ? '<div class="card"><h3>High score table</h3><table class="runs"><tr><th>When</th><th>Score</th><th>Lvl</th><th>Right</th><th>Miss</th></tr>' +
           runs.map(function (r) { return '<tr><td>' + fmt.date(r.at) + '</td><td>' + fmt.int(r.score) + '</td><td>' + r.level + '</td><td>' + r.correct + '</td><td>' + r.missed + '</td></tr>'; }).join('') +
           '</table></div>' : '') +
       '</div>';
@@ -166,7 +167,7 @@ export function mountAvalanche(root, opts) {
     const P = E.pack();
     root.innerHTML =
       '<div class="av-menu stack">' +
-        '<h1>Game over</h1>' +
+        '<h1>Game over</h1><p class="muted small">Insert coin to continue.</p>' +
         '<div class="row gap wrap">' +
           '<div class="card grow"><div class="muted small">Score' + (run.score > best ? ' · new best' : '') + '</div><div class="stat">' + fmt.int(run.score) + '</div></div>' +
           '<div class="card grow"><div class="muted small">Level</div><div class="stat">' + run.level + '</div></div>' +
@@ -174,7 +175,7 @@ export function mountAvalanche(root, opts) {
         '</div>' +
         (missed.length ? '<div class="card"><h3>Missed (now in box 1)</h3><ul class="missed">' +
           missed.map(function (id) { const it = P.byId[id]; return '<li><b>' + esc(it.a) + '</b> ' + esc(it.x) + ' <span class="muted small">' + it.obj.join(', ') + '</span></li>'; }).join('') + '</ul></div>' : '') +
-        '<div class="row gap wrap"><button class="btn grow" data-act="again">Play again</button>' +
+        '<div class="row gap wrap"><button class="btn grow" data-act="again">Continue? Play again</button>' +
         (opts.onReview && missed.length ? '<button class="btn ghost grow" data-act="review">Review misses</button>' : '') +
         '<button class="btn ghost grow" data-act="menu">Menu</button></div>' +
       '</div>';

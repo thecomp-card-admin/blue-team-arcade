@@ -1,4 +1,4 @@
-# HANDOVER: Blue Team Arcade v0.3 (2026-12-18)
+# HANDOVER: Blue Team Arcade v0.4 (2026-12-18)
 
 Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no trackers, no external calls).
 
@@ -28,6 +28,12 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
 - Wave 8 is the rule-order wave (a broad LAN allow above the Telnet/TFTP denies breaches twice).
 - Saved in `pd` (new top-level key with a default; schema stays 1, so older saves load unchanged): best/stars/tries per wave, right/wrong per port, rule drafts per wave.
 - Ports: IANA assignments, spot-checked on the IANA registry 2026-12-18 (465 submissions, 993 imaps, 1812/1813 radius, 3389 ms-wbt-server). 514/udp = syslog (514/tcp is a different service).
+
+## v0.4 (2026-12-18, VP feedback)
+- Identity "Neon Cabinet" (VP picked B): 1987 arcade, magenta/cyan/yellow on deep purple, Arial Black headings, hi-score voice ("Press start", "Game over · Insert coin"). All in `theme.css`; new icons + manifest colors.
+- Harder Avalanche: wrong tiles now come from the pack plus `packs/decoys.json` (242 real IT/security terms never asked; no acronym or expansion shared with the pack, checked by the test). Picked for look-alike acronyms (anagram, 1-2 letters off, same opening) and shared expansion words, e.g. CSRF vs CSR / SSRF / CSF, TOTP vs HOTP / OTP / TOCTOU. Faster ramp: 8 s at level 1, -0.8 s/level, floor 3 s, level up every 5.
+- Lean-back recall (`app/recall.js`): first button on `/echo/` and on Due today. Acronym shows (and is read aloud, spelled, if the browser has a voice); say it, it reveals; tap anywhere on the left half = missed, right half = got it; no tap = no grade. Radio mode: no taps at all, just cycles and reads. Grades into the same Leitner boxes.
+- Voice answers (speech recognition) not built: Silk support is unknown and the Echo's mics belong to Alexa. Speech output is feature-detected; untested on Silk.
 
 ## Next
 - Freeze until the exam (VP 2026-12-18). Only fixes and the identity pass (theme.css).

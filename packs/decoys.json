@@ -1,0 +1,979 @@
+{
+"id": "decoys",
+"version": "1.0.0",
+"status": "Wrong-answer tiles only, never asked. Real IT/security terms whose acronyms look like tested ones. No acronym or expansion here matches one in acronyms.json (checked at build).",
+"items": [
+{
+"a": "ACE",
+"x": "Access Control Entry"
+},
+{
+"a": "ADFS",
+"x": "Active Directory Federation Services"
+},
+{
+"a": "AH",
+"x": "Authentication Header"
+},
+{
+"a": "ASLR",
+"x": "Address Space Layout Randomization"
+},
+{
+"a": "ASN",
+"x": "Autonomous System Number"
+},
+{
+"a": "ATO",
+"x": "Authority to Operate"
+},
+{
+"a": "BGP",
+"x": "Border Gateway Protocol"
+},
+{
+"a": "BPA",
+"x": "Business Partnership Agreement"
+},
+{
+"a": "CAA",
+"x": "Certification Authority Authorization"
+},
+{
+"a": "CBC",
+"x": "Cipher Block Chaining"
+},
+{
+"a": "CCMP",
+"x": "Counter Mode Cipher Block Chaining Message Authentication Code Protocol"
+},
+{
+"a": "CDN",
+"x": "Content Delivery Network"
+},
+{
+"a": "CHAP",
+"x": "Challenge-Handshake Authentication Protocol"
+},
+{
+"a": "CIDR",
+"x": "Classless Inter-Domain Routing"
+},
+{
+"a": "CMDB",
+"x": "Configuration Management Database"
+},
+{
+"a": "CNAPP",
+"x": "Cloud-Native Application Protection Platform"
+},
+{
+"a": "CWPP",
+"x": "Cloud Workload Protection Platform"
+},
+{
+"a": "CSP",
+"x": "Content Security Policy"
+},
+{
+"a": "CRLF",
+"x": "Carriage Return Line Feed"
+},
+{
+"a": "CTR",
+"x": "Counter Mode"
+},
+{
+"a": "DSPM",
+"x": "Data Security Posture Management"
+},
+{
+"a": "SSPM",
+"x": "SaaS Security Posture Management"
+},
+{
+"a": "DAM",
+"x": "Database Activity Monitoring"
+},
+{
+"a": "DES",
+"x": "Data Encryption Standard"
+},
+{
+"a": "DMZ",
+"x": "Demilitarized Zone"
+},
+{
+"a": "DOM",
+"x": "Document Object Model"
+},
+{
+"a": "DSA",
+"x": "Digital Signature Algorithm"
+},
+{
+"a": "DTLS",
+"x": "Datagram Transport Layer Security"
+},
+{
+"a": "EFS",
+"x": "Encrypting File System"
+},
+{
+"a": "EPP",
+"x": "Endpoint Protection Platform"
+},
+{
+"a": "ESP",
+"x": "Encapsulating Security Payload"
+},
+{
+"a": "FAR",
+"x": "False Acceptance Rate"
+},
+{
+"a": "FRR",
+"x": "False Rejection Rate"
+},
+{
+"a": "FQDN",
+"x": "Fully Qualified Domain Name"
+},
+{
+"a": "GCM",
+"x": "Galois/Counter Mode"
+},
+{
+"a": "GPO",
+"x": "Group Policy Object"
+},
+{
+"a": "GRE",
+"x": "Generic Routing Encapsulation"
+},
+{
+"a": "HSTS",
+"x": "HTTP Strict Transport Security"
+},
+{
+"a": "HSRP",
+"x": "Hot Standby Router Protocol"
+},
+{
+"a": "IAST",
+"x": "Interactive Application Security Testing"
+},
+{
+"a": "IKE",
+"x": "Internet Key Exchange"
+},
+{
+"a": "IMEI",
+"x": "International Mobile Equipment Identity"
+},
+{
+"a": "IMSI",
+"x": "International Mobile Subscriber Identity"
+},
+{
+"a": "IoA",
+"x": "Indicator of Attack"
+},
+{
+"a": "ISMS",
+"x": "Information Security Management System"
+},
+{
+"a": "ISP",
+"x": "Internet Service Provider"
+},
+{
+"a": "JWT",
+"x": "JSON Web Token"
+},
+{
+"a": "KEK",
+"x": "Key Encryption Key"
+},
+{
+"a": "KMS",
+"x": "Key Management Service"
+},
+{
+"a": "L2TP",
+"x": "Layer 2 Tunneling Protocol"
+},
+{
+"a": "LDAPS",
+"x": "Lightweight Directory Access Protocol over SSL"
+},
+{
+"a": "LSASS",
+"x": "Local Security Authority Subsystem Service"
+},
+{
+"a": "MAC",
+"x": "Mandatory Access Control"
+},
+{
+"a": "ABAC",
+"x": "Attribute-Based Access Control"
+},
+{
+"a": "MD5",
+"x": "Message Digest 5"
+},
+{
+"a": "MPLS",
+"x": "Multiprotocol Label Switching"
+},
+{
+"a": "MTU",
+"x": "Maximum Transmission Unit"
+},
+{
+"a": "NAS",
+"x": "Network-Attached Storage"
+},
+{
+"a": "NOC",
+"x": "Network Operations Center"
+},
+{
+"a": "NTLM",
+"x": "NT LAN Manager"
+},
+{
+"a": "OSPF",
+"x": "Open Shortest Path First"
+},
+{
+"a": "OTA",
+"x": "Over-the-Air"
+},
+{
+"a": "PAP",
+"x": "Password Authentication Protocol"
+},
+{
+"a": "PAT",
+"x": "Port Address Translation"
+},
+{
+"a": "PBKDF2",
+"x": "Password-Based Key Derivation Function 2"
+},
+{
+"a": "PCAP",
+"x": "Packet Capture"
+},
+{
+"a": "PGP",
+"x": "Pretty Good Privacy"
+},
+{
+"a": "PIV",
+"x": "Personal Identity Verification"
+},
+{
+"a": "PoE",
+"x": "Power over Ethernet"
+},
+{
+"a": "PoC",
+"x": "Proof of Concept"
+},
+{
+"a": "RAID",
+"x": "Redundant Array of Independent Disks"
+},
+{
+"a": "RARP",
+"x": "Reverse Address Resolution Protocol"
+},
+{
+"a": "RASP",
+"x": "Runtime Application Self-Protection"
+},
+{
+"a": "SAN",
+"x": "Storage Area Network"
+},
+{
+"a": "SAM",
+"x": "Security Account Manager"
+},
+{
+"a": "SCP",
+"x": "Secure Copy Protocol"
+},
+{
+"a": "SCEP",
+"x": "Simple Certificate Enrollment Protocol"
+},
+{
+"a": "SDK",
+"x": "Software Development Kit"
+},
+{
+"a": "SID",
+"x": "Security Identifier"
+},
+{
+"a": "SLO",
+"x": "Service Level Objective"
+},
+{
+"a": "OLA",
+"x": "Operational Level Agreement"
+},
+{
+"a": "SNI",
+"x": "Server Name Indication"
+},
+{
+"a": "SOA",
+"x": "Start of Authority"
+},
+{
+"a": "SPN",
+"x": "Service Principal Name"
+},
+{
+"a": "SRTP",
+"x": "Secure Real-time Transport Protocol"
+},
+{
+"a": "SSID",
+"x": "Service Set Identifier"
+},
+{
+"a": "STP",
+"x": "Spanning Tree Protocol"
+},
+{
+"a": "TKIP",
+"x": "Temporal Key Integrity Protocol"
+},
+{
+"a": "TOCTOU",
+"x": "Time-of-Check to Time-of-Use"
+},
+{
+"a": "TTL",
+"x": "Time to Live"
+},
+{
+"a": "UAC",
+"x": "User Account Control"
+},
+{
+"a": "UBA",
+"x": "User Behavior Analytics"
+},
+{
+"a": "URI",
+"x": "Uniform Resource Identifier"
+},
+{
+"a": "URL",
+"x": "Uniform Resource Locator"
+},
+{
+"a": "VRRP",
+"x": "Virtual Router Redundancy Protocol"
+},
+{
+"a": "VTP",
+"x": "VLAN Trunking Protocol"
+},
+{
+"a": "WEP",
+"x": "Wired Equivalent Privacy"
+},
+{
+"a": "WPA2",
+"x": "Wi-Fi Protected Access 2"
+},
+{
+"a": "WPS",
+"x": "Wi-Fi Protected Setup"
+},
+{
+"a": "XML",
+"x": "Extensible Markup Language"
+},
+{
+"a": "XXE",
+"x": "XML External Entity"
+},
+{
+"a": "ITDR",
+"x": "Identity Threat Detection and Response"
+},
+{
+"a": "HBOM",
+"x": "Hardware Bill of Materials"
+},
+{
+"a": "SCA",
+"x": "Software Composition Analysis"
+},
+{
+"a": "RTOS",
+"x": "Real-Time Operating System"
+},
+{
+"a": "RPA",
+"x": "Robotic Process Automation"
+},
+{
+"a": "RPC",
+"x": "Remote Procedure Call"
+},
+{
+"a": "LFI",
+"x": "Local File Inclusion"
+},
+{
+"a": "SSI",
+"x": "Server-Side Includes"
+},
+{
+"a": "TEE",
+"x": "Trusted Execution Environment"
+},
+{
+"a": "DPI",
+"x": "Deep Packet Inspection"
+},
+{
+"a": "NTA",
+"x": "Network Traffic Analysis"
+},
+{
+"a": "MTTD",
+"x": "Mean Time to Detect"
+},
+{
+"a": "MTTF",
+"x": "Mean Time to Failure"
+},
+{
+"a": "WRT",
+"x": "Work Recovery Time"
+},
+{
+"a": "MTD",
+"x": "Maximum Tolerable Downtime"
+},
+{
+"a": "COOP",
+"x": "Continuity of Operations Plan"
+},
+{
+"a": "DRaaS",
+"x": "Disaster Recovery as a Service"
+},
+{
+"a": "ISA",
+"x": "Interconnection Security Agreement"
+},
+{
+"a": "SPI",
+"x": "Sensitive Personal Information"
+},
+{
+"a": "GLBA",
+"x": "Gramm-Leach-Bliley Act"
+},
+{
+"a": "CCPA",
+"x": "California Consumer Privacy Act"
+},
+{
+"a": "FISMA",
+"x": "Federal Information Security Modernization Act"
+},
+{
+"a": "CMMC",
+"x": "Cybersecurity Maturity Model Certification"
+},
+{
+"a": "CSF",
+"x": "Cybersecurity Framework"
+},
+{
+"a": "RMF",
+"x": "Risk Management Framework"
+},
+{
+"a": "CISA",
+"x": "Cybersecurity and Infrastructure Security Agency"
+},
+{
+"a": "CERT",
+"x": "Computer Emergency Response Team"
+},
+{
+"a": "CSIRT",
+"x": "Computer Security Incident Response Team"
+},
+{
+"a": "PIN",
+"x": "Personal Identification Number"
+},
+{
+"a": "PAN",
+"x": "Personal Area Network"
+},
+{
+"a": "MAN",
+"x": "Metropolitan Area Network"
+},
+{
+"a": "WAN",
+"x": "Wide Area Network"
+},
+{
+"a": "WLAN",
+"x": "Wireless Local Area Network"
+},
+{
+"a": "VPS",
+"x": "Virtual Private Server"
+},
+{
+"a": "RDS",
+"x": "Remote Desktop Services"
+},
+{
+"a": "SNTP",
+"x": "Simple Network Time Protocol"
+},
+{
+"a": "TFTP",
+"x": "Trivial File Transfer Protocol"
+},
+{
+"a": "FTPS",
+"x": "File Transfer Protocol Secure"
+},
+{
+"a": "MIME",
+"x": "Multipurpose Internet Mail Extensions"
+},
+{
+"a": "S/MIME",
+"x": "Secure/Multipurpose Internet Mail Extensions"
+},
+{
+"a": "ARC",
+"x": "Authenticated Received Chain"
+},
+{
+"a": "MTA",
+"x": "Mail Transfer Agent"
+},
+{
+"a": "DANE",
+"x": "DNS-based Authentication of Named Entities"
+},
+{
+"a": "DoH",
+"x": "DNS over HTTPS"
+},
+{
+"a": "DoT",
+"x": "DNS over TLS"
+},
+{
+"a": "LEAP",
+"x": "Lightweight Extensible Authentication Protocol"
+},
+{
+"a": "OWE",
+"x": "Opportunistic Wireless Encryption"
+},
+{
+"a": "WIDS",
+"x": "Wireless Intrusion Detection System"
+},
+{
+"a": "NAP",
+"x": "Network Access Protection"
+},
+{
+"a": "IDPS",
+"x": "Intrusion Detection and Prevention System"
+},
+{
+"a": "SWG",
+"x": "Secure Web Gateway"
+},
+{
+"a": "ZTA",
+"x": "Zero Trust Architecture"
+},
+{
+"a": "PEP",
+"x": "Policy Enforcement Point"
+},
+{
+"a": "PDP",
+"x": "Policy Decision Point"
+},
+{
+"a": "PIP",
+"x": "Policy Information Point"
+},
+{
+"a": "SDP",
+"x": "Software-Defined Perimeter"
+},
+{
+"a": "IGA",
+"x": "Identity Governance and Administration"
+},
+{
+"a": "PAW",
+"x": "Privileged Access Workstation"
+},
+{
+"a": "JEA",
+"x": "Just Enough Administration"
+},
+{
+"a": "TGS",
+"x": "Ticket Granting Service"
+},
+{
+"a": "RC4",
+"x": "Rivest Cipher 4"
+},
+{
+"a": "ECDSA",
+"x": "Elliptic Curve Digital Signature Algorithm"
+},
+{
+"a": "ECDHE",
+"x": "Elliptic Curve Diffie-Hellman Ephemeral"
+},
+{
+"a": "CMAC",
+"x": "Cipher-based Message Authentication Code"
+},
+{
+"a": "PKCS",
+"x": "Public Key Cryptography Standards"
+},
+{
+"a": "RA",
+"x": "Registration Authority"
+},
+{
+"a": "OID",
+"x": "Object Identifier"
+},
+{
+"a": "DER",
+"x": "Distinguished Encoding Rules"
+},
+{
+"a": "PEM",
+"x": "Privacy-Enhanced Mail"
+},
+{
+"a": "DRM",
+"x": "Digital Rights Management"
+},
+{
+"a": "IRM",
+"x": "Information Rights Management"
+},
+{
+"a": "TIP",
+"x": "Threat Intelligence Platform"
+},
+{
+"a": "TLP",
+"x": "Traffic Light Protocol"
+},
+{
+"a": "CPE",
+"x": "Common Platform Enumeration"
+},
+{
+"a": "CCE",
+"x": "Common Configuration Enumeration"
+},
+{
+"a": "EPSS",
+"x": "Exploit Prediction Scoring System"
+},
+{
+"a": "KEV",
+"x": "Known Exploited Vulnerabilities"
+},
+{
+"a": "OVAL",
+"x": "Open Vulnerability and Assessment Language"
+},
+{
+"a": "SIGINT",
+"x": "Signals Intelligence"
+},
+{
+"a": "C2",
+"x": "Command and Control"
+},
+{
+"a": "PUP",
+"x": "Potentially Unwanted Program"
+},
+{
+"a": "SPIM",
+"x": "Spam over Instant Messaging"
+},
+{
+"a": "SPIT",
+"x": "Spam over Internet Telephony"
+},
+{
+"a": "DLL",
+"x": "Dynamic Link Library"
+},
+{
+"a": "ROP",
+"x": "Return-Oriented Programming"
+},
+{
+"a": "DEP",
+"x": "Data Execution Prevention"
+},
+{
+"a": "FaaS",
+"x": "Function as a Service"
+},
+{
+"a": "DaaS",
+"x": "Desktop as a Service"
+},
+{
+"a": "NFV",
+"x": "Network Functions Virtualization"
+},
+{
+"a": "VXLAN",
+"x": "Virtual Extensible Local Area Network"
+},
+{
+"a": "PLC",
+"x": "Programmable Logic Controller"
+},
+{
+"a": "HMI",
+"x": "Human-Machine Interface"
+},
+{
+"a": "RTU",
+"x": "Remote Terminal Unit"
+},
+{
+"a": "DCS",
+"x": "Distributed Control System"
+},
+{
+"a": "IIoT",
+"x": "Industrial Internet of Things"
+},
+{
+"a": "FPGA",
+"x": "Field-Programmable Gate Array"
+},
+{
+"a": "MAM",
+"x": "Mobile Application Management"
+},
+{
+"a": "UEM",
+"x": "Unified Endpoint Management"
+},
+{
+"a": "EMM",
+"x": "Enterprise Mobility Management"
+},
+{
+"a": "COPE",
+"x": "Corporate-Owned, Personally Enabled"
+},
+{
+"a": "CYOD",
+"x": "Choose Your Own Device"
+},
+{
+"a": "RFID",
+"x": "Radio Frequency Identification"
+},
+{
+"a": "PDU",
+"x": "Power Distribution Unit"
+},
+{
+"a": "QSFP",
+"x": "Quad Small Form-factor Pluggable"
+},
+{
+"a": "NDP",
+"x": "Neighbor Discovery Protocol"
+},
+{
+"a": "BOOTP",
+"x": "Bootstrap Protocol"
+},
+{
+"a": "IGMP",
+"x": "Internet Group Management Protocol"
+},
+{
+"a": "SCTP",
+"x": "Stream Control Transmission Protocol"
+},
+{
+"a": "PTP",
+"x": "Precision Time Protocol"
+},
+{
+"a": "SIP",
+"x": "Session Initiation Protocol"
+},
+{
+"a": "RTP",
+"x": "Real-time Transport Protocol"
+},
+{
+"a": "OCR",
+"x": "Optical Character Recognition"
+},
+{
+"a": "ML",
+"x": "Machine Learning"
+},
+{
+"a": "NLP",
+"x": "Natural Language Processing"
+},
+{
+"a": "GAN",
+"x": "Generative Adversarial Network"
+},
+{
+"a": "RAG",
+"x": "Retrieval-Augmented Generation"
+},
+{
+"a": "U2F",
+"x": "Universal 2nd Factor"
+},
+{
+"a": "2FA",
+"x": "Two-Factor Authentication"
+},
+{
+"a": "PMK",
+"x": "Pairwise Master Key"
+},
+{
+"a": "EMI",
+"x": "Electromagnetic Interference"
+},
+{
+"a": "EMP",
+"x": "Electromagnetic Pulse"
+},
+{
+"a": "HVAC",
+"x": "Heating, Ventilation, and Air Conditioning"
+},
+{
+"a": "CCTV",
+"x": "Closed-Circuit Television"
+},
+{
+"a": "PTZ",
+"x": "Pan-Tilt-Zoom"
+},
+{
+"a": "TCO",
+"x": "Total Cost of Ownership"
+},
+{
+"a": "EF",
+"x": "Exposure Factor"
+},
+{
+"a": "KRI",
+"x": "Key Risk Indicator"
+},
+{
+"a": "KPI",
+"x": "Key Performance Indicator"
+},
+{
+"a": "GRC",
+"x": "Governance, Risk, and Compliance"
+},
+{
+"a": "DPIA",
+"x": "Data Protection Impact Assessment"
+},
+{
+"a": "EOSL",
+"x": "End of Service Life"
+},
+{
+"a": "LTS",
+"x": "Long-Term Support"
+},
+{
+"a": "UAT",
+"x": "User Acceptance Testing"
+},
+{
+"a": "MBR",
+"x": "Master Boot Record"
+},
+{
+"a": "GPT",
+"x": "GUID Partition Table"
+},
+{
+"a": "VMM",
+"x": "Virtual Machine Monitor"
+},
+{
+"a": "DRDoS",
+"x": "Distributed Reflection Denial of Service"
+},
+{
+"a": "CAPEC",
+"x": "Common Attack Pattern Enumeration and Classification"
+},
+{
+"a": "ASVS",
+"x": "Application Security Verification Standard"
+},
+{
+"a": "DAD",
+"x": "Disclosure, Alteration, and Destruction"
+},
+{
+"a": "IRP",
+"x": "Incident Response Plan"
+},
+{
+"a": "ISAO",
+"x": "Information Sharing and Analysis Organization"
+}
+]
+}

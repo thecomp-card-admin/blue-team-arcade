@@ -105,6 +105,37 @@ function check(name, ok, detail) {
   const efit = await echo2.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1; });
   check('/echo/ game fits 1280x800', efit);
   await echo2.close();
+  // Harder Avalanche: decoys load, wrong tiles are look-alikes, never the same acronym or expansion.
+  const hard = await page.evaluate(async function () {
+    const E = await import('./app/engine.js'); await E.loadPacks();
+    const P = E.pack(); let bad = 0, sim = 0, n = 0;
+    P.items.forEach(function (it) {
+      const ch = E.choices(it);
+      if (ch.length !== 4 || ch.filter(function (c) { return c.right; }).length !== 1) bad++;
+      if (ch.some(function (c) { return !c.right && (c.text.toLowerCase() === it.x.toLowerCase() || (c.from || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === it.a.toUpperCase().replace(/[^A-Z0-9]/g, '')); })) bad++;
+      ch.forEach(function (c) { if (!c.right) { n++; if (E.lookAlike(it, { a: c.from, x: c.text }) >= 3) sim++; } });
+    });
+    const d = await (await fetch('./packs/decoys.json')).json();
+    const clash = d.items.filter(function (x) { return P.items.some(function (i) { return i.a.toUpperCase() === x.a.toUpperCase() || i.x.toLowerCase() === x.x.toLowerCase(); }); }).length;
+    return { bad: bad, sim: sim / n, clash: clash, decoys: d.items.length };
+  });
+  check('Avalanche: every item has 1 right + 3 distinct wrong tiles', hard.bad === 0, String(hard.bad));
+  check('Avalanche: decoys never share an acronym or expansion with the pack', hard.clash === 0 && hard.decoys > 200, hard.decoys + ' decoys, ' + hard.clash + ' clashes');
+  check('Avalanche: most wrong tiles are look-alikes (score >= 3)', hard.sim > 0.8, (hard.sim * 100).toFixed(0) + '%');
+  // Lean-back recall on the Echo: whole-screen halves grade the card.
+  const rc = await ctx.newPage(); await rc.setViewportSize({ width: 1280, height: 800 });
+  await rc.goto(url + 'echo/'); await rc.waitForSelector('[data-act=recall]'); await rc.click('[data-act=recall]');
+  await rc.waitForSelector('.rc-stage'); await rc.mouse.click(640, 450); // reveal
+  await rc.waitForSelector('.rc.revealed');
+  const before2 = await rc.evaluate(function () { const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data; return Object.keys(d.cards).length; });
+  await rc.mouse.click(1100, 450); await rc.waitForTimeout(500);
+  const after2 = await rc.evaluate(function () { const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data; return { n: Object.keys(d.cards).length, keep: d.cards['keep-me'].box }; });
+  check('Lean-back recall: right-half tap grades a card', after2.n === before2 + 1 || after2.n === before2, JSON.stringify([before2, after2]));
+  check('Lean-back recall keeps old progress', after2.keep === 4);
+  check('Lean-back recall fits 1280x800', await rc.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1; }));
+  const gotN = await rc.textContent('[data-k=got]');
+  check('Lean-back recall counted the tap', gotN === '1', gotN);
+  await rc.close();
   // Port Defense.
   const pdLogic = await page.evaluate(async function () {
     const m = await import('./app/portdefense.js'); const P = await m.loadPorts();
