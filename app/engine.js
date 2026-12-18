@@ -1,6 +1,15 @@
 // Blue Team Arcade engine: packs, Leitner boxes, due review, weak-spot stats.
 import { createStore } from '../kit/store.js';
 import { fmt } from '../kit/fmt.js';
+import { SUPABASE } from '../config.js';
+import { createAccount } from '../kit/account.js';
+import { createSync } from '../kit/sync.js';
+
+export const APP_VER = '0.5.0';
+const DEFAULT_SETTINGS = { examDate: '2026-12-31', set: 'all', domain: 'all' };
+function defaults() {
+  return { cards: {}, runs: [], best: 0, flags: {}, days: {}, settings: Object.assign({}, DEFAULT_SETTINGS), pd: { waves: {}, ports: {}, drafts: {} } };
+}
 
 const BASE = new URL('../', import.meta.url).href;
 
@@ -10,15 +19,10 @@ export const BOX_DAYS = { 1: 0, 2: 1, 3: 3, 4: 7, 5: 14 };
 export const store = createStore({
   app: 'blue-team-arcade',
   schema: 1,
-  defaults: {
-    cards: {},            // itemId -> { box, due, right, wrong, last }
-    runs: [],             // Acronym Avalanche history (newest first, max 50)
-    best: 0,
-    flags: {},            // itemId -> ISO date flagged as wrong/unclear
-    days: {},             // YYYY-MM-DD -> { n, ok }
-    settings: { examDate: '2026-12-31', set: 'all', domain: 'all' },
-    pd: { waves: {}, ports: {}, drafts: {} }   // Port Defense (added v0.2; top-level default, no migration needed)
-  },
+  // cards: itemId -> { box, due, right, wrong, last } (port recall cards: 'port:<id>')
+  // runs: Acronym Avalanche history (newest first, max 50); best; flags: itemId -> ISO date
+  // days: YYYY-MM-DD -> { n, ok }; settings; pd: Port Defense { waves, ports, drafts }
+  defaults: defaults(),
   migrate: {},
   demoSeedUrl: BASE + 'demo/seed.json'
 });
@@ -40,6 +44,36 @@ export function loadPacks() {
   });
 }
 export function pack() { return PACK; }
+
+// v0.5: one-line "what it is + why it matters" per acronym and port (packs/why.json, original text)
+// and port cards for Lean-back recall. Port card ids are 'port:<port item id>' so they never collide
+// with acronym ids (both packs have e.g. 'ssh'); progress for acronyms is untouched.
+let WHY = null, PORTCARDS = null;
+export function loadWhy() {
+  if (WHY) return Promise.resolve(WHY);
+  return fetch(BASE + 'packs/why.json').then(function (r) { return r.json(); })
+    .then(function (w) { WHY = w; return w; })
+    .catch(function () { WHY = { acronyms: {}, ports: {} }; return WHY; });
+}
+export function why(id) {
+  if (!WHY) return '';
+  if (String(id).indexOf('port:') === 0) return WHY.ports[id.slice(5)] || '';
+  return WHY.acronyms[id] || '';
+}
+export function portLabel(p) { return Array.isArray(p.port) ? p.port.join('/') : String(p.port); }
+export function loadPortCards() {
+  if (PORTCARDS) return Promise.resolve(PORTCARDS);
+  return fetch(BASE + 'packs/ports.json').then(function (r) { return r.json(); }).then(function (p) {
+    PORTCARDS = p.items.map(function (it) {
+      return { id: 'port:' + it.id, kind: 'port', a: (Array.isArray(it.port) ? 'Ports ' : 'Port ') + portLabel(it), t: it.transport, x: it.service, obj: it.obj, domain: it.obj[0].split('.')[0] };
+    });
+    return PORTCARDS;
+  }).catch(function () { PORTCARDS = []; return PORTCARDS; });
+}
+export function portCards() {
+  const s = store.get().settings;
+  return (PORTCARDS || []).filter(function (c) { return s.domain === 'all' || c.domain === s.domain; });
+}
 export function objectives() { return OBJ; }
 export function today() { return fmt.day(); }
 
@@ -196,3 +230,42 @@ export function recordRun(run) {
     if (run.score > d.best) d.best = run.score;
   });
 }
+
+// ---- Accounts + sync (v0.5) ----------------------------------------------------------------------
+// Records: card/<id> (u = last review time: the newest review wins), stat/best (u = the score:
+// the higher one wins), set/main, flag/<id>, run/<at>, day/<YYYY-MM-DD>, pdw/<wave>
+// (u = last play), pdp/<port>, pdd/<wave>. Demo mode never syncs.
+function ms(iso) { const t = Date.parse(iso || ''); return isFinite(t) ? t : null; }
+export function toRecords(d) {
+  const out = [{ store: 'set', id: 'main', data: d.settings }, { store: 'stat', id: 'best', data: { v: Number(d.best) || 0 }, u: Number(d.best) || 0 }];
+  Object.keys(d.cards || {}).forEach(function (id) { const c = d.cards[id]; out.push({ store: 'card', id: id, data: c, u: ms(c && c.last) }); });
+  Object.keys(d.flags || {}).forEach(function (id) { out.push({ store: 'flag', id: id, data: { at: d.flags[id] } }); });
+  (d.runs || []).forEach(function (r) { if (r && r.at) out.push({ store: 'run', id: r.at, data: r }); });
+  Object.keys(d.days || {}).forEach(function (id) { out.push({ store: 'day', id: id, data: d.days[id] }); });
+  const pd = d.pd || {};
+  Object.keys(pd.waves || {}).forEach(function (id) { const w = pd.waves[id]; out.push({ store: 'pdw', id: id, data: w, u: ms(w && w.last) }); });
+  Object.keys(pd.ports || {}).forEach(function (id) { out.push({ store: 'pdp', id: id, data: pd.ports[id] }); });
+  Object.keys(pd.drafts || {}).forEach(function (id) { out.push({ store: 'pdd', id: id, data: { rules: pd.drafts[id] } }); });
+  return out;
+}
+export function applyRecord(d, st, id, v) {
+  const put = function (obj, val) { if (val == null) delete obj[id]; else obj[id] = val; };
+  d.pd = d.pd || { waves: {}, ports: {}, drafts: {} };
+  if (st === 'set') { if (v) d.settings = Object.assign({}, DEFAULT_SETTINGS, v); }
+  else if (st === 'stat' && id === 'best') { if (v) d.best = Number(v.v) || 0; }
+  else if (st === 'card') put(d.cards = d.cards || {}, v);
+  else if (st === 'flag') put(d.flags = d.flags || {}, v ? v.at : null);
+  else if (st === 'day') put(d.days = d.days || {}, v);
+  else if (st === 'pdw') put(d.pd.waves = d.pd.waves || {}, v);
+  else if (st === 'pdp') put(d.pd.ports = d.pd.ports || {}, v);
+  else if (st === 'pdd') put(d.pd.drafts = d.pd.drafts || {}, v ? v.rules : null);
+  else if (st === 'run') {
+    d.runs = (d.runs || []).filter(function (r) { return r.at !== id; });
+    if (v) d.runs.push(v);
+    d.runs.sort(function (a, b) { return a.at < b.at ? 1 : -1; });
+    d.runs = d.runs.slice(0, 50);
+  }
+}
+export const acct = createAccount(SUPABASE);
+export const sync = createSync({ acct: acct, store: store, app: 'blue-team-arcade', appVer: APP_VER, toRecords: toRecords, apply: applyRecord, empty: defaults });
+export function hasUserData() { const d = store.get(); return Object.keys(d.cards).length > 0 || d.runs.length > 0; }

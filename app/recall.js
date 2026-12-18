@@ -2,9 +2,11 @@
 // An acronym shows with a countdown; say the expansion out loud; it reveals (and is read aloud
 // when the browser has a voice). Then tap ANYWHERE on the left half = missed, right half = got it.
 // No tap = no grade, next card. "Radio" mode never asks for a tap: it just cycles and reads.
+// v0.5: port cards ("Port 3389") are mixed in, and every reveal adds a one-line "what it is + why it
+// matters for Security+" (packs/why.json, original text), shown and read aloud with voice on.
 import * as E from './engine.js';
 
-const THINK_MS = 6000, WAIT_MS = 9000;
+const THINK_MS = 6000, WAIT_MS = 9000, WHY_MS = 6000;
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 export function canSpeak() { try { return 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function'; } catch (e) { return false; } }
 
@@ -23,9 +25,14 @@ export function mountRecall(root, opts) {
   function stop() { if (timer) { clearTimeout(timer); timer = null; } }
   function build() {
     const items = E.pool();
-    const due = E.dueItems(items);
+    const ports = E.portCards();
+    const due = E.dueItems(items).concat(E.dueItems(ports));
+    const fresh = E.shuffle(ports.filter(function (c) { return due.indexOf(c) < 0; })).slice(0, 8);
     const rest = E.makeDeck(items).filter(function (it) { return due.indexOf(it) < 0; });
-    deck = E.shuffle(due.slice()).concat(rest).slice(0, 60); i = 0;
+    // Due cards first; then new acronyms with up to 8 port cards spread through them.
+    const mixed = rest.slice();
+    fresh.forEach(function (c, k) { mixed.splice(Math.min(mixed.length, 3 + k * 6), 0, c); });
+    deck = E.shuffle(due.slice()).concat(mixed).slice(0, 60); i = 0;
   }
 
   function frame() {
@@ -38,7 +45,7 @@ export function mountRecall(root, opts) {
           '<button class="btn ghost rc-tool" data-act="quit">✕</button></div>' +
         '<div class="rc-stage" data-k="stage">' +
           '<div class="rc-zone rc-left" data-zone="miss"><span>Missed</span></div><div class="rc-zone rc-right" data-zone="got"><span>Got it</span></div>' +
-          '<div class="rc-card"><div class="rc-acr" data-k="acr"></div><div class="rc-x" data-k="x"></div><div class="rc-hint small" data-k="hint"></div>' +
+          '<div class="rc-card"><div class="rc-acr" data-k="acr"></div><div class="rc-x" data-k="x"></div><div class="rc-why" data-k="why"></div><div class="rc-hint small" data-k="hint"></div>' +
           '<div class="rc-timer"><i data-k="t"></i></div></div>' +
         '</div>' +
       '</div>';
@@ -62,7 +69,7 @@ export function mountRecall(root, opts) {
   }
   function el(k) { return root.querySelector('[data-k=' + k + ']'); }
   function hint() {
-    el('hint').textContent = phase === 'think' ? 'Say it out loud. Tap anywhere to reveal.' :
+    el('hint').textContent = phase === 'think' ? (card && card.kind === 'port' ? 'Name the service. Tap anywhere to reveal.' : 'Say it out loud. Tap anywhere to reveal.') :
       radio ? 'Radio mode: next card in a moment.' : 'Tap left half = missed · right half = got it';
   }
   function bar(ms) {
@@ -76,8 +83,9 @@ export function mountRecall(root, opts) {
     if (!deck.length) { el('acr').textContent = 'No cards'; el('x').textContent = 'Change the set or domain on the Data tab.'; return; }
     card = deck[i++]; phase = 'think';
     root.querySelector('.rc').classList.remove('revealed');
-    el('acr').textContent = card.a; el('x').textContent = ''; hint();
-    if (voice) say(spell(card.a));
+    el('acr').textContent = card.a; el('x').textContent = ''; el('why').textContent = ''; hint();
+    root.querySelector('.rc').classList.toggle('rc-port', card.kind === 'port');
+    if (voice) say(card.kind === 'port' ? card.a + (card.t ? ', ' + card.t.replace('/', ' and ') : '') : spell(card.a));
     bar(THINK_MS);
     timer = setTimeout(reveal, THINK_MS);
   }
@@ -85,10 +93,12 @@ export function mountRecall(root, opts) {
     stop(); if (!alive || !card) return;
     phase = 'grade';
     root.querySelector('.rc').classList.add('revealed');
-    el('x').innerHTML = esc(card.x) + ' <span class="muted rc-obj">' + card.obj.join(', ') + '</span>';
+    el('x').innerHTML = esc(card.x) + (card.t ? ' <span class="muted rc-obj">' + esc(card.t) + '</span>' : '') + ' <span class="muted rc-obj">' + card.obj.join(', ') + '</span>';
+    const w = E.why(card.id);
+    el('why').textContent = w;
     hint();
-    if (voice) say(card.x);
-    const wait = radio ? 4500 : WAIT_MS;
+    if (voice) say(card.x + (w ? '. ' + w : ''));
+    const wait = (radio ? 4500 : WAIT_MS) + (w ? WHY_MS : 0);
     bar(wait);
     timer = setTimeout(next, wait); // no tap = no grade
   }
@@ -105,6 +115,8 @@ export function mountRecall(root, opts) {
   function quit() { destroy(); if (opts.onMenu) opts.onMenu(); }
   function destroy() { alive = false; stop(); document.removeEventListener('keydown', onKey); try { if (canSpeak()) speechSynthesis.cancel(); } catch (e) {} }
 
-  build(); frame(); next();
+  frame();
+  el('acr').textContent = '…';
+  Promise.all([E.loadWhy(), E.loadPortCards()]).then(function () { if (!alive) return; build(); next(); });
   return { destroy: destroy };
 }

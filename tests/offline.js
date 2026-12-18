@@ -125,7 +125,9 @@ function check(name, ok, detail) {
   // Lean-back recall on the Echo: whole-screen halves grade the card.
   const rc = await ctx.newPage(); await rc.setViewportSize({ width: 1280, height: 800 });
   await rc.goto(url + 'echo/'); await rc.waitForSelector('[data-act=recall]'); await rc.click('[data-act=recall]');
-  await rc.waitForSelector('.rc-stage'); await rc.mouse.click(640, 450); // reveal
+  await rc.waitForSelector('.rc-stage');
+  await rc.waitForFunction(function () { const a = document.querySelector('[data-k=acr]'); return a && a.textContent && a.textContent !== '…'; });
+  await rc.mouse.click(640, 450); // reveal
   await rc.waitForSelector('.rc.revealed');
   const before2 = await rc.evaluate(function () { const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data; return Object.keys(d.cards).length; });
   await rc.mouse.click(1100, 450); await rc.waitForTimeout(500);
@@ -135,7 +137,71 @@ function check(name, ok, detail) {
   check('Lean-back recall fits 1280x800', await rc.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1; }));
   const gotN = await rc.textContent('[data-k=got]');
   check('Lean-back recall counted the tap', gotN === '1', gotN);
+  // v0.5: "why" lines + port cards in Lean-back recall.
+  const why = await page.evaluate(async function () {
+    const w = await (await fetch('./packs/why.json')).json();
+    const a = await (await fetch('./packs/acronyms.json')).json();
+    const p = await (await fetch('./packs/ports.json')).json();
+    const all = Object.values(w.acronyms).concat(Object.values(w.ports));
+    return {
+      acrMissing: a.items.filter(function (i) { return !w.acronyms[i.id]; }).length, acrExtra: Object.keys(w.acronyms).filter(function (k) { return !a.items.some(function (i) { return i.id === k; }); }).length,
+      portMissing: p.items.filter(function (i) { return !w.ports[i.id]; }).length, nA: Object.keys(w.acronyms).length, nP: Object.keys(w.ports).length,
+      long: all.filter(function (t) { return t.length > 160 || t.length < 30; }).length,
+      banned: all.filter(function (t) { return /messer|dion|sybex|pocket ?prep|brain ?dump/i.test(t); }).length
+    };
+  });
+  check('why lines: all 214 acronyms + 31 ports, none extra', why.acrMissing === 0 && why.portMissing === 0 && why.acrExtra === 0 && why.nA === 214 && why.nP === 31, JSON.stringify(why));
+  check('why lines: one line each (30-160 chars), no third-party prep names', why.long === 0 && why.banned === 0, JSON.stringify(why));
+  await rc.waitForFunction(function () { const a = document.querySelector('[data-k=acr]'); return a && a.textContent && a.textContent !== '…'; });
+  await rc.mouse.click(640, 450); await rc.waitForSelector('.rc.revealed');
+  const rcWhy = await rc.textContent('[data-k=why]');
+  check('recall reveal shows the why line', rcWhy.length > 20, rcWhy.slice(0, 60));
+  const portFit = await rc.evaluate(async function () {
+    const E = await import('../app/engine.js');
+    const cards = await E.loadPortCards(); await E.loadWhy();
+    const w = await (await fetch('../packs/why.json')).json();
+    const longest = Object.values(w.acronyms).concat(Object.values(w.ports)).sort(function (a, b) { return b.length - a.length; })[0];
+    document.querySelector('.rc').classList.add('rc-port');
+    document.querySelector('[data-k=acr]').textContent = 'Ports 1812/1813';
+    document.querySelector('[data-k=x]').innerHTML = 'RADIUS (auth / accounting) <span class="muted rc-obj">UDP</span> <span class="muted rc-obj">4.5</span>';
+    document.querySelector('[data-k=why]').textContent = longest;
+    const card = document.querySelector('.rc-card'), stage = document.querySelector('.rc-stage');
+    return { n: cards.length, ids: cards.every(function (c) { return /^port:/.test(c.id); }), fits: card.scrollHeight <= stage.clientHeight + 1 && document.documentElement.scrollHeight <= innerHeight + 1, rdp: E.why('port:rdp').length > 20 };
+  });
+  check('31 port cards, ids prefixed port: (no clash with acronym ids)', portFit.n === 31 && portFit.ids && portFit.rdp, JSON.stringify(portFit));
+  check('Echo recall fits 1280x800 with the longest why line on a port card', portFit.fits);
+  const pg = await rc.evaluate(async function () {
+    const E = await import('../app/engine.js');
+    E.grade('port:rdp', true);
+    const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data;
+    return { box: d.cards['port:rdp'] && d.cards['port:rdp'].box, keep: d.cards['keep-me'].box, best: d.best };
+  });
+  check('grading a port card saves it; old progress untouched', pg.box === 2 && pg.keep === 4 && pg.best === 777, JSON.stringify(pg));
   await rc.close();
+  // v0.5: swipe between tabs, never inside a game.
+  const tctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  const tp = await tctx.newPage();
+  tp.on('pageerror', function (e) { errors.push(String(e)); });
+  const swipe = function (sel, dx, dy) {
+    return tp.evaluate(function (a) {
+      const el = document.querySelector(a.sel); const r = el.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + Math.min(r.height / 2, 120);
+      function ev(type, cx, cy) { const t = new Touch({ identifier: 1, target: el, clientX: cx, clientY: cy }); el.dispatchEvent(new TouchEvent(type, { bubbles: true, cancelable: true, touches: type === 'touchend' ? [] : [t], changedTouches: [t] })); }
+      ev('touchstart', x, y); ev('touchmove', x + a.dx / 2, y + a.dy / 2); ev('touchend', x + a.dx, y + a.dy);
+    }, { sel: sel, dx: dx, dy: dy }).then(function () { return tp.waitForTimeout(120); }).then(function () { return tp.evaluate(function () { return location.hash; }); });
+  };
+  await tp.goto(url + '?demo=1#/deadlines'); await tp.waitForSelector('#view .card');
+  check('swipe left on Deadlines -> Data', (await swipe('#view', -120, 0)) === '#/data');
+  check('swipe right -> back to Deadlines', (await swipe('#view', 120, 0)) === '#/deadlines');
+  await tp.goto(url + '?demo=1#/play'); await tp.waitForSelector('[data-act=start]');
+  await tp.click('[data-act=start]'); await tp.waitForSelector('.av-field');
+  check('swipe on the Avalanche field is ignored', (await swipe('.av-field', -120, 0)) === '#/play');
+  await tp.goto(url + '?demo=1#/review'); await tp.waitForSelector('#view');
+  const rcBtn = await tp.$('[data-act=recall]');
+  if (rcBtn) { await rcBtn.click(); await tp.waitForSelector('.rc-stage'); check('swipe on the Recall stage is ignored', (await swipe('.rc-stage', -120, 0)) === '#/review'); }
+  else check('Recall button on Due today', false);
+  await tctx.close();
+
   // Port Defense.
   const pdLogic = await page.evaluate(async function () {
     const m = await import('./app/portdefense.js'); const P = await m.loadPorts();

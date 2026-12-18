@@ -7,6 +7,8 @@ import { mountRecall } from './recall.js';
 import { fmt } from '../kit/fmt.js';
 import { mountBackup, demoBanner } from '../kit/backup.js';
 import { registerSW, wireInstall, wireOnline } from '../kit/pwa.js';
+import { wireSwipe } from '../kit/swipe.js';
+import { mountAccount, mountSyncChip } from '../kit/account-ui.js';
 
 const view = document.getElementById('view');
 let current = null;
@@ -135,7 +137,8 @@ function viewData(root) {
         '<label class="small">Acronym set <select id="set"><option value="all">801 list + extended (' + P.counts.total + ')</option><option value="801">801 list only (' + P.counts['801'] + ')</option></select></label>' +
         '<label class="small">Domain <select id="dom"><option value="all">All domains</option>' + O.domains.map(function (d) { return '<option value="' + d.id + '">' + d.id + '.0 ' + esc(d.name) + '</option>'; }).join('') + '</select></label>' +
       '</div>' +
-      '<div class="card"><h3>Backup</h3><p class="muted small">Progress lives only on this device. Export after study sessions; import on another device to move it.</p><div id="backup"></div></div>' +
+      '<div class="card stack"><h3>Player profile</h3><div id="account"></div></div>' +
+      '<div class="card"><h3>Backup</h3><p class="muted small">Progress lives in this browser and, signed in, in your player profile (phone, Echo and computers stay in step). Export a backup any time.</p><div id="backup"></div></div>' +
       '<div class="card"><h3>Pack</h3><p class="small">Acronyms v' + P.version + ' · ' + P.counts['801'] + ' from the SY0-801 list + ' + P.counts.ext + ' extended.</p><p class="small muted">' + esc(P.status) + '</p>' +
         '<p class="small">Flagged items: ' + Object.keys(flags).length + (Object.keys(flags).length ? ' (' + Object.keys(flags).map(function (id) { return esc((P.byId[id] || {}).a || id); }).join(', ') + '). They are included in the backup file.' : '') + '</p></div>' +
       '<div class="card"><h3>App</h3><p class="small">Works offline once loaded. <button class="btn ghost" id="install2" hidden>Install app</button></p>' +
@@ -146,6 +149,8 @@ function viewData(root) {
   root.querySelector('#set').addEventListener('change', function (e) { E.store.update(function (d) { d.settings.set = e.target.value; }); });
   root.querySelector('#dom').addEventListener('change', function (e) { E.store.update(function (d) { d.settings.domain = e.target.value; }); });
   mountBackup(root.querySelector('#backup'), E.store, { onImport: route });
+  mountAccount(root.querySelector('#account'), E.acct, E.sync, { store: E.store, hasData: E.hasUserData, demo: E.store.demo,
+    words: { pitch: 'Sign in to keep your scores and study progress the same on your phone, the Echo and your computers. One sign-in covers every Comp app in this browser.' } });
   wireInstall(root.querySelector('#install2'));
 }
 
@@ -157,9 +162,19 @@ demoBanner(E.store);
 wireInstall(document.getElementById('install'));
 wireOnline(document.getElementById('net'));
 registerSW('sw.js');
+// Swipe between tabs, but never inside a running game (Avalanche field, Recall stage, Port Defense run).
+wireSwipe({ ignore: '.av, .rc, .pd-run, .pd-lane, .rv, [data-game]' });
+mountSyncChip(document.getElementById('syncChip'), E.acct, E.sync);
 Promise.all([E.loadPacks(), E.store.ready]).then(function () {
   window.addEventListener('hashchange', route);
   route();
+  // A pull changed progress: refresh only the read-only views (never a running game).
+  E.sync.on(function (st) {
+    if (st.state !== 'ok' || !st.changed) return;
+    const name = (location.hash.replace(/^#\/?/, '') || 'play').split('?')[0];
+    if (['map', 'deadlines', 'data'].indexOf(name) >= 0 && !document.querySelector('#view input:focus, #view select:focus')) route();
+  });
+  E.sync.start();
 }).catch(function (e) {
   view.innerHTML = '<p class="bad">Could not load question packs: ' + esc(e.message) + '. Open once while online.</p>';
 });

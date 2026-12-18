@@ -53,3 +53,10 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
 
 ## Tests
 `npm test` (tests/offline.js, Playwright): precache count = ASSETS, offline `/` and `/echo/`, demo isolation, saved progress from v0.1 survives, Avalanche deals tiles, heatmap, unofficial footer, no CompTIA logo, Port Defense logic (all 10 waves solvable, rule order matters), wave 1 clear saves without touching old progress, Echo fit, no console errors.
+
+## v0.5 (2026-12-18, VP-requested during the freeze)
+- Lean-back recall: every reveal adds a one-line "what it is + why it matters for Security+" (`packs/why.json`: 214 acronyms + 31 ports, original text, test-checked for coverage, length and no third-party prep names). Read aloud after the expansion with voice on; reveal time +6 s when a line is shown.
+- Port cards in recall: "Port 3389" -> service + transport + why. Ids `port:<id>` so they never clash with acronym ids (both packs have e.g. `ssh`). Up to 8 new port cards spread through each deck; due ones first. Acronym ids unchanged; saved progress survives (tested).
+- Swipe (Comp Kit `kit/swipe.js`): left/right between tabs; ignored inside the Avalanche field, Recall stage, Port Defense run/lane and reviews.
+- Accounts + sync (Comp Kit v0.4): "Player profile" card on Data; header chip; Echo home chip + refresh after a pull. Records: `card/<id>` (u = last review: newest review wins), `stat/best` (u = score: higher wins), `set/main`, `flag`, `run/<at>`, `day`, `pdw` (u = last play), `pdp`, `pdd`. Known limit: two devices grading on the same day keep the newer day count (`day/<date>`), not the sum.
+- Tests: `npm test` 37 + `npm run test:sync` 13 (incl. one sign-in shared with Tax Office on the same origin).

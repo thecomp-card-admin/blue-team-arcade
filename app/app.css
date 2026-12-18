@@ -121,6 +121,9 @@
 .rc-acr { font-family: var(--font-display); font-size: 3.6rem; font-weight: 900; letter-spacing: .04em; color: var(--warn); line-height: 1.05; }
 .rc-x { font-size: 1.4rem; min-height: 3.6rem; margin-top: .6rem; max-width: 30ch; }
 .rc-obj { font-size: .8em; }
+.rc-why { font-size: 1.05rem; line-height: 1.35; max-width: 44ch; margin-top: .4rem; }
+.rc-why:empty { display: none; }
+.revealed .rc-x { min-height: 0; }
 .rc-hint { margin-top: .6rem; color: var(--muted); }
 .rc-timer { position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--surface-2); } .rc-timer i { display: block; height: 100%; width: 100%; background: var(--accent); }
 .echo .rc-echo { height: 100%; }
@@ -128,6 +131,13 @@
 .echo .rc-echo .rc-acr { font-size: 8rem; }
 .echo .rc-echo .rc-x { font-size: 2.6rem; }
 .echo .rc-echo .rc-hint { font-size: 1.3rem; }
+.echo .rc-echo .rc-why { font-size: 1.7rem; max-width: 46ch; }
+.echo .rc-echo.revealed .rc-acr { font-size: 5rem; }
+.echo .rc-echo.rc-port .rc-acr { font-size: 6.5rem; }
+.echo .rc-echo.rc-port.revealed .rc-acr { font-size: 4.5rem; }
 .echo .rc-echo .rc-zone { font-size: 1.6rem; padding: 1.5rem; }
 .echo .rc-echo .rc-timer { height: 12px; }
 .echo .echo-home .col.col4 { grid-template-rows: 1.3fr 1fr 1fr 1fr; }
+
+/* v0.5: sync chip */
+[data-sync] { white-space: nowrap; font-size: .75rem; }

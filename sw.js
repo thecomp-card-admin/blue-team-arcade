@@ -1,11 +1,11 @@
 // Blue Team Arcade service worker (from Comp Kit). Bump VERSION on every deploy.
 // Navigations: network first, cache fallback. Other same-origin GETs: cache first, refreshed in background.
-const VERSION = 'bta-v0.4.0';
+const VERSION = 'bta-v0.5.0';
 const ASSETS = [
-  './', './index.html', './echo/', './echo/index.html', './manifest.webmanifest',
-  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js',
+  './', './index.html', './config.js', './echo/', './echo/index.html', './manifest.webmanifest',
+  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js', './kit/swipe.js', './kit/account.js', './kit/sync.js', './kit/account-ui.js',
   './app/app.css', './app/main.js', './app/engine.js', './app/avalanche.js', './app/review.js', './app/portdefense.js', './app/recall.js',
-  './packs/acronyms.json', './packs/objectives.json', './packs/ports.schema.json', './packs/ports.json', './packs/decoys.json',
+  './packs/acronyms.json', './packs/objectives.json', './packs/ports.schema.json', './packs/ports.json', './packs/decoys.json', './packs/why.json',
   './demo/seed.json',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'
 ];

@@ -22,6 +22,7 @@
   import { fmt } from '../kit/fmt.js';
   import { demoBanner } from '../kit/backup.js';
   import { registerSW } from '../kit/pwa.js';
+  import { mountSyncChip } from '../kit/account-ui.js';
 
   const view = document.getElementById('view');
   let game = null;
@@ -39,7 +40,7 @@
         '<button class="btn" data-act="play">Play Avalanche</button>' +
         '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
-        '<div class="col"><div class="card"><div class="muted">Hi-score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+        '<div class="col"><div class="card"><div class="muted">Hi-score <span class="pill" id="syncChip" hidden></span></div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
         '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
       '</div>';
     view.querySelector('[data-act=play]').addEventListener('click', function () {
@@ -55,9 +56,16 @@
       game = mountPortDefense(view, { echo: true, onMenu: home });
     });
     view.querySelector('[data-act=due]').addEventListener('click', function () { runReview(view, due, 'Due today', home); });
+    paintChip();
   }
+  const paintChip = mountSyncChip('#syncChip', E.acct, E.sync);
 
-  Promise.all([E.loadPacks(), E.store.ready]).then(home).catch(function (e) {
+  Promise.all([E.loadPacks(), E.store.ready]).then(function () {
+    home();
+    // Progress pulled from another device: refresh the home numbers (never during a game).
+    E.sync.on(function (st) { if (st.state === 'ok' && st.changed && !game && view.querySelector('.echo-home')) home(); });
+    E.sync.start();
+  }).catch(function (e) {
     view.innerHTML = '<p class="bad">Could not load packs: ' + e.message + '</p>';
   });
 </script>
