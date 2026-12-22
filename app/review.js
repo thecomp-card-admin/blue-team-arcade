@@ -1,6 +1,7 @@
 // Untimed review (Due today, objective drills, port match, questions, missed lists). Grades Leitner boxes.
 // v0.6: handles acronyms, ports and SY0-801 questions in one session; every answer is explained.
 import * as E from './engine.js';
+import { hero } from './patch.js';
 import { fmt } from '../kit/fmt.js';
 import { explainHtml } from './explain.js';
 
@@ -101,7 +102,7 @@ export function runReview(root, items, title, onDone) {
   function done() {
     document.removeEventListener('keydown', onKey);
     const n = right + wrong;
-    root.innerHTML = '<div class="stack"><h1>Session done</h1><p>' + fmt.int(right) + ' right, ' + fmt.int(wrong) + ' wrong' + (n ? ' (' + fmt.pct(right / n) + ')' : '') + '.</p>' +
+    root.innerHTML = '<div class="stack">' + hero(!n ? 'ready' : right / n >= 0.7 ? 'win' : 'hit', n && right / n >= 0.7 ? '<mark>Session</mark> done!' : 'Session done', fmt.int(right) + ' right, ' + fmt.int(wrong) + ' wrong' + (n ? ' (' + fmt.pct(right / n) + ')' : '') + '.') +
       (missed.length ? '<div class="card"><h3>Missed (now in box 1)</h3><ul class="missed">' + missed.filter(function (m, k) { return missed.indexOf(m) === k; }).slice(0, 12).map(function (m) {
         return '<li><b>' + esc(m.kind === 'mcq' ? m.right : m.a) + '</b> <span class="muted small">' + esc(m.kind === 'mcq' ? '' : m.x) + ' ' + m.obj.join(', ') + '</span></li>'; }).join('') + '</ul></div>' : '') +
       '<button class="btn" data-act="back">Back</button></div>';

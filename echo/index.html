@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="en" class="echo">
+<html lang="en" data-look-only="dark" class="echo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#12061f">
+<meta name="theme-color" content="#1f1633">
 <title>Blue Team Arcade · Echo</title>
 <link rel="manifest" href="../manifest.webmanifest">
 <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<script src="../kit/look.js" data-app="blue-team-arcade"></script>
 <link rel="stylesheet" href="../kit/kit.css">
 <link rel="stylesheet" href="../app/app.css">
 <link rel="stylesheet" href="../theme.css">
@@ -20,6 +21,7 @@
   import { mountPortDefense } from '../app/portdefense.js';
   import { mountRecall } from '../app/recall.js';
   import { mountQuiz } from '../app/quiz.js';
+  import { hero } from '../app/patch.js';
   import { fmt } from '../kit/fmt.js';
   import { demoBanner } from '../kit/backup.js';
   import { registerSW } from '../kit/pwa.js';
@@ -42,7 +44,7 @@
         '<button class="btn" data-act="play">Play Avalanche</button>' +
         '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
-        '<div class="col"><div class="card"><div class="muted">Hi-score <span class="pill" id="syncChip" hidden></span></div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+        '<div class="col">' + hero(due.length ? 'ready' : 'win', due.length ? 'Ready when <mark>you</mark> are' : '<mark>All clear</mark> today') + '<div class="card"><div class="muted">Hi-score <span class="pill" id="syncChip" hidden></span></div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
         '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
       '</div>';
     view.querySelector('[data-act=play]').addEventListener('click', function () {

@@ -1,10 +1,10 @@
 // Blue Team Arcade service worker (from Comp Kit). Bump VERSION on every deploy.
 // Navigations: network first, cache fallback. Other same-origin GETs: cache first, refreshed in background.
-const VERSION = 'bta-v0.6.0';
+const VERSION = 'bta-v0.7.0';
 const ASSETS = [
   './', './index.html', './config.js', './echo/', './echo/index.html', './manifest.webmanifest',
-  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js', './kit/swipe.js', './kit/account.js', './kit/sync.js', './kit/account-ui.js',
-  './app/app.css', './app/main.js', './app/engine.js', './app/avalanche.js', './app/review.js', './app/portdefense.js', './app/recall.js', './app/quiz.js', './app/explain.js',
+  './kit/kit.css', './theme.css', './kit/store.js', './kit/fmt.js', './kit/pwa.js', './kit/backup.js', './kit/swipe.js', './kit/look.js', './kit/account.js', './kit/sync.js', './kit/account-ui.js',
+  './app/app.css', './app/main.js', './app/engine.js', './app/avalanche.js', './app/review.js', './app/portdefense.js', './app/recall.js', './app/quiz.js', './app/explain.js', './app/patch.js',
   './packs/acronyms.json', './packs/objectives.json', './packs/ports.schema.json', './packs/ports.json', './packs/decoys.json', './packs/why.json', './packs/mcq.json',
   './demo/seed.json',
   './icons/icon.svg', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png'

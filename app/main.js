@@ -25,7 +25,7 @@ function route() {
   if (current && current.destroy) current.destroy();
   current = null;
   document.querySelectorAll('.tabs a').forEach(function (a) {
-    if (a.getAttribute('href') === '#/' + name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.getAttribute('href') === '#/' + name) { a.setAttribute('aria-current', 'page'); a.parentElement.scrollLeft = a.offsetLeft - (a.parentElement.clientWidth - a.offsetWidth) / 2; } else a.removeAttribute('aria-current');
   });
   view.innerHTML = '';
   current = fn(view) || null;

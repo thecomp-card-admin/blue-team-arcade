@@ -1,13 +1,36 @@
 {
   "name": "blue-team-arcade",
   "private": true,
-  "version": "0.6.0",
+  "version": "0.7.0",
   "scripts": {
-    "test": "node tests/offline.js",
+    "test": "node tests/offline.js && node tests/look.js",
     "test:sync": "node tests/sync.js"
   },
   "devDependencies": {
     "pg": "^8.23.1",
     "playwright": "^1.66.1"
+  },
+  "look": {
+    "app": "blue-team-arcade",
+    "only": "dark",
+    "phone": [
+      "?demo=1#/play",
+      "?demo=1#/play >> [data-act=start]",
+      "?demo=1#/questions",
+      "?demo=1#/questions >> [data-n='10'] >> .tile",
+      "?demo=1#/port-defense",
+      "?demo=1#/review",
+      "?demo=1#/review >> [data-act=recall]",
+      "?demo=1#/map",
+      "?demo=1#/deadlines",
+      "?demo=1#/data"
+    ],
+    "echo": [
+      "echo/?demo=1",
+      "echo/?demo=1 >> [data-act=play]",
+      "echo/?demo=1 >> [data-act=quiz]",
+      "echo/?demo=1 >> [data-act=quiz] >> [data-n='10'] >> .tile",
+      "echo/?demo=1 >> [data-act=recall]"
+    ]
   }
 }

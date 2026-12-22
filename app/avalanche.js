@@ -2,6 +2,7 @@
 // One acronym falls at a time; tap its expansion from 4 tiles before it lands.
 // Wrong tap: -1 life. Wrong tap or landing: block joins the stack, card -> Leitner box 1.
 // Game over at 0 lives or when the stack tops out. Speed ramps every 6 correct.
+import { hero } from './patch.js';
 import * as E from './engine.js';
 import { fmt } from '../kit/fmt.js';
 import { showExplain } from './explain.js';
@@ -24,15 +25,14 @@ export function mountAvalanche(root, opts) {
     const runs = d.runs.slice(0, opts.echo ? 3 : 8);
     root.innerHTML =
       '<div class="av-menu stack">' +
-        '<h1>Acronym Avalanche</h1>' +
-        '<p class="muted">Tap the right expansion before the block lands. 3 lives. Misses go to review box 1.</p>' +
+        hero('ready', 'Acronym <mark>Avalanche</mark>', 'Tap the right expansion before the block lands. 3 lives.') +
         '<div class="row gap wrap">' +
           '<div class="card grow"><div class="muted small">Hi-score</div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
           '<div class="card grow"><div class="muted small">In play</div><div class="stat">' + fmt.int(items.length) + '</div></div>' +
           '<div class="card grow"><div class="muted small">Due now</div><div class="stat">' + fmt.int(due) + '</div></div>' +
         '</div>' +
         '<button class="btn av-start" data-act="start">Press start</button>' +
-        (runs.length ? '<div class="card"><h3>High score table</h3><table class="runs"><tr><th>When</th><th>Score</th><th>Lvl</th><th>Right</th><th>Miss</th></tr>' +
+        (runs.length ? '<div class="card"><h3>High scores</h3><table class="runs"><tr><th>When</th><th>Score</th><th>Lvl</th><th>Right</th><th>Miss</th></tr>' +
           runs.map(function (r) { return '<tr><td>' + fmt.date(r.at) + '</td><td>' + fmt.int(r.score) + '</td><td>' + r.level + '</td><td>' + r.correct + '</td><td>' + r.missed + '</td></tr>'; }).join('') +
           '</table></div>' : '') +
       '</div>';
@@ -173,7 +173,7 @@ export function mountAvalanche(root, opts) {
     const P = E.pack();
     root.innerHTML =
       '<div class="av-menu stack">' +
-        '<h1>Game over</h1><p class="muted small">Insert coin to continue.</p>' +
+        (run.score > best ? hero('win', '<mark>New best</mark> score!', 'Patch is telling everyone.') : hero(missed.length ? 'hit' : 'ready', 'Game over', 'Misses are waiting in review box 1.')) +
         '<div class="row gap wrap">' +
           '<div class="card grow"><div class="muted small">Score' + (run.score > best ? ' · new best' : '') + '</div><div class="stat">' + fmt.int(run.score) + '</div></div>' +
           '<div class="card grow"><div class="muted small">Level</div><div class="stat">' + run.level + '</div></div>' +

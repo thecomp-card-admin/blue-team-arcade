@@ -1,6 +1,7 @@
 // Explain card: full term, what it is, why it matters for Security+, domain. Used after a correct match
 // (Avalanche pauses on it until a tap) and in every untimed review.
 import * as E from './engine.js';
+import { winHero } from './patch.js';
 
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -18,7 +19,7 @@ export function showExplain(host, item, onDone) {
   const el = document.createElement('div');
   el.className = 'ex-over';
   el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Explanation'); el.tabIndex = -1;
-  el.innerHTML = '<div class="ex">' + '<div class="ex-ok">Correct</div>' + explainHtml(item) + '</div><div class="ex-go">Tap anywhere to continue</div>';
+  el.innerHTML = winHero() + '<div class="ex">' + explainHtml(item) + '</div><div class="ex-go">Tap anywhere to continue</div>';
   const t0 = performance.now();
   let open = true;
   function close(run) {

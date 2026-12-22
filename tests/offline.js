@@ -284,7 +284,7 @@ function check(name, ok, detail) {
     await pg.click('.tile[data-i="' + j + '"]'); await pg.waitForSelector('.ex-over'); await pg.waitForTimeout(3500);
     const held = await pg.evaluate(function () { return !!document.querySelector('.ex-over'); });
     const bad = await pg.evaluate(async function (b) { const E = await import(b + 'engine.js'), X = await import(b + 'explain.js'); const ex = document.querySelector('.ex-over .ex'), ov = document.querySelector('.ex-over'), keep = ex.innerHTML, out = [];
-      E.pack().items.concat(await E.loadPortCards()).forEach(function (i) { ex.innerHTML = '<div class="ex-ok">Correct</div>' + X.explainHtml(i); if (ov.scrollHeight > ov.clientHeight + 1 || ov.scrollWidth > ov.clientWidth + 1) out.push(i.id); });
+      E.pack().items.concat(await E.loadPortCards()).forEach(function (i) { ex.innerHTML = X.explainHtml(i); const er = ex.getBoundingClientRect(), gr = ov.querySelector('.ex-go').getBoundingClientRect(); if (er.top < 8 || er.bottom > gr.top - 4 || ov.scrollHeight > ov.clientHeight + 1 || ov.scrollWidth > ov.clientWidth + 1) out.push(i.id); });
       ex.innerHTML = keep; return out; }, imp);
     if (process.env.SHOTS) await pg.screenshot({ path: process.env.SHOTS + '/explain_' + vp[0] + 'x' + vp[1] + '.png' });
     await pg.click('.ex-over'); await pg.waitForTimeout(200);
