@@ -4,6 +4,7 @@
 // Game over at 0 lives or when the stack tops out. Speed ramps every 6 correct.
 import * as E from './engine.js';
 import { fmt } from '../kit/fmt.js';
+import { showExplain } from './explain.js';
 
 const MAX_ROWS = 5;
 const PER_LEVEL = 5;
@@ -13,7 +14,7 @@ function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&
 
 export function mountAvalanche(root, opts) {
   opts = opts || {};
-  let raf = 0, g = null, alive = true;
+  let raf = 0, g = null, alive = true, closeEx = null;
 
   function menu() {
     cancelAnimationFrame(raf); g = null;
@@ -56,7 +57,7 @@ export function mountAvalanche(root, opts) {
     g.el.tiles.addEventListener('click', function (e) { const b = e.target.closest('.tile'); if (b) answer(Number(b.dataset.i)); });
     root.querySelector('[data-act=pause]').addEventListener('click', togglePause);
     const qb = root.querySelector('[data-act=quit]');
-    if (qb) qb.addEventListener('click', function () { cancelAnimationFrame(raf); g = null; opts.onMenu(); });
+    if (qb) qb.addEventListener('click', function () { cancelAnimationFrame(raf); if (closeEx) { closeEx(); closeEx = null; } g = null; opts.onMenu(); });
     spawn();
   }
 
@@ -124,7 +125,12 @@ export function mountAvalanche(root, opts) {
       tileState(i, 'right');
       g.el.block.className = 'av-block pop';
       hud();
-      setTimeout(spawn, 380);
+      // v0.6 (VP 2026-12-21): the game waits on an explanation until a tap. The next block starts fresh.
+      const run = g, item = g.item;
+      setTimeout(function () {
+        if (!alive || g !== run) return;
+        closeEx = showExplain(root.querySelector('.av'), item, function () { closeEx = null; if (alive && g === run) spawn(); });
+      }, 320);
     } else {
       g.lives--;
       tileState(i, 'wrong');
@@ -197,7 +203,7 @@ export function mountAvalanche(root, opts) {
   if (opts.autostart) start(); else menu();
   return {
     destroy: function () {
-      alive = false; cancelAnimationFrame(raf); g = null;
+      alive = false; cancelAnimationFrame(raf); if (closeEx) { closeEx(); closeEx = null; } g = null;
       document.removeEventListener('keydown', onKey);
       document.removeEventListener('visibilitychange', onHide);
     },

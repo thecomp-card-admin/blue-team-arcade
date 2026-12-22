@@ -236,6 +236,78 @@ function check(name, ok, detail) {
   check('/echo/ Port Defense rule editor fits 1280x800', pdFit);
   await echo3.close();
 
+  // v0.6: question mode + explain cards.
+  const mq = await page.evaluate(async function () {
+    const E = await import('./app/engine.js'); await E.loadPacks(); await E.loadWhy();
+    const P = E.mcqPack(), O = E.objectives(), its = P.items, out = { n: its.length };
+    out.shape = its.filter(function (i) { return i.wrong.length !== 3 || !i.why || i.wrong.some(function (w) { return !w.t || !w.why; }) || new Set([i.right].concat(i.wrong.map(function (w) { return w.t; }))).size !== 4; }).length;
+    out.src = its.filter(function (i) { return !/^https:\/\/(csrc\.nist\.gov|pages\.nist\.gov|www\.nist\.gov|www\.cisa\.gov|www\.rfc-editor\.org|[a-z0-9]+\.owasp\.org)\//.test(i.src.url); }).length;
+    out.objs = Object.keys(O.byId).filter(function (o) { return !its.some(function (i) { return i.obj[0] === o; }); }).length;
+    out.off = Math.max.apply(null, O.domains.map(function (d) { return Math.abs(100 * its.filter(function (i) { return i.domain === d.id; }).length / its.length - d.weight); }));
+    out.scen = its.filter(function (i) { return i.sc; }).length / its.length;
+    out.banned = its.filter(function (i) { return /messer|dion|sybex|pocket ?prep|brain ?dump/i.test(JSON.stringify(i)); }).length;
+    const d = E.mcqDraw(25), by = {}; d.forEach(function (i) { by[i.domain] = (by[i.domain] || 0) + 1; });
+    out.draw = [d.length, new Set(d).size, by];
+    const all = E.pack().items.concat(await E.loadPortCards());
+    out.noWhat = all.filter(function (i) { const x = E.explain(i); return x.what.length < 12 || x.why.length < 20 || !x.domain; }).map(function (i) { return i.id; });
+    out.portTiles = (await E.loadPortCards()).filter(function (i) { const c = E.choices(i); return c.length !== 4 || new Set(c.map(function (x) { return x.text; })).size !== 4 || c.filter(function (x) { return x.right; }).length !== 1; }).length;
+    return out;
+  });
+  check('questions: 4 options, reasons for all, unique', mq.shape === 0 && mq.n >= 100, mq.n + ' questions');
+  check('questions: every source is NIST, CISA, RFC Editor or OWASP', mq.src === 0);
+  check('questions: all 27 objectives covered, each domain within 1.5 points of its exam weight', mq.objs === 0 && mq.off <= 1.5, 'max off ' + mq.off.toFixed(1));
+  check('questions: mostly scenarios, no third-party prep names', mq.scen > 0.8 && mq.banned === 0);
+  check('questions: a 25 draw follows the weights', mq.draw[0] === 25 && mq.draw[1] === 25 && mq.draw[2]['4'] >= 6 && mq.draw[2]['5'] >= 3, JSON.stringify(mq.draw[2]));
+  check('explain: every acronym and port has a what, a why and a domain', mq.noWhat.length === 0, mq.noWhat.join(','));
+  check('port match: 4 distinct tiles, 1 right', mq.portTiles === 0);
+  await page.goto(url + '#/questions'); await page.waitForSelector('[data-n="10"]'); await page.click('[data-n="10"]'); await page.waitForSelector('.qz-opts .tile');
+  const ans = async function (want) {
+    const j = await page.evaluate(async function (w) { const E = await import('./app/engine.js'); const q = document.querySelector('.qz-q p').textContent; const it = E.mcqPack().items.find(function (i) { return i.q === q; });
+      const t = [].slice.call(document.querySelectorAll('.qz-opts .tile b')).map(function (b) { return b.textContent; }); window.__q = it.id;
+      return w ? t.indexOf(it.right) : t.findIndex(function (x) { return x !== it.right; }); }, want);
+    await page.click('.qz-opts .tile[data-i="' + j + '"]'); await page.waitForSelector('.qz.answered');
+    return page.evaluate(function () { const d = JSON.parse(localStorage.getItem('blue-team-arcade:data')).data; return { id: window.__q, c: d.cards[window.__q], whys: [].filter.call(document.querySelectorAll('.qz-why'), function (n) { return !n.hidden && n.textContent; }).length, link: document.querySelector('.qz-after a').href, keep: d.cards['keep-me'].box }; });
+  };
+  const wr = await ans(false); check('wrong answer: box 1, all 4 reasons + source shown', wr.c.box === 1 && wr.c.wrong === 1 && wr.whys === 4 && /^https/.test(wr.link) && wr.keep === 4, wr.id);
+  await page.click('[data-act=next]'); const ri = await ans(true); check('right answer: box 2', ri.c.box === 2 && ri.c.right === 1, ri.id);
+  const heat = await page.evaluate(async function (id) { const E = await import('./app/engine.js'); const it = E.itemById(id); return E.objectiveStats()[it.obj[0]]; }, wr.id);
+  check('a missed question counts on the heatmap', heat.wrong >= 1 && heat.seen >= 1 && heat.due >= 1, heat.id);
+  await page.goto(url + '#/review'); await page.waitForSelector('[data-act=ports]'); await page.click('[data-act=ports]'); await page.waitForSelector('.rv-tiles .tile'); await page.click('.rv-tiles .tile');
+  check('port match in review shows the explanation', /Why it matters/.test(await page.textContent('.rv-after')));
+  // Avalanche waits on the explanation until a tap; every card fits a phone and the Echo.
+  for (const vp of [[390, 844, ''], [375, 667, ''], [1280, 800, 'echo/']]) {
+    const pg = await ctx.newPage(); await pg.setViewportSize({ width: vp[0], height: vp[1] });
+    await pg.goto(url + vp[2]); const st = vp[2] ? '[data-act=play]' : '[data-act=start]'; await pg.waitForSelector(st); await pg.click(st); await pg.waitForSelector('.tile');
+    const imp = vp[2] ? '../app/' : './app/';
+    const j = await pg.evaluate(async function (b) { const E = await import(b + 'engine.js'); const a = document.querySelector('.av-block').textContent; const its = E.pack().items.filter(function (i) { return i.a === a; });
+      return [].findIndex.call(document.querySelectorAll('.tile'), function (t) { return its.some(function (i) { return t.textContent.slice(1) === i.x; }); }); }, imp);
+    await pg.click('.tile[data-i="' + j + '"]'); await pg.waitForSelector('.ex-over'); await pg.waitForTimeout(3500);
+    const held = await pg.evaluate(function () { return !!document.querySelector('.ex-over'); });
+    const bad = await pg.evaluate(async function (b) { const E = await import(b + 'engine.js'), X = await import(b + 'explain.js'); const ex = document.querySelector('.ex-over .ex'), ov = document.querySelector('.ex-over'), keep = ex.innerHTML, out = [];
+      E.pack().items.concat(await E.loadPortCards()).forEach(function (i) { ex.innerHTML = '<div class="ex-ok">Correct</div>' + X.explainHtml(i); if (ov.scrollHeight > ov.clientHeight + 1 || ov.scrollWidth > ov.clientWidth + 1) out.push(i.id); });
+      ex.innerHTML = keep; return out; }, imp);
+    if (process.env.SHOTS) await pg.screenshot({ path: process.env.SHOTS + '/explain_' + vp[0] + 'x' + vp[1] + '.png' });
+    await pg.click('.ex-over'); await pg.waitForTimeout(200);
+    const resumed = await pg.evaluate(function () { return !document.querySelector('.ex-over') && document.querySelectorAll('.tile').length === 4; });
+    check('explain card at ' + vp[0] + 'x' + vp[1] + ': waits for a tap, resumes, all 245 fit', held && resumed && bad.length === 0, bad.join(','));
+    await pg.close();
+  }
+  const eq = await ctx.newPage(); await eq.setViewportSize({ width: 1280, height: 800 }); await eq.goto(url + 'echo/'); await eq.waitForSelector('[data-act=quiz]');
+  check('/echo/ home with 5 buttons fits', await eq.evaluate(function () { return document.documentElement.scrollHeight <= innerHeight + 1; }));
+  await eq.click('[data-act=quiz]'); await eq.waitForSelector('[data-n="999"]'); await eq.click('[data-n="999"]');
+  const over = [];
+  for (let k = 0; k < mq.n; k++) {
+    await eq.waitForSelector('.qz:not(.answered) .tile');
+    await eq.evaluate(async function () { const E = await import('../app/engine.js'); const q = document.querySelector('.qz-q p').textContent; const it = E.mcqPack().items.find(function (i) { return i.q === q; }); [].find.call(document.querySelectorAll('.qz-opts .tile'), function (t) { return t.querySelector('b').textContent === it.right; }).click(); });
+    const o = await eq.evaluate(function () { const r = document.querySelector('.rv'); return r.scrollHeight > r.clientHeight + 1 || document.documentElement.scrollHeight > innerHeight + 1 || [].some.call(document.querySelectorAll('.qz .tile'), function (t) { return t.scrollHeight > t.clientHeight + 2; }) ? document.querySelector('.qz-q p').textContent.slice(0, 40) : ''; });
+    if (o) over.push(o);
+    if (process.env.SHOTS && k === 3) await eq.screenshot({ path: process.env.SHOTS + '/echo_question.png' });
+    await eq.click('[data-act=next]');
+  }
+  check('all answered questions fit 1280x800 with every reason shown', over.length === 0, over.length + ' over: ' + over.slice(0, 5).join(' / '));
+  await eq.close();
+  if (process.env.SHOTS) { await page.goto(url + '#/questions'); await page.waitForSelector('[data-n="10"]'); await page.screenshot({ path: process.env.SHOTS + '/q_menu.png' }); await page.click('[data-n="10"]'); await page.waitForSelector('.qz .tile'); await page.click('.qz .tile'); await page.waitForSelector('.qz.answered'); await page.screenshot({ path: process.env.SHOTS + '/q_phone.png', fullPage: true }); }
+
   check('no console errors', errors.length === 0, errors.join(' | '));
   await browser.close(); srv.close();
   console.log(failures ? failures + ' check(s) failed' : 'all checks passed');

@@ -4,6 +4,7 @@ import { mountAvalanche } from './avalanche.js';
 import { runReview } from './review.js';
 import { mountPortDefense } from './portdefense.js';
 import { mountRecall } from './recall.js';
+import { mountQuiz } from './quiz.js';
 import { fmt } from '../kit/fmt.js';
 import { mountBackup, demoBanner } from '../kit/backup.js';
 import { registerSW, wireInstall, wireOnline } from '../kit/pwa.js';
@@ -15,7 +16,7 @@ let current = null;
 function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
 const ROUTES = {
-  play: viewPlay, review: viewReview, map: viewMap, deadlines: viewDeadlines, data: viewData, 'port-defense': viewPortDefense
+  play: viewPlay, questions: mountQuiz, review: viewReview, map: viewMap, deadlines: viewDeadlines, data: viewData, 'port-defense': viewPortDefense
 };
 
 function route() {
@@ -41,8 +42,9 @@ function review(items, title) {
 
 function viewReview(root) {
   const items = E.pool();
-  const due = E.dueItems(items);
-  const flags = Object.keys(E.store.get().flags).map(function (id) { return E.pack().byId[id]; }).filter(Boolean);
+  const due = E.allDue();
+  const ports = E.portCards();
+  const flags = Object.keys(E.store.get().flags).map(function (id) { return E.itemById(id); }).filter(Boolean);
   const os = E.objectiveStats();
   const weakest = Object.keys(os).map(function (k) { return os[k]; }).filter(function (s) { return s.n >= 2; })
     .sort(function (a, b) { return a.mastery - b.mastery; })[0];
@@ -54,15 +56,17 @@ function viewReview(root) {
       '<button class="btn" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button>' +
       '<button class="btn ghost" data-act="recall">Lean-back recall (hands-free, reads aloud)</button>' +
       '<button class="btn ghost" data-act="new"' + (unseen.length ? '' : ' disabled') + '>Learn 10 new (' + unseen.length + ' unseen)</button>' +
+      '<button class="btn ghost" data-act="ports"' + (ports.length ? '' : ' disabled') + '>Match 10 ports</button>' +
       (weakest ? '<button class="btn ghost" data-act="weak">Drill weakest: ' + weakest.id + ' (' + fmt.pct(weakest.mastery) + ')</button>' : '') +
       '<button class="btn ghost" data-act="flags"' + (flags.length ? '' : ' disabled') + '>Review flagged (' + flags.length + ')</button>' +
-      (due.length ? '<div class="card"><h3>Due</h3><p class="small mono">' + due.slice(0, 40).map(function (it) { return esc(it.a); }).join(' · ') + (due.length > 40 ? ' …' : '') + '</p></div>' : '') +
+      (due.length ? '<div class="card"><h3>Due</h3><p class="small mono">' + due.slice(0, 40).map(function (it) { return esc(it.kind === 'mcq' ? 'Q' + it.obj[0] : it.a); }).join(' · ') + (due.length > 40 ? ' …' : '') + '</p></div>' : '') +
     '</div>';
   root.querySelector('[data-act=due]').addEventListener('click', function () { review(due, 'Due today'); });
   root.querySelector('[data-act=recall]').addEventListener('click', function () { view.innerHTML = ''; current = mountRecall(view, { onMenu: route }); });
   root.querySelector('[data-act=new]').addEventListener('click', function () { review(E.shuffle(unseen.slice()).slice(0, 10), 'New cards'); });
+  root.querySelector('[data-act=ports]').addEventListener('click', function () { review(E.makeDeck(ports).slice(0, 10), 'Match ports'); });
   const w = root.querySelector('[data-act=weak]');
-  if (w) w.addEventListener('click', function () { review(E.pool({ obj: weakest.id }), 'Drill ' + weakest.id); });
+  if (w) w.addEventListener('click', function () { review(E.pool({ obj: weakest.id }).concat(E.mcqPool({ obj: weakest.id })), 'Drill ' + weakest.id); });
   root.querySelector('[data-act=flags]').addEventListener('click', function () { review(flags, 'Flagged'); });
 }
 
@@ -77,7 +81,7 @@ function viewMap(root) {
   const os = E.objectiveStats();
   const O = E.objectives();
   root.innerHTML = '<div class="stack"><h1>Weak spots</h1>' +
-    '<p class="muted small">Mastery per SY0-801 objective = average Leitner box of its items (unseen = 0). Tap a cell to drill it. Grey = not started; dash = no items in this pack yet.</p>' +
+    '<p class="muted small">Mastery per SY0-801 objective = average Leitner box of its acronyms and questions (unseen = 0). Tap a cell to drill both. Grey = not started.</p>' +
     O.domains.map(function (d) {
       return '<div class="card"><h3>' + d.id + '.0 ' + esc(d.name) + ' <span class="muted small">' + d.weight + '%</span></h3><div class="heat">' +
         d.objectives.map(function (o) {
@@ -89,7 +93,7 @@ function viewMap(root) {
   root.firstElementChild.addEventListener('click', function (e) {
     const c = e.target.closest('.cell[data-obj]'); if (!c || c.disabled) return;
     const id = c.dataset.obj;
-    review(E.pool({ obj: id }), 'Drill ' + id);
+    review(E.pool({ obj: id }).concat(E.mcqPool({ obj: id })), 'Drill ' + id);
   });
 }
 
@@ -99,9 +103,9 @@ function viewDeadlines(root) {
   const left = fmt.daysBetween(t, s.examDate);
   const ds = E.domainReadiness();
   const overall = E.overallReadiness();
-  const items = E.pool();
+  const items = E.pool().concat(E.mcqPool());
   const unseen = items.filter(function (it) { return !E.card(it.id); }).length;
-  const due = E.dueItems(items).length;
+  const due = E.allDue().length;
   const studyDays = Math.max(1, left - 1);
   root.innerHTML =
     '<div class="stack">' +
@@ -109,7 +113,7 @@ function viewDeadlines(root) {
       '<div class="card row between wrap gap"><div><div class="muted small">Exam (SY0-801)</div><div class="stat">' + (left >= 0 ? fmt.plural(left, 'day') : 'passed') + '</div></div>' +
         '<label class="small">Exam date <input type="date" id="exam" value="' + s.examDate + '"></label></div>' +
       '<div class="card"><div class="row between"><b>Overall readiness</b><span class="stat">' + fmt.pct(overall) + '</span></div>' +
-        '<p class="muted small">Weighted by domain share of the exam. Based on acronym mastery only, so treat it as a floor on recall, not a pass prediction.</p></div>' +
+        '<p class="muted small">Weighted by domain share of the exam. Based on acronyms and questions in this app, not a pass prediction.</p></div>' +
       '<div class="card stack">' + ds.map(function (d) {
         return '<div><div class="row between small"><span>' + d.id + '.0 ' + esc(d.name) + ' <span class="muted">(' + d.weight + '%)</span></span><b>' + fmt.pct(d.readiness) + '</b></div>' +
           '<div class="bar"><i style="width:' + Math.round(d.readiness * 100) + '%"></i></div>' +
@@ -139,8 +143,8 @@ function viewData(root) {
       '</div>' +
       '<div class="card stack"><h3>Player profile</h3><div id="account"></div></div>' +
       '<div class="card"><h3>Backup</h3><p class="muted small">Progress lives in this browser and, signed in, in your player profile (phone, Echo and computers stay in step). Export a backup any time.</p><div id="backup"></div></div>' +
-      '<div class="card"><h3>Pack</h3><p class="small">Acronyms v' + P.version + ' · ' + P.counts['801'] + ' from the SY0-801 list + ' + P.counts.ext + ' extended.</p><p class="small muted">' + esc(P.status) + '</p>' +
-        '<p class="small">Flagged items: ' + Object.keys(flags).length + (Object.keys(flags).length ? ' (' + Object.keys(flags).map(function (id) { return esc((P.byId[id] || {}).a || id); }).join(', ') + '). They are included in the backup file.' : '') + '</p></div>' +
+      '<div class="card"><h3>Pack</h3><p class="small">Acronyms v' + P.version + ' · ' + P.counts['801'] + ' from the SY0-801 list + ' + P.counts.ext + ' extended. Questions v' + E.mcqPack().version + ' · ' + (E.mcqPack().counts || {}).total + ' original, each with a public source.</p><p class="small muted">' + esc(P.status) + '</p>' +
+        '<p class="small">Flagged items: ' + Object.keys(flags).length + (Object.keys(flags).length ? ' (' + Object.keys(flags).map(function (id) { const it = E.itemById(id); return esc(it && it.a ? it.a : id); }).join(', ') + '). They are included in the backup file.' : '') + '</p></div>' +
       '<div class="card"><h3>App</h3><p class="small">Works offline once loaded. <button class="btn ghost" id="install2" hidden>Install app</button></p>' +
         '<p class="small"><a href="echo/">Echo Show layout (/echo)</a> · <a href="?demo=1">Demo data</a> · <a href="./">Real data</a> · <a href="#/port-defense">Port Defense</a></p></div>' +
     '</div>';

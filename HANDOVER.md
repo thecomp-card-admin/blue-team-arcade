@@ -1,4 +1,4 @@
-# HANDOVER: Blue Team Arcade v0.4 (2026-12-18)
+# HANDOVER: Blue Team Arcade v0.6 (2026-12-21)
 
 Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no trackers, no external calls).
 
@@ -60,3 +60,13 @@ Unofficial SY0-801 study games. Built from Comp Kit (static, offline PWA, no tra
 - Swipe (Comp Kit `kit/swipe.js`): left/right between tabs; ignored inside the Avalanche field, Recall stage, Port Defense run/lane and reviews.
 - Accounts + sync (Comp Kit v0.4): "Player profile" card on Data; header chip; Echo home chip + refresh after a pull. Records: `card/<id>` (u = last review: newest review wins), `stat/best` (u = score: higher wins), `set/main`, `flag`, `run/<at>`, `day`, `pdw` (u = last play), `pdp`, `pdd`. Known limit: two devices grading on the same day keep the newer day count (`day/<date>`), not the sum.
 - Tests: `npm test` 37 + `npm run test:sync` 13 (incl. one sign-in shared with Tax Office on the same origin).
+
+## v0.6 (2026-12-21; VP lifted the freeze for these two items)
+- Question mode (`app/quiz.js`, tab "Questions", button on `/echo/`): 104 original SY0-801 multiple choice (101 scenarios) in `packs/mcq.json`, all 27 objectives, 16/25/20/29/14 per domain (exam weights 16/24/19/27/14). Each has why the answer is right, why each other option is wrong, objective id and a public source link. `E.mcqDraw(n)` draws by exam weight: due first, then unseen, then low boxes.
+- Verification: every cited page was opened on 2026-12-21 and the item written from it. A separate agent answered 112 drafts with no key: 112/112 matched. It raised 6 wording flags: 1 of those items was cut, 5 were reworded and answered blind again (5/5). 8 drafts in total were cut to hold the domain weights.
+- Source of truth is `tools/build_mcq.py`; run `python3 tools/build_mcq.py packs`. Keep ids stable (progress is keyed `mcq:<id>`).
+- Misses feed the same Leitner boxes and heatmap (`objectiveStats` now counts acronyms + questions). Tapping a cell drills both. 2.2 and 4.2 are no longer empty. Records sync as `card/mcq:<id>`; no schema change.
+- Explain card (`app/explain.js`): after a correct Avalanche match the game stops on full term / what it is / why it matters / domain until a tap (Enter or Space on desktop). Review shows the same card for right and wrong answers.
+- Port matching: new "Match 10 ports" in Due today (4 services, nearest port numbers as wrong tiles). Due ports now appear in the due pile.
+- `packs/why.json` v0.2: 112 lines rewritten so each reads "What it is. Why it matters." (first sentence = what). Keep that shape and 30-160 characters.
+- Tests: `npm test` + `npm run test:sync` pass. All 245 explain cards fit 390x844, 375x667 and 1280x800; all 104 answered questions fit 1280x800. On a phone an answered question can scroll. Not checked on a real iPhone or the Echo.

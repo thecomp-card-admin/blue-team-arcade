@@ -19,6 +19,7 @@
   import { runReview } from '../app/review.js';
   import { mountPortDefense } from '../app/portdefense.js';
   import { mountRecall } from '../app/recall.js';
+  import { mountQuiz } from '../app/quiz.js';
   import { fmt } from '../kit/fmt.js';
   import { demoBanner } from '../kit/backup.js';
   import { registerSW } from '../kit/pwa.js';
@@ -32,11 +33,12 @@
   function home() {
     if (game) { game.destroy(); game = null; }
     const d = E.store.get();
-    const due = E.dueItems(E.pool());
+    const due = E.allDue();
     const left = fmt.daysBetween(E.today(), d.settings.examDate);
     view.innerHTML =
       '<div class="echo-home">' +
-        '<div class="col col4"><button class="btn rc-go" data-act="recall">Lean-back recall</button>' +
+        '<div class="col col5"><button class="btn rc-go" data-act="recall">Lean-back recall</button>' +
+        '<button class="btn" data-act="quiz">Questions</button>' +
         '<button class="btn" data-act="play">Play Avalanche</button>' +
         '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
@@ -46,6 +48,10 @@
     view.querySelector('[data-act=play]').addEventListener('click', function () {
       view.innerHTML = '';
       game = mountAvalanche(view, { echo: true, autostart: true, onMenu: home });
+    });
+    view.querySelector('[data-act=quiz]').addEventListener('click', function () {
+      view.innerHTML = '';
+      game = mountQuiz(view, { echo: true, onMenu: home });
     });
     view.querySelector('[data-act=recall]').addEventListener('click', function () {
       view.innerHTML = '';

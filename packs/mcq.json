@@ -1,0 +1,2724 @@
+{
+ "id": "mcq",
+ "version": "1.0.0",
+ "exam": "SY0-801",
+ "checked": "2026-12-21",
+ "status": "Original questions. Every source page was opened and read on 2026-12-21; a separate reader answered every item blind and matched the key.",
+ "counts": {
+  "total": 104,
+  "scenario": 101,
+  "byDomain": {
+   "1": 16,
+   "2": 25,
+   "3": 20,
+   "4": 29,
+   "5": 14
+  }
+ },
+ "items": [
+  {
+   "id": "nonrep",
+   "obj": "1.1",
+   "sc": true,
+   "q": "A supplier claims it never approved a purchase order that arrived with its digital signature. Which security property lets the buyer prove otherwise to a third party?",
+   "right": "Non-repudiation",
+   "why": "It protects against someone falsely denying an action, and a signature lets a third party confirm who did it.",
+   "wrong": [
+    {
+     "t": "Confidentiality",
+     "why": "Keeps the order secret. It says nothing about who approved it."
+    },
+    {
+     "t": "Availability",
+     "why": "Keeps the system reachable. It doesn't tie an action to a person."
+    },
+    {
+     "t": "Authorization",
+     "why": "Decides what someone may do. It isn't proof that they did it."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: non-repudiation",
+    "url": "https://csrc.nist.gov/glossary/term/non_repudiation"
+   }
+  },
+  {
+   "id": "comp",
+   "obj": "1.1",
+   "sc": true,
+   "q": "A lab instrument can't run the endpoint agent that policy requires. The team puts it on an isolated VLAN with strict filtering that gives comparable protection. What type of control is the VLAN?",
+   "right": "Compensating",
+   "why": "It stands in for the required control and provides equivalent or comparable protection.",
+   "wrong": [
+    {
+     "t": "Directive",
+     "why": "A directive control tells people what to do, such as a policy. The VLAN is not an instruction."
+    },
+    {
+     "t": "Detective",
+     "why": "A detective control finds events. The isolation limits exposure instead of reporting on it."
+    },
+    {
+     "t": "Corrective",
+     "why": "A corrective control repairs things after an incident. Nothing has happened yet."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: compensating security control",
+    "url": "https://csrc.nist.gov/glossary/term/compensating_security_control"
+   }
+  },
+  {
+   "id": "zt",
+   "obj": "1.1",
+   "sc": true,
+   "q": "An app grants full access to any laptop plugged into the office network. A zero trust review flags it. What is the core problem?",
+   "right": "It trusts devices because of their network location",
+   "why": "Zero trust gives no implicit trust based on physical or network location; user and device are checked before each session.",
+   "wrong": [
+    {
+     "t": "It allows company-owned laptops to connect",
+     "why": "Ownership isn't the flaw. Zero trust checks every device, company-owned or personal."
+    },
+    {
+     "t": "It uses a wired network instead of Wi-Fi",
+     "why": "The medium doesn't matter. The missing check does."
+    },
+    {
+     "t": "It has no perimeter firewall in front of the office",
+     "why": "A stronger perimeter would keep the same location-based trust."
+    }
+   ],
+   "src": {
+    "name": "NIST SP 800-207, Zero Trust Architecture",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   }
+  },
+  {
+   "id": "lp",
+   "obj": "1.1",
+   "sc": true,
+   "q": "A help desk tech only resets passwords but holds full domain admin rights. Which principle is being violated?",
+   "right": "Least privilege",
+   "why": "Each person or process should get only the access needed for its assigned tasks.",
+   "wrong": [
+    {
+     "t": "Defense in depth",
+     "why": "That is about layering several controls, not sizing one person's rights."
+    },
+    {
+     "t": "Non-repudiation",
+     "why": "That is about proving who did something."
+    },
+    {
+     "t": "High availability",
+     "why": "That is about keeping services running."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: least privilege",
+    "url": "https://csrc.nist.gov/glossary/term/least_privilege"
+   }
+  },
+  {
+   "id": "did",
+   "obj": "1.1",
+   "sc": true,
+   "q": "A phishing email gets past the mail filter, but the endpoint agent blocks the payload and network rules stop the callback. Which concept does this show?",
+   "right": "Defense in depth",
+   "why": "Controls are layered so an attack missed by one is caught by another.",
+   "wrong": [
+    {
+     "t": "Single point of failure",
+     "why": "The opposite: one control failed and the others still held."
+    },
+    {
+     "t": "Separation of duties",
+     "why": "That splits a sensitive task between people. No task was split here."
+    },
+    {
+     "t": "Fail-open design",
+     "why": "Nothing defaulted to allowing traffic when a control failed."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: defense-in-depth",
+    "url": "https://csrc.nist.gov/glossary/term/defense_in_depth"
+   }
+  },
+  {
+   "id": "sia",
+   "obj": "1.2",
+   "sc": true,
+   "q": "Before moving a payment server to a new OS version, qualified staff review how the change could affect the system's security. What are they performing?",
+   "right": "Security impact analysis",
+   "why": "It is the review of how a change to a system affects its security.",
+   "wrong": [
+    {
+     "t": "Penetration test",
+     "why": "A pen test attacks a system to find exploitable holes. This is a review of a planned change."
+    },
+    {
+     "t": "Root cause analysis",
+     "why": "That looks back at why an incident happened."
+    },
+    {
+     "t": "Business impact analysis",
+     "why": "That studies what a disruption does to operations, not what a change does to security."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: security impact analysis",
+    "url": "https://csrc.nist.gov/glossary/term/security_impact_analysis"
+   }
+  },
+  {
+   "id": "ccb",
+   "obj": "1.2",
+   "sc": false,
+   "q": "Which group reviews and approves proposed changes to a system throughout its life cycle?",
+   "right": "Change (configuration) control board",
+   "why": "A chartered group of qualified people that controls and approves changes.",
+   "wrong": [
+    {
+     "t": "Computer incident response team",
+     "why": "It handles incidents, not routine change approval."
+    },
+    {
+     "t": "Audit committee",
+     "why": "It oversees audits. It doesn't approve individual system changes."
+    },
+    {
+     "t": "Red team",
+     "why": "It simulates attackers."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: configuration control board",
+    "url": "https://csrc.nist.gov/glossary/term/configuration_control_board"
+   }
+  },
+  {
+   "id": "base",
+   "obj": "1.2",
+   "sc": true,
+   "q": "An engineer wants to edit the approved build settings used for every new web server. The settings are a formally agreed baseline. What must happen first?",
+   "right": "The edit goes through change control",
+   "why": "A baseline configuration is formally agreed and can be changed only through change control procedures.",
+   "wrong": [
+    {
+     "t": "The engineer edits it and tells the team afterward",
+     "why": "That bypasses the approval that makes it a baseline."
+    },
+    {
+     "t": "Every existing server is rebuilt first",
+     "why": "Rebuilds may follow, but approval of the change comes first."
+    },
+    {
+     "t": "The baseline is deleted and rewritten",
+     "why": "The baseline is updated under control. It is not thrown away."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: baseline configuration",
+    "url": "https://csrc.nist.gov/glossary/term/baseline_configuration"
+   }
+  },
+  {
+   "id": "revert",
+   "obj": "1.2",
+   "sc": true,
+   "q": "A firewall rule set is deployed from code kept in Git. A change breaks logins, and the team wants a fast, known-good way back. Which practice makes that possible?",
+   "right": "Version control of the configuration",
+   "why": "Tracking every infrastructure change lets the team revert to an earlier version.",
+   "wrong": [
+    {
+     "t": "Static code analysis",
+     "why": "It finds risky settings before release. It doesn't restore the old version."
+    },
+    {
+     "t": "Asset tagging",
+     "why": "It helps identify resources. It doesn't roll them back."
+    },
+    {
+     "t": "Full disk encryption",
+     "why": "It protects data at rest and has no rollback role."
+    }
+   ],
+   "src": {
+    "name": "OWASP Infrastructure as Code Security Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "salt",
+   "obj": "1.3",
+   "sc": true,
+   "q": "Two users picked the same password, yet the stored hashes are different. What caused that?",
+   "right": "A unique salt was added to each password",
+   "why": "A different random salt per user makes identical passwords hash differently and defeats precomputed tables.",
+   "wrong": [
+    {
+     "t": "The hashes were encrypted with TLS",
+     "why": "TLS protects data in transit. It doesn't change stored hashes."
+    },
+    {
+     "t": "The hash function produced a collision",
+     "why": "A collision is two different inputs giving the same output, the reverse of this."
+    },
+    {
+     "t": "Key escrow was enabled",
+     "why": "Escrow stores keys for later recovery. It isn't part of password hashing."
+    }
+   ],
+   "src": {
+    "name": "OWASP Password Storage Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "slowhash",
+   "obj": "1.3",
+   "sc": true,
+   "q": "A developer plans to store passwords as plain SHA-256 hashes. What is the main objection?",
+   "right": "It is too fast, so attackers can test huge numbers of guesses",
+   "why": "Password storage calls for slow algorithms such as Argon2id, bcrypt or PBKDF2.",
+   "wrong": [
+    {
+     "t": "SHA-256 can be decrypted with the public key",
+     "why": "Hashes have no key and aren't decrypted."
+    },
+    {
+     "t": "SHA-256 output is too short to store",
+     "why": "The length is fine. Speed is the problem."
+    },
+    {
+     "t": "It needs a certificate authority",
+     "why": "Hashing doesn't involve certificates."
+    }
+   ],
+   "src": {
+    "name": "OWASP Password Storage Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "sigconf",
+   "obj": "1.3",
+   "sc": true,
+   "q": "A manager digitally signs a report and emails it unencrypted. Someone who intercepts the email can still do what?",
+   "right": "Read the report",
+   "why": "A digital signature gives authenticity, integrity and non-repudiation, but not confidentiality.",
+   "wrong": [
+    {
+     "t": "Change the report without detection",
+     "why": "Any change makes the signature check fail."
+    },
+    {
+     "t": "Sign new reports as the manager",
+     "why": "That needs the manager's private key, which isn't in the email."
+    },
+    {
+     "t": "Recover the manager's private key",
+     "why": "The signature doesn't reveal the key that made it."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: digital signature",
+    "url": "https://csrc.nist.gov/glossary/term/digital_signature"
+   }
+  },
+  {
+   "id": "sigkey",
+   "obj": "1.3",
+   "sc": false,
+   "q": "Which key does the recipient use to verify a digital signature?",
+   "right": "The signer's public key",
+   "why": "The private key signs the data and the matching public key verifies it.",
+   "wrong": [
+    {
+     "t": "The signer's private key",
+     "why": "Only the signer holds it, and it creates the signature."
+    },
+    {
+     "t": "The recipient's private key",
+     "why": "That is used to decrypt data sent to the recipient, not to check someone else's signature."
+    },
+    {
+     "t": "A shared symmetric key",
+     "why": "Digital signatures use an asymmetric key pair."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: digital signature",
+    "url": "https://csrc.nist.gov/glossary/term/digital_signature"
+   }
+  },
+  {
+   "id": "ocsp",
+   "obj": "1.3",
+   "sc": true,
+   "q": "A client needs the current status of one certificate and doesn't want to download a revocation list. Which protocol fits?",
+   "right": "OCSP",
+   "why": "It returns a certificate's status (good, revoked or unknown) without needing a CRL.",
+   "wrong": [
+    {
+     "t": "CSR",
+     "why": "A signing request asks a CA to issue a certificate. It doesn't check status."
+    },
+    {
+     "t": "LDAP",
+     "why": "It is a directory lookup protocol, not a certificate status check."
+    },
+    {
+     "t": "SCAP",
+     "why": "It standardizes vulnerability and configuration data."
+    }
+   ],
+   "src": {
+    "name": "RFC 6960 (OCSP)",
+    "url": "https://www.rfc-editor.org/rfc/rfc6960"
+   }
+  },
+  {
+   "id": "csr",
+   "obj": "1.3",
+   "sc": true,
+   "q": "An admin generates a CSR for a new web server. What does the CSR contain?",
+   "right": "The server's name and public key, signed with its private key",
+   "why": "The signature proves the requester holds the matching private key.",
+   "wrong": [
+    {
+     "t": "The server's private key, for the CA to store",
+     "why": "The private key stays with the requester. Sending it would defeat the purpose."
+    },
+    {
+     "t": "The CA's root certificate",
+     "why": "The CA already has its own root. It isn't part of the request."
+    },
+    {
+     "t": "A list of revoked certificates",
+     "why": "That is a CRL."
+    }
+   ],
+   "src": {
+    "name": "RFC 2986 (certification requests)",
+    "url": "https://www.rfc-editor.org/info/rfc2986/"
+   }
+  },
+  {
+   "id": "wild",
+   "obj": "1.3",
+   "sc": true,
+   "q": "A company installs a certificate for *.example.com. Which hostname does it cover?",
+   "right": "shop.example.com",
+   "why": "The wildcard matches exactly one label in the left-most position.",
+   "wrong": [
+    {
+     "t": "eu.shop.example.com",
+     "why": "That needs two labels in front of example.com. The wildcard matches only one."
+    },
+    {
+     "t": "shop.example.net",
+     "why": "That is a different domain."
+    },
+    {
+     "t": "example.com.shop.org",
+     "why": "This name belongs to shop.org, not example.com."
+    }
+   ],
+   "src": {
+    "name": "RFC 9525 (service identity in TLS)",
+    "url": "https://www.rfc-editor.org/info/rfc9525/"
+   }
+  },
+  {
+   "id": "cve",
+   "obj": "2.1",
+   "sc": true,
+   "q": "Two scanners report the same flaw under different product names. Which identifier lets the team confirm it is one publicly known vulnerability?",
+   "right": "CVE ID",
+   "why": "CVE lists publicly known vulnerabilities, each with its own ID, description and reference.",
+   "wrong": [
+    {
+     "t": "CVSS score",
+     "why": "A score rates severity. Many flaws share the same score."
+    },
+    {
+     "t": "SHA-256 hash",
+     "why": "A hash identifies a file, not a vulnerability."
+    },
+    {
+     "t": "Asset tag",
+     "why": "A tag identifies a device."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: CVE",
+    "url": "https://csrc.nist.gov/glossary/term/common_vulnerabilities_and_exposures"
+   }
+  },
+  {
+   "id": "likelihood",
+   "obj": "2.1",
+   "sc": true,
+   "q": "During triage, a team estimates how probable it is that a given threat can exploit a given vulnerability. What are they rating?",
+   "right": "Likelihood",
+   "why": "It is the weighted estimate of how probable it is that a threat exploits a vulnerability.",
+   "wrong": [
+    {
+     "t": "Impact",
+     "why": "Impact is how much harm results if it happens."
+    },
+    {
+     "t": "Residual risk",
+     "why": "That is what remains after controls are applied."
+    },
+    {
+     "t": "Risk appetite",
+     "why": "That is how much risk leadership is willing to accept."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: likelihood of occurrence",
+    "url": "https://csrc.nist.gov/glossary/term/likelihood_of_occurrence"
+   }
+  },
+  {
+   "id": "threatintel",
+   "obj": "2.1",
+   "sc": true,
+   "q": "A feed delivers thousands of raw suspicious IP addresses. An analyst enriches them with context so leaders can decide what to block. What has the analyst produced?",
+   "right": "Threat intelligence",
+   "why": "It is threat information that has been analyzed or enriched to give context for decisions.",
+   "wrong": [
+    {
+     "t": "A vulnerability scan",
+     "why": "A scan checks your own systems for weaknesses."
+    },
+    {
+     "t": "A risk register",
+     "why": "That is a central record of risks, not enriched attacker data."
+    },
+    {
+     "t": "An audit trail",
+     "why": "That is a record of system activity."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: threat intelligence",
+    "url": "https://csrc.nist.gov/glossary/term/threat_intelligence"
+   }
+  },
+  {
+   "id": "apt",
+   "obj": "2.2",
+   "sc": true,
+   "q": "An intruder has kept quiet access for eleven months, adapts whenever defenders react, and slowly removes research data. Which threat actor fits best?",
+   "right": "Advanced persistent threat",
+   "why": "It has strong expertise and resources, pursues its goal over a long period and adapts to defenders.",
+   "wrong": [
+    {
+     "t": "Unskilled attacker",
+     "why": "This actor shows patience and skill that ready-made tools don't provide."
+    },
+    {
+     "t": "Accidental insider",
+     "why": "The data theft is deliberate and sustained."
+    },
+    {
+     "t": "Hacktivist",
+     "why": "That actor usually wants public attention for a cause. This one is hiding."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: advanced persistent threat",
+    "url": "https://csrc.nist.gov/glossary/term/advanced_persistent_threat"
+   }
+  },
+  {
+   "id": "negligent",
+   "obj": "2.2",
+   "sc": true,
+   "q": "An employee knows the policy but keeps dismissing update prompts and holds the badge door open for strangers. How does CISA classify this insider?",
+   "right": "Negligent",
+   "why": "A negligent insider knows the policies and ignores them, which creates risk through carelessness.",
+   "wrong": [
+    {
+     "t": "Accidental",
+     "why": "That covers honest mistakes, such as mistyping an email address."
+    },
+    {
+     "t": "Malicious",
+     "why": "There is no intent to harm the organization."
+    },
+    {
+     "t": "Collusive",
+     "why": "That involves working with an outside attacker."
+    }
+   ],
+   "src": {
+    "name": "CISA: Defining Insider Threats",
+    "url": "https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats"
+   }
+  },
+  {
+   "id": "collusive",
+   "obj": "2.2",
+   "sc": true,
+   "q": "A criminal group pays a bank teller to copy customer records for it. Which insider threat category is this?",
+   "right": "Collusive",
+   "why": "An insider works with an external actor to compromise the organization.",
+   "wrong": [
+    {
+     "t": "Negligent",
+     "why": "The teller is acting on purpose, not being careless."
+    },
+    {
+     "t": "Accidental",
+     "why": "Nothing here is a mistake."
+    },
+    {
+     "t": "Third-party",
+     "why": "That describes contractors or vendors with some access. The teller is an employee."
+    }
+   ],
+   "src": {
+    "name": "CISA: Defining Insider Threats",
+    "url": "https://www.cisa.gov/topics/physical-security/insider-threat-mitigation/defining-insider-threats"
+   }
+  },
+  {
+   "id": "watering",
+   "obj": "2.3",
+   "sc": true,
+   "q": "Attackers infect a trade association website because engineers at the target company read it daily. What is this vector called?",
+   "right": "Watering hole",
+   "why": "The attacker compromises a site the target group already visits, then waits for them.",
+   "wrong": [
+    {
+     "t": "Whaling",
+     "why": "That is phishing aimed at senior leaders."
+    },
+    {
+     "t": "Smishing",
+     "why": "That is phishing by text message."
+    },
+    {
+     "t": "Typosquatting",
+     "why": "That uses a look-alike domain. This is the real site, compromised."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: watering hole attack",
+    "url": "https://csrc.nist.gov/glossary/term/watering_hole_attack"
+   }
+  },
+  {
+   "id": "supply",
+   "obj": "2.3",
+   "sc": true,
+   "q": "Attackers breach a small software vendor and use its trusted update to reach the vendor's customers. What type of attack hit the customers?",
+   "right": "Supply chain attack",
+   "why": "The adversary exploits weaknesses in the network that supplies the target's products or services.",
+   "wrong": [
+    {
+     "t": "Brute-force attack",
+     "why": "No credentials were guessed against the customers."
+    },
+    {
+     "t": "On-path attack",
+     "why": "That intercepts traffic between two parties. Here the source itself was compromised."
+    },
+    {
+     "t": "Tailgating",
+     "why": "That is following someone through a secured door."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: supply chain attack",
+    "url": "https://csrc.nist.gov/glossary/term/supply_chain_attack"
+   }
+  },
+  {
+   "id": "lotl",
+   "obj": "2.3",
+   "sc": true,
+   "q": "An intruder uses only PowerShell and other tools already on the server. The endpoint agent, tuned to flag newly installed programs, stays quiet. Which technique is this?",
+   "right": "Living off the land",
+   "why": "Built-in admin tools blend in with normal activity and avoid alerts on new third-party software.",
+   "wrong": [
+    {
+     "t": "Watering hole",
+     "why": "That is about infecting a site the victims visit."
+    },
+    {
+     "t": "Rogue access point",
+     "why": "That is unauthorized wireless hardware."
+    },
+    {
+     "t": "Credential stuffing",
+     "why": "That replays stolen username and password pairs at login pages."
+    }
+   ],
+   "src": {
+    "name": "CISA alert: living off the land",
+    "url": "https://www.cisa.gov/news-events/alerts/2023/05/24/cisa-and-partners-release-cybersecurity-advisory-guidance-detailing-prc-state-sponsored-actors"
+   }
+  },
+  {
+   "id": "zeroday",
+   "obj": "2.4",
+   "sc": true,
+   "q": "Attackers use a browser flaw that nobody, including the vendor, knew about. What kind of attack is this?",
+   "right": "Zero-day",
+   "why": "It exploits a previously unknown vulnerability.",
+   "wrong": [
+    {
+     "t": "Downgrade",
+     "why": "That forces a weaker protocol version."
+    },
+    {
+     "t": "Race condition",
+     "why": "That abuses timing between a check and its use. Nothing here describes timing."
+    },
+    {
+     "t": "Shadow IT",
+     "why": "That is technology used without approval."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: zero-day attack",
+    "url": "https://csrc.nist.gov/glossary/term/zero_day_attack"
+   }
+  },
+  {
+   "id": "bucket",
+   "obj": "2.4",
+   "sc": true,
+   "q": "Customer files leak because a cloud storage service was left with its default, internet-open sharing setting. What is the root weakness?",
+   "right": "Security misconfiguration",
+   "why": "Insecure defaults and improperly set cloud permissions are classic misconfiguration.",
+   "wrong": [
+    {
+     "t": "Zero-day vulnerability",
+     "why": "No unknown flaw was used. The setting was simply left open."
+    },
+    {
+     "t": "Buffer overflow",
+     "why": "That is a memory-handling flaw in code."
+    },
+    {
+     "t": "Cryptographic downgrade",
+     "why": "No protocol or cipher was weakened."
+    }
+   ],
+   "src": {
+    "name": "OWASP Top 10:2025 A02 Security Misconfiguration",
+    "url": "https://top10.owasp.org/2025/A02_2025-Security_Misconfiguration/"
+   }
+  },
+  {
+   "id": "hardcoded",
+   "obj": "2.4",
+   "sc": true,
+   "q": "A scan finds a live database password written in source code that several contractors can read. What should happen first?",
+   "right": "Revoke and rotate the password",
+   "why": "An exposed secret should be revoked and replaced right away, then removed from code.",
+   "wrong": [
+    {
+     "t": "Delete the line and leave the password unchanged",
+     "why": "The old password still works and may already be copied."
+    },
+    {
+     "t": "Rename the variable so it is harder to find",
+     "why": "Hiding it doesn't change that it is exposed."
+    },
+    {
+     "t": "Wait for the next scheduled rotation",
+     "why": "Rotation should happen immediately when compromise is suspected."
+    }
+   ],
+   "src": {
+    "name": "OWASP Secrets Management Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "overflow",
+   "obj": "2.4",
+   "sc": true,
+   "q": "A service crashes when a field receives far more data than the memory set aside for it, and nearby data is overwritten. Which vulnerability is this?",
+   "right": "Buffer overflow",
+   "why": "Input exceeds the space allocated and overwrites other data, which can crash a system or run attacker code.",
+   "wrong": [
+    {
+     "t": "SQL injection",
+     "why": "That changes a database query. It doesn't overwrite memory."
+    },
+    {
+     "t": "Directory traversal",
+     "why": "That reaches files outside the intended folder."
+    },
+    {
+     "t": "Cross-site scripting",
+     "why": "That runs script in a visitor's browser."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: buffer overflow",
+    "url": "https://csrc.nist.gov/glossary/term/buffer_overflow"
+   }
+  },
+  {
+   "id": "spray",
+   "obj": "2.5",
+   "sc": true,
+   "q": "Logs show one failed login on each of 900 accounts, all with the same password. An hour later the pattern repeats with a second password. No account locked. What is happening?",
+   "right": "Password spraying",
+   "why": "One password is tried across many accounts, which avoids frequent lockouts.",
+   "wrong": [
+    {
+     "t": "Traditional brute force on one account",
+     "why": "That sends many guesses at one account and would trigger lockout."
+    },
+    {
+     "t": "Rainbow table attack",
+     "why": "That is run offline against stolen hashes, not against a login page."
+    },
+    {
+     "t": "Session hijacking",
+     "why": "That steals an active session instead of guessing passwords."
+    }
+   ],
+   "src": {
+    "name": "CISA alert: password spraying",
+    "url": "https://www.cisa.gov/news-events/alerts/2019/08/08/acsc-releases-advisory-password-spraying-attacks"
+   }
+  },
+  {
+   "id": "pushbomb",
+   "obj": "2.5",
+   "sc": true,
+   "q": "At 2 AM a user gets 40 MFA prompts and finally taps Accept to make them stop. Which attack worked?",
+   "right": "Push bombing (MFA fatigue)",
+   "why": "The attacker floods the user with push requests until one is accepted.",
+   "wrong": [
+    {
+     "t": "SIM swap",
+     "why": "That moves the victim's phone number to another SIM."
+    },
+    {
+     "t": "SS7 exploitation",
+     "why": "That intercepts codes through the phone network."
+    },
+    {
+     "t": "Shoulder surfing",
+     "why": "That is watching someone enter a secret."
+    }
+   ],
+   "src": {
+    "name": "CISA: Implementing Phishing-Resistant MFA",
+    "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"
+   }
+  },
+  {
+   "id": "traversal",
+   "obj": "2.5",
+   "sc": true,
+   "q": "A web log shows: GET /download?file=..%2f..%2f..%2fetc%2fpasswd. What does it indicate?",
+   "right": "Directory traversal attempt",
+   "why": "The encoded ../ sequences try to reach files outside the web root.",
+   "wrong": [
+    {
+     "t": "SQL injection attempt",
+     "why": "There is no SQL syntax, only a file path."
+    },
+    {
+     "t": "DNS cache poisoning",
+     "why": "That targets a DNS resolver, not a web parameter."
+    },
+    {
+     "t": "Password spraying",
+     "why": "No logins are involved."
+    }
+   ],
+   "src": {
+    "name": "OWASP: Path Traversal",
+    "url": "https://community.owasp.org/attacks/Path_Traversal"
+   }
+  },
+  {
+   "id": "dnspoison",
+   "obj": "2.5",
+   "sc": true,
+   "q": "Users type the correct bank address but land on a fake site. The company's DNS resolver holds a forged record. Which attack is this?",
+   "right": "DNS cache poisoning",
+   "why": "A forged answer was accepted and cached, so the resolver sends clients to the wrong server.",
+   "wrong": [
+    {
+     "t": "Typosquatting",
+     "why": "That relies on users mistyping. They typed the right address."
+    },
+    {
+     "t": "Domain hijacking",
+     "why": "That takes over the real domain's registration. Here only the resolver's cached record is false."
+    },
+    {
+     "t": "Quishing",
+     "why": "That is phishing through a QR code."
+    }
+   ],
+   "src": {
+    "name": "RFC 5452 (DNS forgery resilience)",
+    "url": "https://www.rfc-editor.org/info/rfc5452/"
+   }
+  },
+  {
+   "id": "logicbomb",
+   "obj": "2.5",
+   "sc": true,
+   "q": "Code planted by a former admin wipes a file share on the first payday after his account is disabled. What type of malware is it?",
+   "right": "Logic bomb",
+   "why": "It stays dormant until set conditions are met, then runs its harmful function.",
+   "wrong": [
+    {
+     "t": "Worm",
+     "why": "A worm spreads by copying itself to other systems."
+    },
+    {
+     "t": "Spyware",
+     "why": "Spyware secretly gathers information."
+    },
+    {
+     "t": "Adware",
+     "why": "Adware pushes advertising."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: logic bomb",
+    "url": "https://csrc.nist.gov/glossary/term/logic_bomb"
+   }
+  },
+  {
+   "id": "worm",
+   "obj": "2.5",
+   "sc": true,
+   "q": "Malware appears on 300 hosts within minutes. No one opened a file or clicked anything. Which type best fits?",
+   "right": "Worm",
+   "why": "It replicates across a network by itself, without a host program or user action.",
+   "wrong": [
+    {
+     "t": "Trojan",
+     "why": "A Trojan poses as something useful and relies on being run."
+    },
+    {
+     "t": "Logic bomb",
+     "why": "That waits for a condition. It isn't defined by spreading."
+    },
+    {
+     "t": "Keylogger",
+     "why": "That records keystrokes on a machine."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: worm",
+    "url": "https://csrc.nist.gov/glossary/term/worm"
+   }
+  },
+  {
+   "id": "replay",
+   "obj": "2.5",
+   "sc": true,
+   "q": "An attacker records a valid login exchange and sends the same messages again later to get in as that user. Which attack is this?",
+   "right": "Replay",
+   "why": "Captured messages are resent to impersonate the legitimate user.",
+   "wrong": [
+    {
+     "t": "Buffer overflow",
+     "why": "That overruns memory with oversized input."
+    },
+    {
+     "t": "Password spraying",
+     "why": "That guesses passwords. Here nothing is guessed."
+    },
+    {
+     "t": "Privilege escalation",
+     "why": "That raises rights after access. This gains the access."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: replay attack",
+    "url": "https://csrc.nist.gov/glossary/term/replay_attack"
+   }
+  },
+  {
+   "id": "onpath",
+   "obj": "2.5",
+   "sc": true,
+   "q": "On a public network, a device sits between a customer and a web store, reading and altering what passes in both directions. Which attack is this?",
+   "right": "On-path (man-in-the-middle)",
+   "why": "The attacker is positioned between two parties to intercept or alter their data.",
+   "wrong": [
+    {
+     "t": "Denial of service",
+     "why": "The traffic still flows. Availability isn't the target."
+    },
+    {
+     "t": "Vishing",
+     "why": "That is phishing by voice call."
+    },
+    {
+     "t": "Privilege escalation",
+     "why": "That is gaining higher rights on a system."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: man-in-the-middle attack",
+    "url": "https://csrc.nist.gov/glossary/term/man_in_the_middle_attack"
+   }
+  },
+  {
+   "id": "indirectpi",
+   "obj": "2.6",
+   "sc": true,
+   "q": "An AI assistant summarizes a web page that contains hidden text telling it to email the user's files to a stranger, and it tries to comply. What is this called?",
+   "right": "Indirect prompt injection",
+   "why": "The instructions came from outside content the model read, not from the user.",
+   "wrong": [
+    {
+     "t": "Data poisoning",
+     "why": "That corrupts training data or the model. Here the model was manipulated at run time."
+    },
+    {
+     "t": "Hallucination",
+     "why": "The model isn't inventing facts. It is following planted instructions."
+    },
+    {
+     "t": "Model bias",
+     "why": "Bias is skewed output, not a hijacked action."
+    }
+   ],
+   "src": {
+    "name": "OWASP LLM01:2026 Prompt Injection",
+    "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
+   }
+  },
+  {
+   "id": "piapproval",
+   "obj": "2.6",
+   "sc": true,
+   "q": "An AI agent can read inbound email and send payments. Which control best limits the damage if an email carries hidden instructions?",
+   "right": "Require human approval before each payment",
+   "why": "Explicit confirmation is advised for privileged or irreversible actions, since no filter catches every injection.",
+   "wrong": [
+    {
+     "t": "Tell the model in its prompt to ignore bad emails",
+     "why": "Prompt wording is only a partial control and can be overridden."
+    },
+    {
+     "t": "Give the agent admin rights so it can check more",
+     "why": "More privilege raises the damage. Least privilege is the advice."
+    },
+    {
+     "t": "Turn off logging to reduce noise",
+     "why": "That removes the evidence without reducing the risk."
+    }
+   ],
+   "src": {
+    "name": "OWASP LLM01:2026 Prompt Injection",
+    "url": "https://genai.owasp.org/llm2026/llm012026-prompt-injection/"
+   }
+  },
+  {
+   "id": "poison",
+   "obj": "2.6",
+   "sc": true,
+   "q": "A model behaves normally in every test but gives an attacker's chosen answer whenever a rare phrase appears. What most likely happened?",
+   "right": "Its training data was poisoned with a backdoor",
+   "why": "A backdoor stays dormant until its trigger appears, so standard tests can miss it.",
+   "wrong": [
+    {
+     "t": "It ran out of memory",
+     "why": "That causes errors or slowdowns, not a specific planted answer."
+    },
+    {
+     "t": "A user exceeded the rate limit",
+     "why": "Rate limits block requests. They don't change answers."
+    },
+    {
+     "t": "Its output was encrypted",
+     "why": "Encryption doesn't alter how a model decides."
+    }
+   ],
+   "src": {
+    "name": "OWASP LLM05:2026 Data and Model Poisoning",
+    "url": "https://genai.owasp.org/llm2026/llm052026-data-and-model-poisoning/"
+   }
+  },
+  {
+   "id": "halluc",
+   "obj": "2.6",
+   "sc": true,
+   "q": "A legal team files a brief citing court cases that an AI chatbot made up. Which safeguard addresses this most directly?",
+   "right": "Have a person check each citation against an official source",
+   "why": "False but confident output does harm when it is trusted and acted on without verification.",
+   "wrong": [
+    {
+     "t": "Ask the chatbot to confirm that each case is real",
+     "why": "Model confidence isn't a reliable check. It can repeat the error."
+    },
+    {
+     "t": "Filter uploaded files for hidden instructions",
+     "why": "That counters prompt injection. Here the model invented facts by itself."
+    },
+    {
+     "t": "Limit how many prompts each user can send",
+     "why": "That controls usage and cost, not accuracy."
+    }
+   ],
+   "src": {
+    "name": "OWASP LLM07:2026 Misinformation",
+    "url": "https://genai.owasp.org/llm2026/llm072026-misinformation/"
+   }
+  },
+  {
+   "id": "saas",
+   "obj": "3.1",
+   "sc": true,
+   "q": "A company moves email to a SaaS provider. Who patches the operating systems the email service runs on?",
+   "right": "The SaaS provider",
+   "why": "In SaaS the customer doesn't manage the servers, operating systems, storage or network underneath.",
+   "wrong": [
+    {
+     "t": "The company's desktop team",
+     "why": "They have no access to the provider's servers."
+    },
+    {
+     "t": "The company's users",
+     "why": "Users only use the application through a client or browser."
+    },
+    {
+     "t": "The internet service provider",
+     "why": "It carries traffic and has no role in the application stack."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: Software as a Service",
+    "url": "https://csrc.nist.gov/glossary/term/software_as_a_service"
+   }
+  },
+  {
+   "id": "iaas",
+   "obj": "3.1",
+   "sc": true,
+   "q": "A team rents virtual machines from an IaaS provider and installs Linux on them. Who is responsible for patching that Linux?",
+   "right": "The team that rents the machines",
+   "why": "In IaaS the customer controls the operating systems, storage and deployed applications.",
+   "wrong": [
+    {
+     "t": "The cloud provider",
+     "why": "It runs the underlying infrastructure, not the customer's operating systems."
+    },
+    {
+     "t": "The Linux Foundation",
+     "why": "Publishing software isn't the same as patching your servers."
+    },
+    {
+     "t": "No one, because cloud images can't be changed",
+     "why": "Customers can deploy and run any software, so patching is possible and needed."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: Infrastructure as a Service",
+    "url": "https://csrc.nist.gov/glossary/term/infrastructure_as_a_service"
+   }
+  },
+  {
+   "id": "community",
+   "obj": "3.1",
+   "sc": true,
+   "q": "Five hospitals with the same compliance needs share a cloud built only for them. Which deployment model is it?",
+   "right": "Community",
+   "why": "It is for the exclusive use of organizations with shared concerns, such as compliance.",
+   "wrong": [
+    {
+     "t": "Public",
+     "why": "A public cloud is open to general customers."
+    },
+    {
+     "t": "Private",
+     "why": "A private cloud serves a single organization."
+    },
+    {
+     "t": "Hybrid",
+     "why": "That joins two or more separate clouds."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: community cloud",
+    "url": "https://csrc.nist.gov/glossary/term/community_cloud"
+   }
+  },
+  {
+   "id": "hybrid",
+   "obj": "3.1",
+   "sc": true,
+   "q": "A retailer runs its store in a private cloud and bursts into a public cloud on holidays. The two are linked so workloads can move. Which model is this?",
+   "right": "Hybrid",
+   "why": "Two or more distinct clouds stay separate but are linked so data and applications can move.",
+   "wrong": [
+    {
+     "t": "Community",
+     "why": "That is one cloud shared by organizations with common concerns."
+    },
+    {
+     "t": "Air-gapped",
+     "why": "An air gap means no direct connection. These are linked."
+    },
+    {
+     "t": "On-premises only",
+     "why": "Part of the workload runs in a public cloud."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: hybrid cloud",
+    "url": "https://csrc.nist.gov/glossary/term/hybrid_cloud"
+   }
+  },
+  {
+   "id": "airgap",
+   "obj": "3.1",
+   "sc": true,
+   "q": "A plant's safety controller has no network link to any other system. Updates are carried in by hand on inspected media. What describes this design?",
+   "right": "Air gap",
+   "why": "The systems aren't physically connected, and data crosses only manually under human control.",
+   "wrong": [
+    {
+     "t": "Split tunneling",
+     "why": "That is a VPN routing choice and needs a network connection."
+    },
+    {
+     "t": "Logical segmentation",
+     "why": "A VLAN still shares physical connections. Here there are none."
+    },
+    {
+     "t": "Load balancing",
+     "why": "That spreads traffic across servers."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: air gap",
+    "url": "https://csrc.nist.gov/glossary/term/air_gap"
+   }
+  },
+  {
+   "id": "ot",
+   "obj": "3.1",
+   "sc": false,
+   "q": "Which system is an example of operational technology (OT)?",
+   "right": "A controller that opens and closes a water valve",
+   "why": "OT monitors or controls physical devices and processes.",
+   "wrong": [
+    {
+     "t": "A payroll database",
+     "why": "That is IT: it handles business data."
+    },
+    {
+     "t": "A cloud email service",
+     "why": "It moves information and has no direct physical effect."
+    },
+    {
+     "t": "A code repository",
+     "why": "It stores software, not control of a physical process."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: operational technology",
+    "url": "https://csrc.nist.gov/glossary/term/operational_technology"
+   }
+  },
+  {
+   "id": "immutable",
+   "obj": "3.1",
+   "sc": true,
+   "q": "A team never edits running servers. To change one, it builds a new set from updated code and retires the old set. What is this approach called?",
+   "right": "Immutable infrastructure",
+   "why": "Components are built to an exact spec, and any change means provisioning a new set.",
+   "wrong": [
+    {
+     "t": "Shadow IT",
+     "why": "That is unapproved technology."
+    },
+    {
+     "t": "Community cloud",
+     "why": "That is a deployment model, not a change method."
+    },
+    {
+     "t": "Security through obscurity",
+     "why": "Nothing is being hidden."
+    }
+   ],
+   "src": {
+    "name": "OWASP Infrastructure as Code Security Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Infrastructure_as_Code_Security_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "ztsession",
+   "obj": "3.2",
+   "sc": true,
+   "q": "Under zero trust architecture, when should a user and device be authenticated and authorized?",
+   "right": "Before a session to a resource is established",
+   "why": "SP 800-207 treats both checks as steps performed before access to an enterprise resource.",
+   "wrong": [
+    {
+     "t": "Once, when the device is purchased",
+     "why": "Trust isn't granted by ownership."
+    },
+    {
+     "t": "Only when connecting from outside the office",
+     "why": "Location doesn't earn trust, inside or outside."
+    },
+    {
+     "t": "After the session ends, during log review",
+     "why": "By then the access has already happened."
+    }
+   ],
+   "src": {
+    "name": "NIST SP 800-207, Zero Trust Architecture",
+    "url": "https://csrc.nist.gov/pubs/sp/800/207/final"
+   }
+  },
+  {
+   "id": "split",
+   "obj": "3.2",
+   "sc": true,
+   "q": "Remote staff reach company apps through the VPN, while their other web traffic goes straight to the internet. Security worries it can't see that traffic. What is configured?",
+   "right": "Split tunneling",
+   "why": "Only organization traffic uses the tunnel; everything else goes out through the user's own gateway.",
+   "wrong": [
+    {
+     "t": "Full tunneling",
+     "why": "That would send all traffic through the company, which would solve the visibility worry."
+    },
+    {
+     "t": "Port mirroring",
+     "why": "That copies traffic to a monitoring port."
+    },
+    {
+     "t": "Air gapping",
+     "why": "That removes connections. These users are online."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: split tunneling",
+    "url": "https://csrc.nist.gov/glossary/term/split_tunneling"
+   }
+  },
+  {
+   "id": "oob",
+   "obj": "3.2",
+   "sc": true,
+   "q": "During an attack on the production network, admins still need a safe path to their routers. Which design gives them one?",
+   "right": "An out-of-band management network",
+   "why": "Device management runs on a network physically separate from the production data network.",
+   "wrong": [
+    {
+     "t": "Telnet open to the internet",
+     "why": "Telnet should be disabled, and exposing it helps attackers."
+    },
+    {
+     "t": "A shared admin password on production",
+     "why": "That still depends on the network under attack and weakens accountability."
+    },
+    {
+     "t": "Split tunneling for all users",
+     "why": "That is a VPN routing choice and gives no separate path to devices."
+    }
+   ],
+   "src": {
+    "name": "CISA: Hardening Guidance for Communications Infrastructure",
+    "url": "https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure"
+   }
+  },
+  {
+   "id": "failsecure",
+   "obj": "3.2",
+   "sc": true,
+   "q": "A firewall is set so that if its software crashes, it blocks all traffic instead of passing it uninspected. Which failure mode is this?",
+   "right": "Fail secure (fail closed)",
+   "why": "When a failure occurs, the system stays in a secure state.",
+   "wrong": [
+    {
+     "t": "Fail open",
+     "why": "That would pass traffic uninspected during the crash."
+    },
+    {
+     "t": "Failover",
+     "why": "That switches to a standby system. No standby is described."
+    },
+    {
+     "t": "Hot site",
+     "why": "That is an alternate facility."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: fail secure",
+    "url": "https://csrc.nist.gov/glossary/term/fail_secure"
+   }
+  },
+  {
+   "id": "dlpstates",
+   "obj": "3.3",
+   "sc": true,
+   "q": "A user has a customer list open in a spreadsheet and tries to copy rows to the clipboard. The DLP agent on her laptop blocks the copy. Which data state is it protecting?",
+   "right": "Data in use",
+   "why": "DLP covers data in use by watching endpoint actions, such as copying from an open file.",
+   "wrong": [
+    {
+     "t": "Data at rest",
+     "why": "That is data sitting in storage. Here the file is open and being worked on."
+    },
+    {
+     "t": "Data in transit",
+     "why": "That is data moving over a network. Nothing was being sent."
+    },
+    {
+     "t": "Archived data",
+     "why": "That is data kept in long-term storage."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: data loss prevention",
+    "url": "https://csrc.nist.gov/glossary/term/data_loss_prevention"
+   }
+  },
+  {
+   "id": "deid",
+   "obj": "3.3",
+   "sc": true,
+   "q": "A clinic shares visit records with researchers after removing the link between the records and the patients. Which technique is this?",
+   "right": "De-identification",
+   "why": "It removes the association between identifying data and the data subject.",
+   "wrong": [
+    {
+     "t": "Encryption",
+     "why": "That scrambles data, and anyone with the key gets the identities back."
+    },
+    {
+     "t": "Geofencing",
+     "why": "That restricts by location."
+    },
+    {
+     "t": "Load balancing",
+     "why": "That spreads traffic and has nothing to do with privacy."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: de-identification",
+    "url": "https://csrc.nist.gov/glossary/term/de_identification"
+   }
+  },
+  {
+   "id": "owner",
+   "obj": "3.3",
+   "sc": true,
+   "q": "Who has the authority to set the rules for how a data set is collected, shared and disposed of?",
+   "right": "The data (information) owner",
+   "why": "The owner has authority over the information and sets the controls for its handling.",
+   "wrong": [
+    {
+     "t": "The backup operator",
+     "why": "That role runs a task under the owner's rules."
+    },
+    {
+     "t": "Any user with read access",
+     "why": "Access doesn't bring authority over the data."
+    },
+    {
+     "t": "The network administrator",
+     "why": "That role runs infrastructure and doesn't decide data policy."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: information owner",
+    "url": "https://csrc.nist.gov/glossary/term/information_owner"
+   }
+  },
+  {
+   "id": "hash",
+   "obj": "3.3",
+   "sc": true,
+   "q": "After a download, you compare its hash with the one on the vendor's site and they match. What did you check?",
+   "right": "Integrity",
+   "why": "It is infeasible to find a different file with the same hash, so a match means the file is unchanged.",
+   "wrong": [
+    {
+     "t": "Confidentiality",
+     "why": "A hash doesn't hide the file's contents."
+    },
+    {
+     "t": "Availability",
+     "why": "A match says nothing about uptime."
+    },
+    {
+     "t": "Authorization",
+     "why": "It doesn't show who may use the file."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: hash function",
+    "url": "https://csrc.nist.gov/glossary/term/hash_function"
+   }
+  },
+  {
+   "id": "rpo",
+   "obj": "3.4",
+   "sc": true,
+   "q": "A shop can afford to lose at most one hour of orders, so it backs up hourly. Which metric is it meeting?",
+   "right": "Recovery point objective (RPO)",
+   "why": "RPO is the point in time to which data must be recovered after an outage.",
+   "wrong": [
+    {
+     "t": "Recovery time objective (RTO)",
+     "why": "That is how long recovery may take, not how much data may be lost."
+    },
+    {
+     "t": "Mean time between failures (MTBF)",
+     "why": "That measures reliability between breakdowns."
+    },
+    {
+     "t": "Mean time to repair (MTTR)",
+     "why": "That measures how long repairs take."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: recovery point objective",
+    "url": "https://csrc.nist.gov/glossary/term/recovery_point_objective"
+   }
+  },
+  {
+   "id": "rto",
+   "obj": "3.4",
+   "sc": true,
+   "q": "Leadership says the booking system must be running again within four hours of an outage or the business is harmed. What have they set?",
+   "right": "Recovery time objective (RTO)",
+   "why": "RTO is the longest a system can stay in recovery before the mission is harmed.",
+   "wrong": [
+    {
+     "t": "Recovery point objective (RPO)",
+     "why": "That limits data loss, measured back in time."
+    },
+    {
+     "t": "Annualized rate of occurrence (ARO)",
+     "why": "That is how often an event is expected each year."
+    },
+    {
+     "t": "Mean time between failures (MTBF)",
+     "why": "That measures reliability between breakdowns."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: recovery time objective",
+    "url": "https://csrc.nist.gov/glossary/term/recovery_time_objective"
+   }
+  },
+  {
+   "id": "hot",
+   "obj": "3.4",
+   "sc": true,
+   "q": "A trading firm must resume within minutes if its data center is lost, and it accepts the high cost. Which site should it choose?",
+   "right": "Hot site",
+   "why": "It is a fully operational offsite facility, already equipped with hardware and software.",
+   "wrong": [
+    {
+     "t": "Warm site",
+     "why": "It is only partly equipped, so more setup is needed."
+    },
+    {
+     "t": "Cold site",
+     "why": "It has power and space but no computers installed."
+    },
+    {
+     "t": "Mutual aid agreement",
+     "why": "Another firm's space may not be free or equipped when you need it."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: hot site",
+    "url": "https://csrc.nist.gov/glossary/term/hot_site"
+   }
+  },
+  {
+   "id": "cold",
+   "obj": "3.4",
+   "sc": true,
+   "q": "A company leases an empty room with power and cooling. After a disaster it would ship in servers. What is this?",
+   "right": "Cold site",
+   "why": "It has the electrical and physical setup but no computer equipment installed.",
+   "wrong": [
+    {
+     "t": "Hot site",
+     "why": "That is fully equipped and ready to run."
+    },
+    {
+     "t": "Warm site",
+     "why": "That already has some systems and telecom equipment in place."
+    },
+    {
+     "t": "Clustered site",
+     "why": "A cluster needs running servers. This room has none."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: cold site",
+    "url": "https://csrc.nist.gov/glossary/term/cold_site"
+   }
+  },
+  {
+   "id": "failover",
+   "obj": "3.4",
+   "sc": true,
+   "q": "The main database server dies and a standby takes over by itself within seconds. What is this called?",
+   "right": "Failover",
+   "why": "It is the automatic switch to a standby system when the active one fails.",
+   "wrong": [
+    {
+     "t": "Tabletop exercise",
+     "why": "That is a discussion of a plan."
+    },
+    {
+     "t": "Backout plan",
+     "why": "That undoes a failed change and is run by people."
+    },
+    {
+     "t": "Cold site recovery",
+     "why": "That needs equipment brought in and takes far longer."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: failover",
+    "url": "https://csrc.nist.gov/glossary/term/failover"
+   }
+  },
+  {
+   "id": "spf",
+   "obj": "4.1",
+   "sc": true,
+   "q": "Spammers send mail that uses your domain in the MAIL FROM address. Which DNS record lists the servers allowed to send for your domain?",
+   "right": "SPF",
+   "why": "An SPF TXT record names the hosts authorized to use the domain, and receivers check it.",
+   "wrong": [
+    {
+     "t": "DKIM",
+     "why": "DKIM publishes a public key for signature checks. It doesn't list servers."
+    },
+    {
+     "t": "MX",
+     "why": "An MX record says where to deliver incoming mail."
+    },
+    {
+     "t": "BIMI",
+     "why": "BIMI is about showing a brand logo."
+    }
+   ],
+   "src": {
+    "name": "RFC 7208 (SPF)",
+    "url": "https://www.rfc-editor.org/info/rfc7208/"
+   }
+  },
+  {
+   "id": "dkim",
+   "obj": "4.1",
+   "sc": true,
+   "q": "A receiving server fetches a public key from the sender's DNS to check a signature on the email. Which control is in use?",
+   "right": "DKIM",
+   "why": "The sending domain signs the message, and the public key is published in DNS.",
+   "wrong": [
+    {
+     "t": "SPF",
+     "why": "SPF checks the sending host against a list. It has no signature."
+    },
+    {
+     "t": "TLS",
+     "why": "TLS encrypts the connection between servers."
+    },
+    {
+     "t": "S/MIME",
+     "why": "S/MIME signs with a person's certificate, not a key looked up in the domain's DNS."
+    }
+   ],
+   "src": {
+    "name": "RFC 6376 (DKIM)",
+    "url": "https://www.rfc-editor.org/info/rfc6376/"
+   }
+  },
+  {
+   "id": "dmarc",
+   "obj": "4.1",
+   "sc": true,
+   "q": "A company already publishes SPF and DKIM. It now wants receivers to refuse mail when neither one passes in line with the visible From domain. What should it publish?",
+   "right": "A DMARC record with p=reject",
+   "why": "DMARC ties SPF or DKIM results to the From domain and states how failures should be treated.",
+   "wrong": [
+    {
+     "t": "A DMARC record with p=none",
+     "why": "That states no handling preference, so failures may still be delivered."
+    },
+    {
+     "t": "An SPF record ending in -all",
+     "why": "SPF alone doesn't check the visible From domain."
+    },
+    {
+     "t": "A longer DKIM key",
+     "why": "That strengthens signatures but sets no policy for failures."
+    }
+   ],
+   "src": {
+    "name": "RFC 9989 (DMARC)",
+    "url": "https://www.rfc-editor.org/info/rfc9989/"
+   }
+  },
+  {
+   "id": "httponly",
+   "obj": "4.1",
+   "sc": true,
+   "q": "A site has a cross-site scripting flaw. Which cookie setting stops the injected script from reading the session cookie?",
+   "right": "HttpOnly",
+   "why": "It stops scripts from reading the cookie through document.cookie.",
+   "wrong": [
+    {
+     "t": "Secure",
+     "why": "That only limits the cookie to HTTPS connections."
+    },
+    {
+     "t": "SameSite",
+     "why": "That limits sending the cookie on cross-site requests. It helps against CSRF."
+    },
+    {
+     "t": "Expires",
+     "why": "That sets how long the cookie lasts."
+    }
+   ],
+   "src": {
+    "name": "OWASP Session Management Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "paramq",
+   "obj": "4.1",
+   "sc": true,
+   "q": "A login form is open to SQL injection. Which fix does OWASP recommend as the primary defense?",
+   "right": "Parameterized queries",
+   "why": "The query structure is defined separately, so user input is only ever treated as data.",
+   "wrong": [
+    {
+     "t": "Blocking the apostrophe character",
+     "why": "Filters are easy to miss with and also break valid names."
+    },
+    {
+     "t": "Hiding database error messages",
+     "why": "That slows an attacker but leaves the flaw."
+    },
+    {
+     "t": "Requiring longer passwords",
+     "why": "The attacker is changing the query, not guessing passwords."
+    }
+   ],
+   "src": {
+    "name": "OWASP SQL Injection Prevention Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "ips",
+   "obj": "4.1",
+   "sc": true,
+   "q": "Management wants a network tool that stops an attack in progress, not one that only raises an alert. Which should be deployed?",
+   "right": "Intrusion prevention system (IPS)",
+   "why": "It detects hostile activity and also tries to block it before it reaches the target.",
+   "wrong": [
+    {
+     "t": "Intrusion detection system (IDS)",
+     "why": "It detects and alerts, but doesn't block."
+    },
+    {
+     "t": "Packet analyzer",
+     "why": "It captures traffic for people to study."
+    },
+    {
+     "t": "SIEM",
+     "why": "It gathers and presents security data from many systems."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: intrusion prevention system",
+    "url": "https://csrc.nist.gov/glossary/term/intrusion_prevention_system"
+   }
+  },
+  {
+   "id": "cryptoerase",
+   "obj": "4.2",
+   "sc": true,
+   "q": "A self-encrypting drive is being retired. The team sanitizes its encryption key so the data on it can't be recovered. What is this method called?",
+   "right": "Cryptographic erase",
+   "why": "Sanitizing the key makes recovering the decrypted data infeasible.",
+   "wrong": [
+    {
+     "t": "Degaussing",
+     "why": "That uses a magnetic field on magnetic media."
+    },
+    {
+     "t": "Quick format",
+     "why": "That mostly resets the file index and leaves data recoverable."
+    },
+    {
+     "t": "Shredding",
+     "why": "That physically destroys the drive."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: cryptographic erase",
+    "url": "https://csrc.nist.gov/glossary/term/cryptographic_erase"
+   }
+  },
+  {
+   "id": "purge",
+   "obj": "4.2",
+   "sc": true,
+   "q": "Disks will leave the company for resale. Policy says their old data must be infeasible to recover even with state-of-the-art lab techniques, and the disks must still work. Which NIST sanitization method fits?",
+   "right": "Purge",
+   "why": "Purge makes recovery infeasible even with state-of-the-art laboratory techniques.",
+   "wrong": [
+    {
+     "t": "Clear",
+     "why": "Clear guards against simple recovery tools, not advanced lab techniques."
+    },
+    {
+     "t": "Destroy",
+     "why": "That also stops recovery, but the disks couldn't be used again."
+    },
+    {
+     "t": "Reformat",
+     "why": "That isn't a NIST sanitization method and can leave data recoverable."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: purge",
+    "url": "https://csrc.nist.gov/glossary/term/purge"
+   }
+  },
+  {
+   "id": "falsepos",
+   "obj": "4.3",
+   "sc": true,
+   "q": "A scanner reports a missing patch, but the admin proves the patch is installed and working. What is the finding?",
+   "right": "False positive",
+   "why": "The tool wrongly says a vulnerability is present.",
+   "wrong": [
+    {
+     "t": "False negative",
+     "why": "That is a real problem the tool failed to report."
+    },
+    {
+     "t": "True positive",
+     "why": "That would be a correct finding."
+    },
+    {
+     "t": "Zero-day",
+     "why": "That is an unknown flaw. This one is known and already fixed."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: false positive",
+    "url": "https://csrc.nist.gov/glossary/term/false_positive"
+   }
+  },
+  {
+   "id": "sectxt",
+   "obj": "4.3",
+   "sc": true,
+   "q": "A researcher finds a bug on your site and can't tell whom to contact. Which file, published at a standard web address, solves this?",
+   "right": "security.txt",
+   "why": "It publishes how to report security issues, at /.well-known/security.txt.",
+   "wrong": [
+    {
+     "t": "robots.txt",
+     "why": "That gives instructions to web crawlers."
+    },
+    {
+     "t": "hosts",
+     "why": "That maps names to addresses on one computer."
+    },
+    {
+     "t": "sitemap.xml",
+     "why": "That lists pages for search engines."
+    }
+   ],
+   "src": {
+    "name": "RFC 9116 (security.txt)",
+    "url": "https://www.rfc-editor.org/info/rfc9116/"
+   }
+  },
+  {
+   "id": "sbom",
+   "obj": "4.3",
+   "sc": true,
+   "q": "A flaw is announced in an open-source library. Which document quickly shows whether a purchased application includes it?",
+   "right": "Software bill of materials (SBOM)",
+   "why": "It lists the components used to build the software.",
+   "wrong": [
+    {
+     "t": "Service level agreement",
+     "why": "That sets service expectations."
+    },
+    {
+     "t": "Statement of work",
+     "why": "That describes tasks and deliverables."
+    },
+    {
+     "t": "Acceptable use policy",
+     "why": "That sets rules for users."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: software bill of materials",
+    "url": "https://csrc.nist.gov/glossary/term/software_bill_of_materials"
+   }
+  },
+  {
+   "id": "siem",
+   "obj": "4.4",
+   "sc": true,
+   "q": "Analysts want data from firewalls, servers and endpoints gathered in one place and shown as actionable information. Which tool fits?",
+   "right": "SIEM",
+   "why": "It collects security data from many system components and presents it through a single interface.",
+   "wrong": [
+    {
+     "t": "Password manager",
+     "why": "That stores credentials."
+    },
+    {
+     "t": "Vulnerability scanner",
+     "why": "That looks for weaknesses. It doesn't gather event data from everything."
+    },
+    {
+     "t": "Load balancer",
+     "why": "That spreads traffic across servers."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: SIEM tool",
+    "url": "https://csrc.nist.gov/glossary/term/security_information_and_event_management_tool"
+   }
+  },
+  {
+   "id": "syslog",
+   "obj": "4.4",
+   "sc": true,
+   "q": "Four syslog messages arrive with severities 0, 3, 5 and 7. Which one needs attention first?",
+   "right": "Severity 0",
+   "why": "Lower numbers are more severe. 0 is Emergency: the system is unusable.",
+   "wrong": [
+    {
+     "t": "Severity 7",
+     "why": "That is Debug, the least severe."
+    },
+    {
+     "t": "Severity 5",
+     "why": "That is Notice: normal but significant."
+    },
+    {
+     "t": "Severity 3",
+     "why": "That is Error. It matters, but Emergency comes first."
+    }
+   ],
+   "src": {
+    "name": "RFC 5424 (syslog)",
+    "url": "https://www.rfc-editor.org/info/rfc5424/"
+   }
+  },
+  {
+   "id": "snmpv3",
+   "obj": "4.4",
+   "sc": true,
+   "q": "An audit finds switches monitored with SNMPv2c. What should replace it?",
+   "right": "SNMPv3 with authentication and encryption",
+   "why": "CISA advises using only SNMPv3 with both, and disabling v1 and v2c.",
+   "wrong": [
+    {
+     "t": "SNMPv1 with a longer community string",
+     "why": "v1 is older and should be disabled."
+    },
+    {
+     "t": "Telnet polling",
+     "why": "Telnet should be disabled too."
+    },
+    {
+     "t": "SNMPv2c on a different port",
+     "why": "Moving the port adds no authentication or encryption."
+    }
+   ],
+   "src": {
+    "name": "CISA: Hardening Guidance for Communications Infrastructure",
+    "url": "https://www.cisa.gov/resources-tools/resources/enhanced-visibility-and-hardening-guidance-communications-infrastructure"
+   }
+  },
+  {
+   "id": "phishres",
+   "obj": "4.5",
+   "sc": true,
+   "q": "Admins keep typing one-time codes into fake login pages. Which MFA method is resistant to this kind of phishing?",
+   "right": "FIDO/WebAuthn security key",
+   "why": "CISA lists FIDO/WebAuthn and PKI-based MFA as the phishing-resistant forms.",
+   "wrong": [
+    {
+     "t": "SMS code",
+     "why": "Among the weakest options, and it can be phished or intercepted."
+    },
+    {
+     "t": "Authenticator app code",
+     "why": "A typed code can be entered into a fake page."
+    },
+    {
+     "t": "Push prompt with number matching",
+     "why": "It resists push bombing but can still be phished."
+    }
+   ],
+   "src": {
+    "name": "CISA: Implementing Phishing-Resistant MFA",
+    "url": "https://www.cisa.gov/sites/default/files/publications/fact-sheet-implementing-phishing-resistant-mfa-508c.pdf"
+   }
+  },
+  {
+   "id": "totp",
+   "obj": "4.5",
+   "sc": true,
+   "q": "An authenticator app shows codes that change every 30 seconds, but one user's codes are always rejected. The phone's clock is ten minutes off. Why does that matter?",
+   "right": "The codes are computed from a shared secret and the current time",
+   "why": "If the clocks disagree too much, the app and the server compute different codes.",
+   "wrong": [
+    {
+     "t": "The codes are sent by text and arrive late",
+     "why": "TOTP codes are generated on the device. Nothing is sent."
+    },
+    {
+     "t": "The codes are encrypted with the user's password",
+     "why": "The password isn't part of the calculation."
+    },
+    {
+     "t": "The server picks random codes and emails them",
+     "why": "The server computes the same value on its own."
+    }
+   ],
+   "src": {
+    "name": "RFC 6238 (TOTP)",
+    "url": "https://www.rfc-editor.org/info/rfc6238/"
+   }
+  },
+  {
+   "id": "oauth",
+   "obj": "4.5",
+   "sc": true,
+   "q": "A photo-printing site wants to read a user's cloud album without ever seeing the user's cloud password. Which standard is built for this?",
+   "right": "OAuth 2.0",
+   "why": "It gives a third-party app limited access through a token instead of the user's password.",
+   "wrong": [
+    {
+     "t": "RADIUS",
+     "why": "That handles network access logins."
+    },
+    {
+     "t": "LDAP",
+     "why": "That queries a directory."
+    },
+    {
+     "t": "SNMP",
+     "why": "That monitors network devices."
+    }
+   ],
+   "src": {
+    "name": "RFC 6749 (OAuth 2.0)",
+    "url": "https://www.rfc-editor.org/info/rfc6749/"
+   }
+  },
+  {
+   "id": "saml",
+   "obj": "4.5",
+   "sc": true,
+   "q": "Employees sign in once at their company, and partner websites accept XML statements about who they are. Which standard is in use?",
+   "right": "SAML",
+   "why": "It exchanges authentication and authorization information as XML assertions.",
+   "wrong": [
+    {
+     "t": "TOTP",
+     "why": "That creates time-based codes."
+    },
+    {
+     "t": "Syslog",
+     "why": "That carries log messages."
+    },
+    {
+     "t": "IPsec",
+     "why": "That protects network packets."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: SAML",
+    "url": "https://csrc.nist.gov/glossary/term/security_assertion_markup_language"
+   }
+  },
+  {
+   "id": "mac",
+   "obj": "4.5",
+   "sc": true,
+   "q": "On a government system, access depends on document labels and user clearances, and even file creators can't change it. Which model is this?",
+   "right": "Mandatory access control",
+   "why": "A central authority sets the policy from labels and clearances, and users can't change it.",
+   "wrong": [
+    {
+     "t": "Discretionary access control",
+     "why": "There, the owner decides who gets access."
+    },
+    {
+     "t": "Role-based access control",
+     "why": "That grants rights by job role, not by label and clearance."
+    },
+    {
+     "t": "Time-based access control",
+     "why": "That limits access to certain hours."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: mandatory access control",
+    "url": "https://csrc.nist.gov/glossary/term/mandatory_access_control"
+   }
+  },
+  {
+   "id": "rbac",
+   "obj": "4.5",
+   "sc": true,
+   "q": "A hospital assigns permissions to Nurse, Pharmacist and Billing. New hires get rights by being placed in one of those. Which model is this?",
+   "right": "Role-based access control",
+   "why": "Permissions are tied to roles, and users receive them by taking on a role.",
+   "wrong": [
+    {
+     "t": "Discretionary access control",
+     "why": "There, each owner hands out access personally."
+    },
+    {
+     "t": "Mandatory access control",
+     "why": "That uses labels and clearances."
+    },
+    {
+     "t": "Rule-based access control",
+     "why": "That applies conditions, such as source address, to everyone."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: role-based access control",
+    "url": "https://csrc.nist.gov/glossary/term/role_based_access_control"
+   }
+  },
+  {
+   "id": "pw63b",
+   "obj": "4.5",
+   "sc": true,
+   "q": "A company forces password changes every 60 days and requires a symbol and a number. Which update matches current NIST guidance?",
+   "right": "Drop both rules, require longer passwords and block known-breached ones",
+   "why": "NIST says no composition rules and no periodic changes; change a password when it is compromised.",
+   "wrong": [
+    {
+     "t": "Shorten the cycle to 30 days",
+     "why": "NIST says verifiers must not require periodic changes."
+    },
+    {
+     "t": "Require two symbols instead of one",
+     "why": "NIST says composition rules must not be imposed."
+    },
+    {
+     "t": "Ban password managers",
+     "why": "NIST says verifiers must allow them."
+    }
+   ],
+   "src": {
+    "name": "NIST SP 800-63B-4",
+    "url": "https://pages.nist.gov/800-63-4/sp800-63b.html"
+   }
+  },
+  {
+   "id": "secretscan",
+   "obj": "4.6",
+   "sc": true,
+   "q": "Developers sometimes commit API keys by accident. Which automated pipeline check targets this problem directly?",
+   "right": "Secret scanning",
+   "why": "Tools such as gitleaks look for credentials in code, so a commit can be caught before it spreads.",
+   "wrong": [
+    {
+     "t": "Dependency scanning",
+     "why": "That looks for known flaws in third-party libraries."
+    },
+    {
+     "t": "Signed commits",
+     "why": "They show who made a commit, not what is inside it."
+    },
+    {
+     "t": "Dynamic application testing",
+     "why": "That attacks the running app and doesn't read the repository."
+    }
+   ],
+   "src": {
+    "name": "OWASP CI/CD Security Cheat Sheet",
+    "url": "https://cheatsheetseries.owasp.org/cheatsheets/CI_CD_Security_Cheat_Sheet.html"
+   }
+  },
+  {
+   "id": "desired",
+   "obj": "4.6",
+   "sc": true,
+   "q": "An automation tool compares each server's settings with a defined specification and flags any difference. What is the specification describing?",
+   "right": "The desired state",
+   "why": "It defines the state the organization wants, so actual settings can be compared to it.",
+   "wrong": [
+    {
+     "t": "The recovery point",
+     "why": "That is a target for how much data may be lost."
+    },
+    {
+     "t": "The threat feed",
+     "why": "That is outside information about attackers."
+    },
+    {
+     "t": "The order of volatility",
+     "why": "That is the sequence for collecting evidence."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: desired state",
+    "url": "https://csrc.nist.gov/glossary/term/desired_state"
+   }
+  },
+  {
+   "id": "isolate",
+   "obj": "4.7",
+   "sc": true,
+   "q": "Ransomware is spreading from two workstations. They can be disconnected from the network. What should responders do first?",
+   "right": "Isolate the affected systems and leave them powered on",
+   "why": "Isolation contains the spread, and staying on preserves evidence in memory.",
+   "wrong": [
+    {
+     "t": "Power them off right away",
+     "why": "CISA advises this only if they can't be disconnected, because memory evidence is lost."
+    },
+    {
+     "t": "Reimage them before looking further",
+     "why": "That destroys evidence before anyone knows the scope."
+    },
+    {
+     "t": "Email all staff the response plan",
+     "why": "Attackers may be watching email, and nothing is contained yet."
+    }
+   ],
+   "src": {
+    "name": "CISA: ransomware response checklist",
+    "url": "https://www.cisa.gov/stopransomware/ive-been-hit-ransomware"
+   }
+  },
+  {
+   "id": "ttx",
+   "obj": "4.7",
+   "sc": true,
+   "q": "The response team sits in a conference room and talks through its roles in a made-up breach. No systems are touched. What is this?",
+   "right": "Tabletop exercise",
+   "why": "It is a discussion-based session led through a scenario to validate the plan.",
+   "wrong": [
+    {
+     "t": "Failover test",
+     "why": "That switches real systems to a standby."
+    },
+    {
+     "t": "Penetration test",
+     "why": "That attacks real systems."
+    },
+    {
+     "t": "Parallel processing test",
+     "why": "That runs a recovery system alongside production."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: tabletop exercise",
+    "url": "https://csrc.nist.gov/glossary/term/tabletop_exercise"
+   }
+  },
+  {
+   "id": "volatility",
+   "obj": "4.8",
+   "sc": true,
+   "q": "A compromised server is still running. Which evidence should be collected first?",
+   "right": "Memory contents",
+   "why": "Collect from most to least volatile. Memory disappears when power is lost.",
+   "wrong": [
+    {
+     "t": "Files on the hard disk",
+     "why": "Disk data survives much longer than memory."
+    },
+    {
+     "t": "Last month's backup tapes",
+     "why": "Archival media is the least volatile."
+    },
+    {
+     "t": "The network diagram",
+     "why": "Physical layout changes slowly and can wait."
+    }
+   ],
+   "src": {
+    "name": "RFC 3227 (evidence collection)",
+    "url": "https://www.rfc-editor.org/rfc/rfc3227.html"
+   }
+  },
+  {
+   "id": "custody",
+   "obj": "4.8",
+   "sc": true,
+   "q": "In court, the defense asks who held a seized laptop each day and why it moved between offices. Which record answers this?",
+   "right": "Chain of custody",
+   "why": "It tracks who handled evidence, when it was collected or moved, and why.",
+   "wrong": [
+    {
+     "t": "Risk register",
+     "why": "That records risks."
+    },
+    {
+     "t": "Change log",
+     "why": "That records system changes."
+    },
+    {
+     "t": "Service level agreement",
+     "why": "That sets service expectations."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: chain of custody",
+    "url": "https://csrc.nist.gov/glossary/term/chain_of_custody"
+   }
+  },
+  {
+   "id": "writeblock",
+   "obj": "4.8",
+   "sc": true,
+   "q": "An examiner must view a suspect drive without altering it. What should be used?",
+   "right": "Write blocker",
+   "why": "It lets the drive be examined while preventing any writes to it.",
+   "wrong": [
+    {
+     "t": "Disk defragmenter",
+     "why": "That rewrites data on the drive."
+    },
+    {
+     "t": "Full disk encryption",
+     "why": "Encrypting the drive would change it."
+    },
+    {
+     "t": "Antivirus quarantine",
+     "why": "That moves files, which alters the evidence."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: write-blocker",
+    "url": "https://csrc.nist.gov/glossary/term/write_blocker"
+   }
+  },
+  {
+   "id": "ipfix",
+   "obj": "4.8",
+   "sc": true,
+   "q": "An investigator wants to know which hosts talked, on which ports, and how many bytes moved. No packet contents are needed. Which source fits best?",
+   "right": "Flow records (NetFlow/IPFIX)",
+   "why": "A flow record holds properties such as addresses, ports and byte totals for a conversation.",
+   "wrong": [
+    {
+     "t": "Full packet capture",
+     "why": "It would work, but it stores contents that aren't needed."
+    },
+    {
+     "t": "Memory dump",
+     "why": "That shows what was running on one machine."
+    },
+    {
+     "t": "Surveillance footage",
+     "why": "That shows people, not network traffic."
+    }
+   ],
+   "src": {
+    "name": "RFC 7011 (IPFIX)",
+    "url": "https://www.rfc-editor.org/info/rfc7011/"
+   }
+  },
+  {
+   "id": "bcp",
+   "obj": "5.1",
+   "sc": true,
+   "q": "Which plan explains how a company keeps its key business processes running during and after a major disruption?",
+   "right": "Business continuity plan",
+   "why": "It documents how mission and business processes are sustained during and after a disruption.",
+   "wrong": [
+    {
+     "t": "Disaster recovery plan",
+     "why": "That focuses on recovering information systems, often at another facility."
+    },
+    {
+     "t": "Acceptable use policy",
+     "why": "That tells users how they may use company systems."
+    },
+    {
+     "t": "Vulnerability disclosure policy",
+     "why": "That tells researchers how to report flaws."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: business continuity plan",
+    "url": "https://csrc.nist.gov/glossary/term/business_continuity_plan"
+   }
+  },
+  {
+   "id": "drp",
+   "obj": "5.1",
+   "sc": true,
+   "q": "A fire destroys the server room. Which document has the steps for bringing the information systems back at another facility?",
+   "right": "Disaster recovery plan",
+   "why": "It is the written plan for recovering systems at an alternate facility after a major failure.",
+   "wrong": [
+    {
+     "t": "Business impact analysis",
+     "why": "That measures what a disruption does. It has no recovery steps."
+    },
+    {
+     "t": "Clean desk policy",
+     "why": "That covers papers and screens left in the open."
+    },
+    {
+     "t": "Memorandum of understanding",
+     "why": "That records an understanding between parties."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: disaster recovery plan",
+    "url": "https://csrc.nist.gov/glossary/term/disaster_recovery_plan"
+   }
+  },
+  {
+   "id": "ale",
+   "obj": "5.2",
+   "sc": true,
+   "q": "A stolen laptop costs the company $4,000. It loses about three a year. What is the annualized loss expectancy?",
+   "right": "$12,000",
+   "why": "ALE = SLE x ARO, so $4,000 x 3 = $12,000.",
+   "wrong": [
+    {
+     "t": "$4,000",
+     "why": "That is the loss from one event (SLE)."
+    },
+    {
+     "t": "$1,333",
+     "why": "That divides instead of multiplying."
+    },
+    {
+     "t": "$7,000",
+     "why": "That isn't a product of the loss and the yearly rate."
+    }
+   ],
+   "src": {
+    "name": "NIST-hosted slides: ALE = ARO x SLE",
+    "url": "https://www.nist.gov/system/files/documents/2017/01/19/d3_trk1_zhdanov_good_people_bad_decisions.pdf"
+   }
+  },
+  {
+   "id": "residual",
+   "obj": "5.2",
+   "sc": true,
+   "q": "A company adds MFA and training, yet some phishing risk is still left. What is the remainder called?",
+   "right": "Residual risk",
+   "why": "It is the risk that remains after controls are applied.",
+   "wrong": [
+    {
+     "t": "Inherent risk",
+     "why": "That is the level before controls."
+    },
+    {
+     "t": "Risk appetite",
+     "why": "That is how much risk the company is willing to take."
+    },
+    {
+     "t": "Risk transfer",
+     "why": "That is shifting risk to another party."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: residual risk",
+    "url": "https://csrc.nist.gov/glossary/term/residual_risk"
+   }
+  },
+  {
+   "id": "register",
+   "obj": "5.2",
+   "sc": true,
+   "q": "An auditor asks for the central record of current risks, including accepted ones and those with a planned fix. What should be shown?",
+   "right": "Risk register",
+   "why": "It is the central record of current risks and related information.",
+   "wrong": [
+    {
+     "t": "Asset inventory",
+     "why": "That lists what the company owns."
+    },
+    {
+     "t": "Audit charter",
+     "why": "That sets the authority and scope of the audit function."
+    },
+    {
+     "t": "Playbook",
+     "why": "That gives steps for handling an incident."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: risk register",
+    "url": "https://csrc.nist.gov/glossary/term/risk_register"
+   }
+  },
+  {
+   "id": "appetite",
+   "obj": "5.2",
+   "sc": true,
+   "q": "A board states the broad amount of risk it will accept to enter a new market. What has it defined?",
+   "right": "Risk appetite",
+   "why": "It is the broad amount of risk an organization is willing to accept in pursuit of its goals.",
+   "wrong": [
+    {
+     "t": "Residual risk",
+     "why": "That is what is left after controls."
+    },
+    {
+     "t": "Exposure factor",
+     "why": "That is the share of an asset's value lost in one event."
+    },
+    {
+     "t": "Single loss expectancy",
+     "why": "That is the cost of one event."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: risk appetite",
+    "url": "https://csrc.nist.gov/glossary/term/risk_appetite"
+   }
+  },
+  {
+   "id": "sla",
+   "obj": "5.3",
+   "sc": true,
+   "q": "A cloud vendor must promise a response time and an uptime level, with consequences for missing them. Which agreement covers this?",
+   "right": "Service level agreement (SLA)",
+   "why": "It commits the provider to stated performance, such as reliability and response times.",
+   "wrong": [
+    {
+     "t": "Non-disclosure agreement (NDA)",
+     "why": "That protects confidential information."
+    },
+    {
+     "t": "Memorandum of understanding (MOU)",
+     "why": "That records shared intent and usually sets no measured service targets."
+    },
+    {
+     "t": "Request for information (RFI)",
+     "why": "That gathers facts before choosing a vendor."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: service level agreement",
+    "url": "https://csrc.nist.gov/glossary/term/service_level_agreement"
+   }
+  },
+  {
+   "id": "roe",
+   "obj": "5.3",
+   "sc": true,
+   "q": "Before a hired firm starts a penetration test, which document sets what it may do, and within which limits?",
+   "right": "Rules of engagement",
+   "why": "They are set before testing and authorize the team to perform defined activities.",
+   "wrong": [
+    {
+     "t": "Service level agreement",
+     "why": "That sets service performance, not test limits."
+    },
+    {
+     "t": "Risk register",
+     "why": "That lists risks."
+    },
+    {
+     "t": "After-action report",
+     "why": "That is written once the work is done."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: rules of engagement",
+    "url": "https://csrc.nist.gov/glossary/term/rules_of_engagement"
+   }
+  },
+  {
+   "id": "attest",
+   "obj": "5.4",
+   "sc": true,
+   "q": "A vendor signs a statement saying it has met a specified set of security requirements. What is this statement?",
+   "right": "Attestation",
+   "why": "It is a statement that specified requirements have been met.",
+   "wrong": [
+    {
+     "t": "Legal hold",
+     "why": "That is an order to preserve records."
+    },
+    {
+     "t": "Sanction",
+     "why": "That is a penalty."
+    },
+    {
+     "t": "Exemption",
+     "why": "That excuses someone from a requirement."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: attestation",
+    "url": "https://csrc.nist.gov/glossary/term/attestation"
+   }
+  },
+  {
+   "id": "passive",
+   "obj": "5.5",
+   "sc": true,
+   "q": "A tester studies public records and job ads but sends no packets to the target. Which type of reconnaissance is this?",
+   "right": "Passive",
+   "why": "Passive testing involves no direct interaction with the target.",
+   "wrong": [
+    {
+     "t": "Active",
+     "why": "That touches the target, for example with a port scan."
+    },
+    {
+     "t": "Physical",
+     "why": "That involves entering or observing the site in person."
+    },
+    {
+     "t": "Destructive",
+     "why": "Nothing is being damaged."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: passive security testing",
+    "url": "https://csrc.nist.gov/glossary/term/passive_security_testing"
+   }
+  },
+  {
+   "id": "unknownenv",
+   "obj": "5.5",
+   "sc": true,
+   "q": "Testers receive only the company name and no internal details. Which kind of penetration test is this?",
+   "right": "Unknown environment",
+   "why": "Also called black box: the testers assume no knowledge of the internals.",
+   "wrong": [
+    {
+     "t": "Known environment",
+     "why": "There, testers get full internal details."
+    },
+    {
+     "t": "Partially known environment",
+     "why": "There, testers get some internal details."
+    },
+    {
+     "t": "Tabletop",
+     "why": "That is a discussion exercise."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: basic (black box) testing",
+    "url": "https://csrc.nist.gov/glossary/term/basic_testing"
+   }
+  },
+  {
+   "id": "audit",
+   "obj": "5.5",
+   "sc": true,
+   "q": "A company wants an independent review of its records to check that controls are adequate and policies are followed. What does it need?",
+   "right": "An audit",
+   "why": "It is an independent review of records and activities to assess controls and compliance.",
+   "wrong": [
+    {
+     "t": "A self-assessment",
+     "why": "That is done by the team itself, so it isn't independent."
+    },
+    {
+     "t": "A vulnerability scan",
+     "why": "That checks systems for flaws, not policy compliance."
+    },
+    {
+     "t": "A phishing simulation",
+     "why": "That tests how users react to fake lures."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: audit",
+    "url": "https://csrc.nist.gov/glossary/term/audit"
+   }
+  },
+  {
+   "id": "roletrain",
+   "obj": "5.6",
+   "sc": true,
+   "q": "Developers get secure coding lessons while finance staff learn to spot invoice fraud. What approach is this?",
+   "right": "Role-based training",
+   "why": "Material is assigned according to the tasks each work role requires.",
+   "wrong": [
+    {
+     "t": "Annual all-staff training",
+     "why": "That gives everyone the same content."
+    },
+    {
+     "t": "Onboarding training",
+     "why": "That is about timing (new hires), not job tasks."
+    },
+    {
+     "t": "Corrective training",
+     "why": "That follows a mistake or violation."
+    }
+   ],
+   "src": {
+    "name": "NIST glossary: role-based training",
+    "url": "https://csrc.nist.gov/glossary/term/role_based_training"
+   }
+  },
+  {
+   "id": "verifyphish",
+   "obj": "5.6",
+   "sc": true,
+   "q": "An email that appears to be from a supplier asks staff to call a new number about a payment. What should training tell them to do?",
+   "right": "Contact the supplier using a number they already know",
+   "why": "Verify through a separate trusted channel, never through details in the message.",
+   "wrong": [
+    {
+     "t": "Call the number in the email to check",
+     "why": "That reaches whoever sent the message."
+    },
+    {
+     "t": "Reply and ask if it is real",
+     "why": "The reply goes back to the possible attacker."
+    },
+    {
+     "t": "Use the unsubscribe link",
+     "why": "CISA advises against clicking any link in a suspicious message."
+    }
+   ],
+   "src": {
+    "name": "CISA: Recognize and Report Phishing",
+    "url": "https://www.cisa.gov/secure-our-world/recognize-and-report-phishing"
+   }
+  }
+ ]
+}

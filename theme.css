@@ -37,3 +37,4 @@ h1 { color: var(--good); text-shadow: 0 0 12px rgba(61,255,216,.5); }
 .cell { border-color: rgba(61,255,216,.25); }
 .runs th { color: var(--good); }
 input, select { background: #2a1147; color: var(--text); border-color: var(--line); }
+@media (max-width: 600px) { .topbar .brand::after { display: none; } }

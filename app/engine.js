@@ -5,7 +5,7 @@ import { SUPABASE } from '../config.js';
 import { createAccount } from '../kit/account.js';
 import { createSync } from '../kit/sync.js';
 
-export const APP_VER = '0.5.0';
+export const APP_VER = '0.6.0';
 const DEFAULT_SETTINGS = { examDate: '2026-12-31', set: 'all', domain: 'all' };
 function defaults() {
   return { cards: {}, runs: [], best: 0, flags: {}, days: {}, settings: Object.assign({}, DEFAULT_SETTINGS), pd: { waves: {}, ports: {}, drafts: {} } };
@@ -27,15 +27,20 @@ export const store = createStore({
   demoSeedUrl: BASE + 'demo/seed.json'
 });
 
-let PACK = null, OBJ = null, DECOYS = [];
+let PACK = null, OBJ = null, DECOYS = [], MCQ = null;
 export function loadPacks() {
   if (PACK) return Promise.resolve({ pack: PACK, obj: OBJ });
   return Promise.all([
     fetch(BASE + 'packs/acronyms.json').then(function (r) { return r.json(); }),
     fetch(BASE + 'packs/objectives.json').then(function (r) { return r.json(); }),
-    fetch(BASE + 'packs/decoys.json').then(function (r) { return r.json(); }).catch(function () { return { items: [] }; })
+    fetch(BASE + 'packs/decoys.json').then(function (r) { return r.json(); }).catch(function () { return { items: [] }; }),
+    // v0.6: SY0-801 questions. Card ids are 'mcq:<question id>', so they never clash with acronyms or ports.
+    fetch(BASE + 'packs/mcq.json').then(function (r) { return r.json(); }).catch(function () { return { items: [] }; }),
+    loadPortCards(), loadWhy()
   ]).then(function (res) {
     PACK = res[0]; OBJ = res[1]; DECOYS = res[2].items || [];
+    MCQ = res[3];
+    MCQ.items.forEach(function (it) { it.qid = it.id; it.id = 'mcq:' + it.id; it.kind = 'mcq'; it.obj = [it.obj]; it.domain = it.obj[0].split('.')[0]; });
     OBJ.byId = {};
     OBJ.domains.forEach(function (d) { d.objectives.forEach(function (o) { o.domain = d.id; OBJ.byId[o.id] = o; }); });
     PACK.byId = {};
@@ -73,6 +78,49 @@ export function loadPortCards() {
 export function portCards() {
   const s = store.get().settings;
   return (PORTCARDS || []).filter(function (c) { return s.domain === 'all' || c.domain === s.domain; });
+}
+export function mcqPack() { return MCQ; }
+// Questions allowed by the domain filter; optional objective filter.
+export function mcqPool(opts) {
+  opts = opts || {};
+  const s = store.get().settings;
+  return MCQ.items.filter(function (it) {
+    if (opts.obj) return it.obj[0] === opts.obj;
+    return s.domain === 'all' || it.domain === s.domain;
+  });
+}
+// Any card by id: acronym, 'port:<id>' or 'mcq:<id>'.
+export function itemById(id) {
+  if (String(id).indexOf('mcq:') === 0) return MCQ.items.find(function (i) { return i.id === id; }) || null;
+  if (String(id).indexOf('port:') === 0) return (PORTCARDS || []).find(function (i) { return i.id === id; }) || null;
+  return PACK.byId[id] || null;
+}
+// Everything due today, of every kind.
+export function allDue() { return dueItems(pool()).concat(dueItems(mcqPool()), dueItems(portCards())); }
+// n questions in exam proportions: each domain gets its share, due first, then unseen, then low boxes.
+export function mcqDraw(n) {
+  const all = mcqPool();
+  const doms = OBJ.domains.map(function (d) { return { w: d.weight, items: makeDeck(all.filter(function (i) { return i.domain === d.id; })) }; })
+    .filter(function (d) { return d.items.length; });
+  const tw = doms.reduce(function (a, d) { return a + d.w; }, 0);
+  n = Math.min(n, all.length);
+  doms.forEach(function (d) { d.want = n * d.w / tw; d.k = Math.min(d.items.length, Math.floor(d.want)); });
+  let left = n - doms.reduce(function (a, d) { return a + d.k; }, 0);
+  while (left > 0) {
+    const open = doms.filter(function (d) { return d.k < d.items.length; }).sort(function (a, b) { return (b.want - b.k) - (a.want - a.k); });
+    if (!open.length) break;
+    open[0].k++; left--;
+  }
+  return shuffle(doms.reduce(function (a, d) { return a.concat(d.items.slice(0, d.k)); }, []));
+}
+// Explain card after a match: full term, what it is, why it matters, domain. The why lines are
+// "What it is. Why it matters." so the first sentence is the "what".
+export function explain(item) {
+  const line = why(item.id);
+  const m = /^(.+?[.!?])\s+(?=[A-Z0-9])([\s\S]*)$/.exec(line);
+  const o = OBJ.byId[item.obj[0]];
+  const d = OBJ.domains.find(function (x) { return x.id === o.domain; });
+  return { a: item.a, x: item.x + (item.t ? ' (' + item.t + ')' : ''), what: m ? m[1] : line, why: m ? m[2] : '', obj: o.id, title: o.title, domain: d.id + '.0 ' + d.name };
 }
 export function objectives() { return OBJ; }
 export function today() { return fmt.day(); }
@@ -159,6 +207,13 @@ export function lookAlike(item, o) {
   return s;
 }
 export function choices(item) {
+  if (item.kind === 'port') {
+    // Wrong tiles: other services, nearest port numbers first (the easy ones to mix up).
+    const num = function (c) { return parseInt(String(c.a).replace(/^\D+/, ''), 10); };
+    const near = PORTCARDS.filter(function (c) { return c.id !== item.id && c.x !== item.x && c.a !== item.a; })
+      .sort(function (a, b) { return Math.abs(num(a) - num(item)) * (0.6 + Math.random()) - Math.abs(num(b) - num(item)) * (0.6 + Math.random()); }).slice(0, 3);
+    return shuffle([{ text: item.x, right: true }].concat(near.map(function (c) { return { text: c.x, right: false, from: c.a }; })));
+  }
   const right = item.x.toLowerCase();
   const cands = PACK.items.concat(DECOYS).filter(function (o) {
     return o.id !== item.id && letters(o.a) !== letters(item.a) && o.x.toLowerCase() !== right;
@@ -191,8 +246,8 @@ export function objectiveStats() {
   Object.keys(OBJ.byId).forEach(function (k) { out[k] = { id: k, n: 0, seen: 0, m: 0, right: 0, wrong: 0, due: 0 }; });
   const t = today();
   const s = store.get().settings;
-  PACK.items.forEach(function (it) {
-    if (s.set === '801' && it.set !== '801') return;
+  PACK.items.concat(MCQ.items).forEach(function (it) {
+    if (s.set === '801' && it.kind !== 'mcq' && it.set !== '801') return;
     const c = card(it.id);
     it.obj.forEach(function (o) {
       const st = out[o]; st.n++;
