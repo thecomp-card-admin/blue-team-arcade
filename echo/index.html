@@ -44,7 +44,7 @@
         '<button class="btn" data-act="play">Play Avalanche</button>' +
         '<button class="btn" data-act="pd">Port Defense</button>' +
         '<button class="btn ghost" data-act="due"' + (due.length ? '' : ' disabled') + '>Review due (' + due.length + ')</button></div>' +
-        '<div class="col">' + hero(due.length ? 'ready' : 'win', due.length ? 'Ready when <mark>you</mark> are' : '<mark>All clear</mark> today') + '<div class="card"><div class="muted">Hi-score <span class="pill" id="syncChip" hidden></span></div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
+        '<div class="col">' + hero(due.length ? 'ready' : 'win', due.length ? 'Ready when <mark>you</mark> are' : '<mark>All clear</mark> today') + '<div class="card"><div class="muted">Hi-score <span class="pill" id="syncChip" hidden></span> <a class="pill chip-tap" href="../link/?side=echo">Link test</a></div><div class="stat">' + fmt.int(d.best) + '</div></div>' +
         '<div class="card"><div class="muted">Readiness · exam in ' + fmt.plural(Math.max(0, left), 'day') + '</div><div class="stat">' + fmt.pct(E.overallReadiness()) + '</div></div></div>' +
       '</div>';
     view.querySelector('[data-act=play]').addEventListener('click', function () {

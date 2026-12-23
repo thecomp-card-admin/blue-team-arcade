@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en" data-look-only="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1f1633">
+<title>Link test · Blue Team Arcade</title>
+<link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+<script src="../kit/look.js" data-app="blue-team-arcade"></script>
+<link rel="stylesheet" href="../kit/kit.css">
+<link rel="stylesheet" href="../app/app.css">
+<link rel="stylesheet" href="../theme.css">
+<style>
+  [hidden] { display: none !important; }
+  main { max-width: none; padding: 14px 18px; display: flex; flex-direction: column; gap: 12px; }
+  .lt-state { display: flex; align-items: center; gap: .6rem; font-weight: 700; font-size: 1.15rem; }
+  .lt-dot { width: 16px; height: 16px; border-radius: 50%; background: var(--bad); flex: none; } .lt-dot.on { background: var(--good); }
+  .lt-tap { flex: 1 1 auto; min-height: 220px; width: 100%; border: 0; border-radius: 20px; background: #fff; color: #1f1633; font: 800 2.6rem/1.1 var(--font); touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  .lt-tap:active { background: #c2ef4e; } .lt-tap small { display: block; font-size: 1.05rem; font-weight: 600; margin-top: .4rem; } .lt-tap:disabled { opacity: .45; }
+  pre { margin: 0; white-space: pre-wrap; font: 600 .95rem/1.5 var(--mono); }
+  .echo main { padding: 20px 28px; } .echo .lt-state { font-size: 1.6rem; } .echo pre { font-size: 1.35rem; }
+  .lt-size { font: 800 5rem/1 var(--font); color: #c2ef4e; } .lt-n { font: 800 5rem/1 var(--font); } .lt-two { display: flex; gap: 48px; } .lt-two span { display: block; font-size: 1.2rem; color: var(--muted); }
+</style>
+</head>
+<body>
+<main id="view"></main>
+<script type="module">
+  // Throwaway page for one question: can the Echo's browser hold a live link to the phone?
+  // Results stay in this browser (localStorage); nothing is graded and no study data is touched.
+  import { SUPABASE } from '../config.js';
+  import { createAccount } from '../kit/account.js';
+  import { openAccountSheet } from '../kit/account-ui.js';
+  import { createLive } from '../kit/live.js';
+
+  const q = new URLSearchParams(location.search).get('side');
+  const side = q === 'echo' || q === 'phone' ? q : (innerWidth >= 900 && innerWidth > innerHeight ? 'echo' : 'phone');
+  if (side === 'echo') document.documentElement.classList.add('echo');
+  const KEY = 'bta-linktest:' + side, view = document.getElementById('view');
+  const acct = createAccount(SUPABASE);
+  const noSync = { enabled: true, status: function () { return { state: 'ok', lastSyncAt: 0 }; }, on: function () { return function () {}; }, run: function () {} };
+
+  function fresh() { return { from: Date.now(), loads: 0, drops: [], sizes: [], taps: 0, rounds: [], blocked: 0, wakes: [], lock: '' }; }
+  let L; try { L = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} L = L || fresh();
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(L)); } catch (e) {} }
+  L.loads++; save();
+
+  const clock = function (t) { return new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' }); };
+  const span = function (ms) { const s = Math.round(ms / 1000); return s < 90 ? s + ' s' : Math.round(s / 60) + ' min'; };
+  let state = 'connecting', why = '', downAt = 0, upAt = 0, other = null, wokeAt = 0;
+
+  // ---- both sides: link state, drops, page size, screen lock ----
+  function onState(s, w) {
+    const was = state; state = s; why = w;
+    if (was === 'on' && s !== 'on') { downAt = Date.now(); L.drops.push({ at: downAt, why: w, hidden: document.hidden }); L.drops = L.drops.slice(-40); }
+    if (s === 'on') {
+      upAt = Date.now();
+      const d = L.drops[L.drops.length - 1]; if (d && !d.back) d.back = Date.now();
+      if (wokeAt) { L.wakes.push(Date.now() - wokeAt); wokeAt = 0; }
+      if (side === 'phone') link.send('hello', {}); else link.send('stats', stats());   // whoever joins last speaks up
+    }
+    save(); paint();
+  }
+  function size() {
+    const k = innerWidth + ' x ' + innerHeight;
+    if (L.sizes.indexOf(k) < 0) { L.sizes.push(k); save(); }
+    return k;
+  }
+  async function lock() {
+    if (!('wakeLock' in navigator)) { L.lock = 'not offered'; return; }
+    try { await navigator.wakeLock.request('screen'); L.lock = 'yes'; } catch (e) { L.lock = 'refused (' + e.name + ')'; }
+    save(); paint();
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) { wokeAt = state === 'on' ? 0 : Date.now(); lock(); } paint(); });
+  addEventListener('resize', function () { size(); paint(); });
+
+  function dropLine(l) {
+    const n = l.drops.length; if (!n) return '0';
+    const d = l.drops[n - 1], longest = Math.max.apply(null, l.drops.map(function (x) { return (x.back || Date.now()) - x.at; }));
+    return n + ' (last ' + clock(d.at) + ', ' + d.why + '; longest ' + span(longest) + ')';
+  }
+  function stats() {
+    return { size: size(), sizes: L.sizes, screen: screen.width + ' x ' + screen.height, dpr: devicePixelRatio, loads: L.loads, drops: L.drops.length, dropLine: dropLine(L), taps: L.taps, from: L.from, up: upAt, lock: L.lock, ua: navigator.userAgent };
+  }
+
+  // ---- Echo ----
+  let lastTap = 0;
+  function echoMsg(ev, p) {
+    if (ev === 'tap') { L.taps++; lastTap = Date.now(); save(); link.send('ack', { id: p.id, s: stats() }); }
+    if (ev === 'hello') link.send('stats', stats());
+    if (ev === 'reset') { L = fresh(); L.loads = 1; save(); lock(); link.send('stats', stats()); }
+    paint();
+  }
+  function paintEcho() {
+    view.innerHTML = '<div class="lt-state"><i class="lt-dot' + (state === 'on' ? ' on' : '') + '"></i><span data-k="st"></span></div>' +
+      '<div class="lt-two"><div><span>Page size (real)</span><div class="lt-size">' + size() + '</div></div><div><span>Taps received</span><div class="lt-n">' + L.taps + '</div></div></div><pre data-k="p"></pre>' +
+      (state === 'signed-out' ? '<button class="btn" data-a="in">Sign in</button>' : '');
+    view.querySelector('[data-k=st]').textContent = label();
+    view.querySelector('[data-k=p]').textContent = 'Drops: ' + dropLine(L) + '\nLast tap: ' + (lastTap ? clock(lastTap) : 'none yet') + '\nPage loads: ' + L.loads + ' · screen ' + screen.width + ' x ' + screen.height + ' @' + devicePixelRatio + '\nKeep-screen-on: ' + (L.lock || '…') + '\nLeave this page open. Everything else happens on the phone.';
+  }
+
+  // ---- phone ----
+  const open = {}; let seq = 0;
+  function round() {
+    let r = L.rounds[L.rounds.length - 1];
+    if (!r || Date.now() - r.last > 4 * 60000) { r = { at: Date.now(), last: Date.now(), sent: 0, lost: 0, rtt: [] }; L.rounds.push(r); }
+    return r;
+  }
+  function tap() {
+    if (state !== 'on') { L.blocked++; save(); paint(); return; }
+    const r = round(), id = Date.now().toString(36) + '-' + (++seq), t = performance.now();
+    if (!link.send('tap', { id: id })) { L.blocked++; save(); return; }
+    r.sent++; r.last = Date.now();
+    open[id] = { t: t, r: r, timer: setTimeout(function () { delete open[id]; r.lost++; save(); paint(); }, 4000) };
+    save(); paint();
+  }
+  function phoneMsg(ev, p) {
+    if (ev === 'ack' && open[p.id]) { const o = open[p.id]; clearTimeout(o.timer); delete open[p.id]; o.r.rtt.push(Math.round(performance.now() - o.t)); other = p.s; save(); }
+    if (ev === 'stats') other = p;
+    paint();
+  }
+  const med = function (a) { const b = a.slice().sort(function (x, y) { return x - y; }); return b.length ? b[Math.floor(b.length / 2)] : 0; };
+  function report() {
+    const out = L.rounds.map(function (r, i) {
+      return 'Round ' + (i + 1) + ' at ' + clock(r.at) + ': ' + r.rtt.length + ' of ' + r.sent + ' arrived, delay about ' + Math.round(med(r.rtt) / 2) + ' ms (worst ' + Math.round(Math.max.apply(null, r.rtt.concat(0)) / 2) + ')' + (r.lost ? ', LOST ' + r.lost : '');
+    });
+    if (!out.length) out.push('No taps yet');
+    out.push('Phone drops: ' + dropLine(L) + (L.wakes.length ? ' · back after unlock in ' + (Math.max.apply(null, L.wakes) / 1000).toFixed(1) + ' s' : ''));
+    if (L.blocked) out.push('Taps while the link was down (not sent): ' + L.blocked);
+    if (other) out.push('ECHO page size: ' + other.size + (other.sizes.length > 1 ? ' (also seen: ' + other.sizes.filter(function (s) { return s !== other.size; }).join(', ') + ')' : ''), 'Echo screen: ' + other.screen + ' @' + other.dpr, 'Echo drops: ' + other.dropLine, 'Echo page loads: ' + other.loads + ' · keep-screen-on: ' + other.lock, 'Echo counted ' + other.taps + ' taps');
+    else out.push('Echo: not heard from yet');
+    return out.join('\n');
+  }
+  function paintPhone() {
+    if (!view.querySelector('.lt-tap')) {
+      view.innerHTML = '<div class="lt-state"><i class="lt-dot"></i><span data-k="st"></span></div><button class="lt-tap" data-a="tap">Tap<small data-k="sub"></small></button><div class="card"><pre data-k="p"></pre></div>' +
+        '<div class="row wrap gap"><button class="btn" data-a="copy">Copy result</button><button class="btn ghost" data-a="reset">Start over</button><button class="btn ghost" data-a="in" hidden>Sign in</button></div>';
+    }
+    const r = L.rounds[L.rounds.length - 1], live = r && Date.now() - r.last < 4 * 60000;
+    view.querySelector('.lt-dot').classList.toggle('on', state === 'on');
+    view.querySelector('[data-k=st]').textContent = label();
+    view.querySelector('[data-k=sub]').textContent = (live ? r.sent : 0) + ' of 10 this round';
+    view.querySelector('[data-k=p]').textContent = report();
+    view.querySelector('[data-a=in]').hidden = state !== 'signed-out';
+  }
+  function label() {
+    const me = side === 'echo' ? 'Echo side' : 'Phone side';
+    return me + ' · ' + (state === 'on' ? 'connected' + (side === 'phone' && !other ? ', waiting for the Echo' : '') : state === 'signed-out' ? 'not signed in' : state === 'refused' ? 'refused: the SQL rule is not in yet' : 'not connected' + (why ? ' (' + why + ')' : '') + ', trying');
+  }
+  function paint() { if (side === 'echo') paintEcho(); else paintPhone(); }
+
+  view.addEventListener('click', function (e) {
+    const b = e.target.closest('[data-a]'); if (!b) return; const a = b.dataset.a;
+    if (a === 'tap') tap();
+    if (a === 'in') openAccountSheet(acct, noSync, {});
+    if (a === 'reset') { L = fresh(); L.loads = 1; save(); link.send('reset', {}); paint(); }
+    if (a === 'copy') navigator.clipboard.writeText(report()).then(function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy result'; }, 1500); }, function () { b.textContent = 'Could not copy: screenshot it'; });
+  });
+
+  size();
+  const link = createLive({ acct: acct, url: SUPABASE.url, key: SUPABASE.key, name: 'arcade-remote', onMessage: side === 'echo' ? echoMsg : phoneMsg, onState: function (s, w) { setTimeout(function () { onState(s, w); }, 0); } });
+  lock(); paint();
+  setInterval(paint, 5000);
+</script>
+</body>
+</html>

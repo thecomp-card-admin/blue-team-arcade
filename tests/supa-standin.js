@@ -2,12 +2,15 @@
 // owner, with Supabase's roles, auth.uid() and default grants; plus a small Auth/REST gateway with
 // Supabase's apikey check, CORS and JSON shapes (email OTP, refresh-token rotation, password grant,
 // PostgREST-style GET on slate_records, rpc/push_slate).
+// v0.8: also Realtime Broadcast on private channels (the 1.0.0 message shape), with the join and send checks
+// made in Postgres against supabase/live.sql, the way Supabase's server does it.
 // Needs: a local Postgres superuser (PGHOST/PGPORT/PGUSER; default /tmp socket, port 54329, postgres).
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
 const { Client, Pool } = require('pg');
+const { WebSocketServer } = require('ws');
 
 const KEY = 'sb_publishable_TESTONLY';
 const DB = 'slate_test';
@@ -35,10 +38,21 @@ async function setupDb(admin) {
     alter default privileges for role supa_owner in schema public grant execute on functions to anon, authenticated;
     grant anon, authenticated to supa_owner;
   `);
+  await c.query(`
+    create schema realtime;
+    create table realtime.messages (id uuid not null default gen_random_uuid(), topic text not null, extension text not null, payload jsonb, event text, private boolean default false, inserted_at timestamp not null default now());
+    create function realtime.topic() returns text language sql stable as $$ select nullif(current_setting('realtime.topic', true), '')::text $$;
+    alter table realtime.messages enable row level security;
+    grant usage on schema realtime to anon, authenticated, supa_owner;
+    grant select, insert, update on realtime.messages to anon, authenticated;
+    alter table realtime.messages owner to supa_owner;
+  `);
   const sql = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'slate.sql'), 'utf8');
+  const live = fs.readFileSync(path.join(__dirname, '..', 'supabase', 'live.sql'), 'utf8');
   await c.query('set role supa_owner');
   await c.query(sql);
   await c.query(sql);           // safe to re-run
+  if (!process.env.NO_LIVE_SQL) { await c.query(live); await c.query(live); }
   await c.query('reset role');
   await c.end();
   return new Pool(Object.assign({}, admin, { database: DB, max: 8 }));
@@ -62,8 +76,8 @@ async function start(opts) {
     return users[email].id;
   }
   function issue(uid, email) {
-    const at = crypto.randomBytes(16).toString('hex'), rt = crypto.randomBytes(16).toString('hex');
-    const exp = Math.floor(Date.now() / 1000) + accessTtl;
+    const exp = Math.floor(Date.now() / 1000) + accessTtl, b64 = function (o) { return Buffer.from(JSON.stringify(o)).toString('base64url'); };
+    const at = b64({ alg: 'none' }) + '.' + b64({ sub: uid, role: 'authenticated', exp: exp }) + '.' + crypto.randomBytes(16).toString('hex'), rt = crypto.randomBytes(16).toString('hex');
     access[at] = { uid: uid, email: email, exp: exp };
     refresh[rt] = { uid: uid, email: email, used: 0, child: null };
     return { access_token: at, refresh_token: rt, token_type: 'bearer', expires_in: accessTtl, expires_at: exp, user: { id: uid, email: email } };
@@ -174,9 +188,65 @@ async function start(opts) {
       }
     });
   });
+  // ---- Realtime: one entry per joined channel. mute = the network died (nothing in or out, no close).
+  const wss = new WebSocketServer({ noServer: true }), chans = new Set(), rt = { mute: false, refuse: false, sent: [] };
+  async function mayRead(uid, topic, role) {
+    const c = await db.connect();
+    try {
+      await c.query('begin');
+      const id = (await c.query("insert into realtime.messages (topic, extension) values ($1, 'broadcast') returning id", [topic])).rows[0].id;
+      await c.query("select set_config('role', $1, true), set_config('realtime.topic', $2, true), set_config('request.jwt.claim.sub', $3, true)", [role || 'authenticated', topic, uid || '']);
+      return (await c.query('select 1 from realtime.messages where id = $1', [id])).rowCount === 1;
+    } finally { await c.query('rollback').catch(function () {}); c.release(); }
+  }
+  async function maySend(uid, topic, role, ext) {
+    const c = await db.connect();
+    try {
+      await c.query('begin');
+      await c.query("select set_config('role', $1, true), set_config('realtime.topic', $2, true), set_config('request.jwt.claim.sub', $3, true)", [role || 'authenticated', topic, uid || '']);
+      await c.query('insert into realtime.messages (topic, extension) values ($1, $2)', [topic, ext || 'broadcast']);
+      return true;
+    } catch (e) { if (e.code === '42501') return false; throw e; }
+    finally { await c.query('rollback').catch(function () {}); c.release(); }
+  }
+  srv.on('upgrade', function (req, sock, head) {
+    const u = new URL(req.url, 'http://x');
+    if (u.pathname !== '/realtime/v1/websocket' || u.searchParams.get('apikey') !== KEY || rt.refuse || opts.down) { sock.destroy(); return; }
+    wss.handleUpgrade(req, sock, head, function (ws) {
+      let ch = null, chain = Promise.resolve();
+      const out = function (topic, event, payload, ref) { if (!rt.mute && ws.readyState === 1) ws.send(JSON.stringify({ topic: topic, event: event, payload: payload, ref: ref == null ? null : ref })); };
+      const end = function (msg) { out(ch.full, 'system', { status: 'error', extension: 'system', message: msg, channel: ch.topic }); out(ch.full, 'phx_close', {}); clearTimeout(ch.exp); chans.delete(ch); ch = null; };
+      const arm = function (a) { clearTimeout(ch.exp); ch.exp = setTimeout(function () { if (ch) end('Token has expired'); }, Math.max(0, a.exp * 1000 - Date.now())); };
+      const handle = async function (d) {
+        const m = JSON.parse(String(d)); if (rt.mute) return;
+        if (m.topic === 'phoenix') return out('phoenix', 'phx_reply', { status: 'ok', response: {} }, m.ref);
+        const sub = m.topic.replace(/^realtime:/, ''), p = m.payload || {};
+        if (m.event === 'phx_join') {
+          const a = access[p.access_token], no = function (r) { out(m.topic, 'phx_reply', { status: 'error', response: { reason: r } }, m.ref); };
+          if (!p.config || !p.config.private) return no('PrivateOnly: This project only allows private channels');
+          if (!a || a.exp * 1000 < Date.now()) return no('InvalidJWTToken: Token has expired');
+          if (!(await mayRead(a.uid, sub))) return no('Unauthorized: You do not have permissions to read from this Channel topic: ' + sub);
+          ch = { full: m.topic, topic: sub, uid: a.uid, out: out, ws: ws }; chans.add(ch); arm(a);
+          return out(m.topic, 'phx_reply', { status: 'ok', response: { postgres_changes: [] } }, m.ref);
+        }
+        if (!ch) return;
+        if (m.event === 'access_token') { const a = access[p.access_token]; rt.renewed = (rt.renewed || 0) + 1; if (!a) return end('bad token'); arm(a); return; }
+        if (m.event === 'phx_leave') { clearTimeout(ch.exp); chans.delete(ch); ch = null; return; }
+        if (m.event === 'broadcast') {
+          if (!(await maySend(ch.uid, ch.topic))) return;
+          rt.sent.push({ topic: ch.topic, event: p.event, payload: p.payload });
+          chans.forEach(function (o) { if (o !== ch && o.topic === ch.topic) o.out(o.full, 'broadcast', { type: 'broadcast', event: p.event, payload: p.payload }); });
+        }
+      };
+      ws.on('message', function (d) { chain = chain.then(function () { return handle(d); }).catch(function (e) { console.error('standin', e); }); });
+      ws.on('close', function () { if (ch) { clearTimeout(ch.exp); chans.delete(ch); } });
+    });
+  });
   await new Promise(function (r) { srv.listen(0, '127.0.0.1', r); });
   const url = 'http://127.0.0.1:' + srv.address().port;
   return {
+    rt: rt, chans: chans, mayRead: mayRead, maySend: maySend, issue: issue,
+    dropAll: function () { wss.clients.forEach(function (w) { w.terminate(); }); },
     url: url, key: KEY, db: db, log: log, addUser: addUser, asUser: asUser,
     code: function (email) { return codes[email]; },
     expireAll: function () { Object.keys(access).forEach(function (t) { access[t].exp = 0; }); },
@@ -185,7 +255,7 @@ async function start(opts) {
     setDown: function (v) { opts.down = v; },
     setRefuse: function (ids) { opts.refuseIds = ids; },
     rows: async function (where) { const r = await db.query('select * from public.slate_records ' + (where || '') + ' order by seq'); return r.rows; },
-    stop: async function () { srv.close(); await db.end(); }
+    stop: async function () { wss.clients.forEach(function (w) { w.terminate(); }); srv.close(); await db.end(); }
   };
 }
 module.exports = { start: start, KEY: KEY };
